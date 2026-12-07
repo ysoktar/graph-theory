@@ -13,13 +13,14 @@
 
 <h2>Ağırlıklı ağlar (Bölüm 2.6)</h2>
 <p><strong>Ağırlıklı bir ağda</strong> her bağlantı bir sayı, yani <strong>ağırlığını</strong> taşır: telefon görüşmesi dakikaları, bir elektrik hattındaki akım, ortak makale sayısı. Matris ağırlığı saklar, $A_{ij} = w_{ij}$, ve derece <strong>güce</strong> genelleşir:</p>
-<div class="eq" data-beyond="Güç, kitabın 2.6. bölümünde ve not defterinde tanımlanmaz">$$s_i = \sum_{j=1}^{N} w_{ij}.$$</div>
+<div data-beyond="Güç, kitabın 2.6. bölümünde ve not defterinde tanımlanmaz">
+<div class="eq">$$s_i = \sum_{j=1}^{N} w_{ij}.$$</div>
 <dl class="symbols">
   <dt>$w_{ij}$</dt><dd>$i$–$j$ bağlantısının ağırlığı (bağlantı yoksa 0)</dd>
   <dt>$s_i$</dt><dd>güç: $i$ düğümünün bağlantı ağırlıklarının toplamı</dd>
   <dt>$s_i/k_i$</dt><dd>$i$'nin bağlantılarının ortalama ağırlığı</dd>
 </dl>
-<p data-beyond="Not defterinde yok: Zachary'nin bağlantı ağırlıkları">Zachary'nin bağlantı ağırlıkları, iki üyenin etkileştiği ortamların (dersler, kampüsteki bir bar, turnuvalar vb.) sayısını, 1'den 7'ye kadar sayar.</p>
+<p>Zachary'nin bağlantı ağırlıkları, iki üyenin etkileştiği ortamların (dersler, kampüsteki bir bar, turnuvalar vb.) sayısını, 1'den 7'ye kadar sayar.</p>
 <div class="callout example">
   <p>0 numaralı üyenin toplam ağırlığı $s = 42$ olan $k = 16$ bağlantısı vardır; yani $s/k \approx 2.6$. 25 numaralı üyenin ağırlıkları 5, 2 ve 7 olan $k = 3$ bağlantısı vardır; yani $s = 14$ ve $s/k \approx 4.7$.</p>
 </div>
@@ -30,7 +31,7 @@
     <li>Eşiği yükseltin. Taraflar arasındaki bağlantılar zayıftır: 78 bağlantının 11'i taraflar arasıdır, ama $w \ge 3$ olan 48 bağlantının yalnızca 4'ü ve $w \ge 5$ olanların hiçbiri. Eşiklenmiş ağ keyfî bir kesme değerine bağlıdır.</li>
   </ul>
 </div>
-
+</div>
 <h2>İki parçalı ağlar (Bölüm 2.7)</h2>
 <p><strong>İki parçalı bir ağın</strong> iki düğüm kümesi, $U$ ve $V$, vardır ve bağlantılar yalnızca bu kümeler arasındadır: oyuncular ve filmler, genler ve hastalıklar, kadınlar ve etkinlikler. Her $U$ düğümü için bir satır ve her $V$ düğümü için bir sütun içeren <strong>iki parçalı komşuluk matrisi</strong> $B$'de saklanır; $u$, $e$'ye bağlıysa $B_{ue} = 1$'dir.</p>
 <p>$U$ üzerine <strong>izdüşüm</strong>, bir $V$ komşusunu paylaşan iki $U$ düğümünü bağlar ve bağlantıya paylaştıkları komşu sayısına eşit bir ağırlık verir:</p>

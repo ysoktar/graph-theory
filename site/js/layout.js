@@ -464,9 +464,21 @@ function markBeyond(root) {
     const nofinal = el.hasAttribute("data-nofinal");
     const reason = nofinal ? el.dataset.nofinal : el.dataset.beyond;
     const label = nofinal ? t("Not on the final") : onFinal ? t("Beyond the slides · not on the final") : t("Beyond the slides");
-    // block-level material outside the final is folded away; list items and table cells only get the badge
-    if ((nofinal || onFinal) && !el.closest(".nf-page") && el.matches("p, div, section, details, figure, ul, ol, table")) {
-      collapsible(el, label + (reason ? ` (${reason})` : ""));
+    // only slide material is open by default: block-level material beyond it is folded; list items and table cells get a badge
+    if (!el.closest(".nf-page") && el.matches("p, div, section, details, figure, ul, ol, table")) {
+      // an equation folds together with the symbol list that explains it
+      let box = el;
+      if (el.matches(".eq") && el.nextElementSibling?.matches("dl.symbols")) {
+        box = h("div", { class: "is-beyond" });
+        el.before(box);
+        box.append(el, el.nextElementSibling);
+      } else if (el.hasAttribute("data-fig")) {
+        // a figure script replaces its placeholder later, so fold a wrapper instead
+        box = h("div", { class: "is-beyond" });
+        el.before(box);
+        box.append(el);
+      }
+      collapsible(box, label + (reason ? ` (${reason})` : ""));
       continue;
     }
     const badge = h("span", { class: "beyond-badge", title: (nofinal ? t("Outside the final exam") : t("Not in the course slides or the class notebook")) + (reason ? `: ${reason}` : "") },

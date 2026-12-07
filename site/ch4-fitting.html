@@ -100,12 +100,13 @@
 <div data-fig id="fig-gof" data-beyond="Book Advanced Topic 4.C; not in the notebook"></div>
 <div class="callout fix" data-errata="N14"></div>
 
+<div data-beyond="This site's own check of powerlaw 2.0.0">
 <h2>Three bugs in the powerlaw package</h2>
-<p data-beyond="This site's own check of powerlaw 2.0.0">Checking the bootstrap of step 2 against Python turned up three defects in the random-number generators of <code>powerlaw</code> 2.0.0, which any bootstrap built on <code>generate_random()</code> inherits. The notebook is not affected: its only call uses $k_{\min} = 1$, where the generator happens to be exact. Reproductions, a proposed fix and validation scripts are in <a href="https://github.com/ysoktar/graph-theory/tree/main/research/powerlaw-discrete-generator">research/powerlaw-discrete-generator</a>.</p>
+<p>Checking the bootstrap of step 2 against Python turned up three defects in the random-number generators of <code>powerlaw</code> 2.0.0, which any bootstrap built on <code>generate_random()</code> inherits. The notebook is not affected: its only call uses $k_{\min} = 1$, where the generator happens to be exact. Reproductions, a proposed fix and validation scripts are in <a href="https://github.com/ysoktar/graph-theory/tree/main/research/powerlaw-discrete-generator">research/powerlaw-discrete-generator</a>.</p>
 <div class="callout fix" data-software="S1"></div>
 <div class="callout fix" data-software="S2"></div>
 <div class="callout fix" data-software="S3"></div>
-
+</div>
 <h2>Is the Internet scale-free?</h2>
 <div class="callout discuss">
   <p>By the CSN criterion the power law is ruled out for three of the eight networks and borderline for the Internet, and where it is plausible it often covers only a few per cent of the nodes. Are these networks "scale-free"? Does it matter?</p>

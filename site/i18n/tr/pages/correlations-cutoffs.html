@@ -13,7 +13,6 @@
   </ul>
 </div>
 
-<div data-nofinal="Bölüm 7.4: kısaltılmış 7. Bölüm slaytları bunu atlar">
 <h2>Yapısal kesmeler (Bölüm 7.4)</h2>
 <p>Kitabın tüm ağları <em>basittir</em>: iki düğüm arasında en fazla bir bağlantı. Bu, en büyük merkez düğümler için (7.1) ile çatışır. Dereceleri $k$ ve $k'$ olan düğümler arasındaki beklenen bağlantı sayısı:</p>
 <div class="eq">$$E_{kk'} = e_{kk'}\,\langle k\rangle N \quad (7.13) \qquad\xrightarrow{\text{nötr}}\qquad E_{kk'} = \frac{k\,k'}{\langle k\rangle N}. \quad (7.14)$$</div>
@@ -41,7 +40,6 @@
   </ol>
 </div>
 <div data-fig id="fig-cutoff"></div>
-</div>
 <p>İki çıkış yolu var: çoklu bağlantılara izin vermek (ağ nötr olur) ya da $k_s$'nin üstündeki merkez düğümleri kaldırmak. Gerçek bir ağın korelasyonlarının yapısal olup olmadığına karar vermek için onu derecelerini koruyarak rastgeleleştirin:</p>
 <ul>
   <li><strong>R-S</strong> (ağı basit tutan rastgeleleştirme): $k_{nn}^{R\text{-}S}(k)$ gerçek $k_{nn}(k)$ ile örtüşüyorsa korelasyonların hepsi yapısaldır, derecelerle açıklanır.</li>
@@ -72,7 +70,7 @@
   </ol>
   <div class="explain">Rastgeleleştirmenin yok ettiği şey derecelerden kaynaklanmaz. Metabolizmanınki sağ çıkar ($-0.25 \to -0.17$): büyük ölçüde yapısaldır.</div>
 </div>
-<div class="quiz" data-answer="4" data-nofinal="Bölüm 7.4: kısaltılmış 7. Bölüm slaytları bunu atlar">
+<div class="quiz" data-answer="4">
   <p>Bir ağda $N = 10{,}000$ düğüm ve $\langle k\rangle = 4$ var. İki merkez düğümün her birinin 1,000 bağlantısı var. Rastgele bağlantı aralarında kaç bağlantı bekler?</p>
   <ol>
     <li data-why="Bu, beklenen değer değil, basit ağ sınırıdır.">En fazla 1</li>
@@ -82,7 +80,7 @@
   </ol>
   <div class="explain">$kk'/(\langle k\rangle N) = 10^6/(4 \times 10^4) = 25$. Basit bir ağ bir taneye izin verir; bu yüzden $k_s = \sqrt{40{,}000} = 200$'ün çok üstündeki iki merkez düğüm küçük düğümlere bağlanmaya itilir.</div>
 </div>
-<div class="quiz" data-answer="4" data-nofinal="Bölüm 7.4: kısaltılmış 7. Bölüm slaytları bunu atlar">
+<div class="quiz" data-answer="4">
   <p>Bir ağda $N = 2{,}500$ ve $\langle k\rangle = 4$. Yapısal kesmesi $k_s$ nedir?</p>
   <ol>
     <li data-why="Bu √N'dir; ⟨k⟩'yı da katın.">50</li>
@@ -92,7 +90,7 @@
   </ol>
   <div class="explain">$k_s = \sqrt{\langle k\rangle N} = \sqrt{10{,}000} = 100$.</div>
 </div>
-<div class="quiz" data-answer="1" data-nofinal="Bölüm 7.4: kısaltılmış 7. Bölüm slaytları bunu atlar">
+<div class="quiz" data-answer="1">
   <p>$\gamma = 2.3$ olan basit bir ölçekten bağımsız ağ rastgele bağlanıyor (onu basit tutan, dereceyi koruyan rastgeleleştirme). $k_{nn}(k)$'si büyük $k$'de düşüyor. Neden?</p>
   <ol>
     <li>En büyük merkez düğümleri yapısal kesmeyi aşar ve basit bir ağ onlara şansın gerektirdiği karşılıklı bağlantıları veremez</li>

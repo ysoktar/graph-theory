@@ -36,6 +36,7 @@
   <li><strong>A notion of similarity in the network</strong>, which the decoder should reproduce: $\mathbf z_u^{T}\mathbf z_v \approx \text{similarity}(u, v)$. The choice of similarity is what distinguishes the methods.</li>
 </ol>
 
+<div data-nofinal="not in the graph learning slides">
 <h3>Spectral embedding: similarity = being linked</h3>
 <p>Place linked nodes close: minimise $\sum_{(u,v)} \lVert\mathbf z_u - \mathbf z_v\rVert^2$ over the links, with a constraint that stops all vectors collapsing to one point. The solution is given by eigenvectors of the normalised Laplacian with the smallest eigenvalues (<em>Laplacian eigenmaps</em>):</p>
 <div class="eq">$$\mathcal L = I - D^{-1/2} A D^{-1/2}.$$</div>
@@ -45,7 +46,7 @@
   <dt>$I$</dt><dd>identity matrix</dd>
 </dl>
 <p>The first eigenvector is trivial (constant after rescaling). The second, the <em>Fiedler vector</em>, is the best two-group cut relaxed to real values: its sign splits the network (<a href="communities.html">spectral bisection</a>). Further eigenvectors add coordinates.</p>
-
+</div>
 <h3>Random-walk embeddings: similarity = appearing on the same walks</h3>
 <p>DeepWalk (Perozzi, Al-Rfou and Skiena 2014) and node2vec (Grover and Leskovec 2016) run short random walks from every node and call $v$ a <em>context</em> of $u$ if it appears within a window of $u$ on a walk. Then they maximise the probability of the observed contexts:</p>
 <div class="eq">$$\max_Z \sum_u \sum_{v \in N_R(u)} \log P(v \mid \mathbf z_u), \qquad P(v \mid \mathbf z_u) = \frac{e^{\mathbf z_u^{T}\mathbf z_v}}{\sum_{n} e^{\mathbf z_u^{T}\mathbf z_n}}.$$</div>
