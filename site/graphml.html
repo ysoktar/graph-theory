@@ -40,6 +40,15 @@
 </table>
 <p>Every task needs a vector per node (or pair, or graph). The classic pipeline computes it by hand and feeds it to a standard model such as logistic regression or a random forest.</p>
 
+<h2>In the slides: the traditional pipeline and graphlets</h2>
+<p>The node embeddings deck sums up traditional machine learning as one pipeline: extract node-, link- and graph-level features from the input graph <em>by hand</em> (feature engineering), then learn a model that maps those features to labels. Its example node feature is <strong>graphlets</strong>: small rooted, connected, induced, non-isomorphic subgraphs (73 of them on up to 5 nodes).</p>
+<ul>
+  <li><strong>Graphlet degree vector (GDV)</strong>: for one node, how many times each graphlet type is rooted at it. Degree counts edges; the GDV counts the shapes around the node.</li>
+  <li>The problem: such features must be redesigned for every task. <a href="embeddings.html">Representation learning</a> learns them automatically.</li>
+</ul>
+<p>Centralities, link-prediction scores, Katz and Weisfeiler–Lehman are folded below: the posted slides do not cover them.</p>
+
+<div data-nofinal="not in the graph learning slides">
 <h2>Hand-made features: nodes</h2>
 <p>How important is a node? Each centrality answers a different version of the question.</p>
 <table class="simple">
@@ -114,8 +123,28 @@
   </ol>
 </div>
 <div data-fig id="fig-wl"></div>
-
+</div>
+<div class="quiz" data-answer="2">
+  <p>In the traditional graph machine learning pipeline, which step has to be redone for every new task?</p>
+  <ol>
+    <li data-why="Every method trains a model; the burden here is the features.">Only training the model</li>
+    <li>Designing the features by hand (feature engineering)</li>
+    <li data-why="The input graph is the data itself; nobody designs it.">Drawing the input graph</li>
+    <li data-why="The prediction is just the output of the trained model.">Making the prediction</li>
+  </ol>
+  <div class="explain">In the traditional pipeline the features (degrees, graphlets, …) are chosen by hand for each task. Representation learning automates this step.</div>
+</div>
 <div class="quiz" data-answer="3">
+  <p>What does a node's graphlet degree vector (GDV) count?</p>
+  <ol>
+    <li data-why="That is the degree: only the first entry of the GDV.">Only its number of neighbours</li>
+    <li data-why="Paths concern distances; the GDV counts small subgraphs rooted at the node.">The shortest paths through it</li>
+    <li>How many times each graphlet type is rooted at the node</li>
+    <li data-why="That is a graph-level count; the GDV belongs to one node.">The number of triangles in the whole graph</li>
+  </ol>
+  <div class="explain">The GDV measures the shape of a node's neighbourhood: degree counts only edges, the GDV counts edges, paths, triangles and larger graphlets by the node's position in them.</div>
+</div>
+<div class="quiz" data-answer="3" data-nofinal="not in the graph learning slides">
   <p>A link predictor has AUC = 0.5. What does that mean?</p>
   <ol>
     <li data-why="AUC does not count links found; it compares the scores of hidden links and non-links.">It finds half the hidden links</li>
@@ -125,7 +154,7 @@
   </ol>
   <div class="explain">A hidden link outscores a non-link only half the time.</div>
 </div>
-<div class="quiz" data-answer="4">
+<div class="quiz" data-answer="4" data-nofinal="not in the graph learning slides">
   <p>In the Adamic–Adar score, what weight does a shared neighbour of degree 2 get, and one of degree 100?</p>
   <ol>
     <li data-why="The weight falls with degree.">Equal</li>
@@ -135,7 +164,7 @@
   </ol>
   <div class="explain">$1/\ln 2 = 1.44$, $1/\ln 100 = 0.22$: sharing a hub is weak evidence.</div>
 </div>
-<div class="quiz" data-answer="2">
+<div class="quiz" data-answer="2" data-nofinal="not in the graph learning slides">
   <p>Common neighbours score AUC 0.96 on collaboration but about 0.56 on proteins. Why?</p>
   <ol>
     <li data-why="Both have edge lists of similar quality.">Protein data are wrong</li>
@@ -145,7 +174,7 @@
   </ol>
   <div class="explain">Co-authors of one person often co-author together (triangles); proteins do not follow triadic closure.</div>
 </div>
-<div class="quiz" data-answer="3">
+<div class="quiz" data-answer="3" data-nofinal="not in the graph learning slides">
   <p>Node $u$ has neighbours $\{a, b, c\}$ and node $v$ has $\{b, c, d, e\}$. What is their Jaccard score?</p>
   <ol>
     <li data-why="That is the common-neighbour count.">2</li>
@@ -155,7 +184,7 @@
   </ol>
   <div class="explain">$|\{b, c\}| / |\{a, b, c, d, e\}| = 2/5$.</div>
 </div>
-<div class="quiz" data-answer="1">
+<div class="quiz" data-answer="1" data-nofinal="not in the graph learning slides">
   <p>Which score can rank a pair with no shared neighbours above zero?</p>
   <ol>
     <li>Preferential attachment $k_u k_v$</li>
@@ -165,7 +194,7 @@
   </ol>
   <div class="explain">It uses degrees only: the <a href="ch5-preview.html">BA rule</a> says hubs gain links.</div>
 </div>
-<div class="quiz" data-answer="3">
+<div class="quiz" data-answer="3" data-nofinal="not in the graph learning slides">
   <p>In simplified PageRank (no teleporting, $d = 1$), node $D$ has out-links but no in-links. What is its score after the first iteration, and why does real PageRank use $d &lt; 1$?</p>
   <ol>
     <li data-why="Scores move along links; with no in-links nothing flows into D.">It keeps its starting score, because it has out-links</li>
@@ -175,7 +204,7 @@
   </ol>
   <div class="explain">A node's new score is what flows in along links. Without teleporting, nodes without in-links drop to 0 and dead ends or closed loops can trap the walk; $d = 0.85$ fixes both.</div>
 </div>
-<div class="quiz" data-answer="2">
+<div class="quiz" data-answer="2" data-nofinal="not in the graph learning slides">
   <p>The largest eigenvalue of a network's adjacency matrix is $\lambda_{\max} = 4$. For which damping $\beta$ is the Katz index $\sum_{\ell} \beta^\ell (A^\ell)_{uv}$ defined?</p>
   <ol>
     <li data-why="That is too large: the number of walks grows like 4^ℓ, so β must beat it.">$\beta &lt; 1$</li>
@@ -185,7 +214,7 @@
   </ol>
   <div class="explain">Walk counts grow like $\lambda_{\max}^\ell$, so $\beta^\ell\lambda_{\max}^\ell$ must shrink: $\beta &lt; 1/\lambda_{\max} = 0.25$.</div>
 </div>
-<div class="quiz" data-answer="1">
+<div class="quiz" data-answer="1" data-nofinal="not in the graph learning slides">
   <p>The Weisfeiler–Lehman test is run on a 6-cycle and on two separate triangles. What does it report?</p>
   <ol>
     <li>No difference, in any round: every node has degree 2 and two degree-2 neighbours in both graphs</li>

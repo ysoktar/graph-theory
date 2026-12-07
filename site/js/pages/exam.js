@@ -13,7 +13,7 @@ const file = (id) => (id === "index" ? "index.html" : `${id}.html`);
 /** The guide's own questions, in page order. */
 const own = (() => {
   const tpl = $("#exam-questions");
-  return tpl ? $$(".quiz", tpl.content).map((q) => ({ topic: q.dataset.topic || "", html: q.outerHTML })) : [];
+  return tpl ? $$(".quiz:not([data-nofinal])", tpl.content).map((q) => ({ topic: q.dataset.topic || "", html: q.outerHTML })) : [];
 })();
 
 /** Review questions: every stand-alone quiz (not marked data-local) of the pages in scope. */

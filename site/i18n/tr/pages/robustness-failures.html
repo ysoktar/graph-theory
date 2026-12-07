@@ -30,9 +30,12 @@
 <div class="callout fix" data-book="B10"></div>
 
 <h2>Kritik oran</h2>
-<p>Düğümlerin bir $f$ oranını rastgele silin. Ayakta kalan derecesi $k$ olan bir düğüm her bağlantısını $1 - f$ olasılıkla korur; bu yüzden derecesi binom dağılımlı olur. Yeni dağılımın momentleri şunlardır (İleri Konu 8.C):</p>
+<p>Düğümlerin bir $f$ oranını rastgele silin. Ayakta kalan ağ Molloy–Reed ölçütünü, $\kappa_f > 2$, sağladığı sürece bir dev bileşen korunur. Ağ kritik oranda dağılır (Denklem 8.7):</p>
+<div data-beyond="Kitabın İleri Konu 8.C'si">
+<p><strong>Türetme.</strong> Ayakta kalan derecesi $k$ olan bir düğüm her bağlantısını $1 - f$ olasılıkla korur; bu yüzden derecesi binom dağılımlı olur. Yeni dağılımın momentleri şunlardır (İleri Konu 8.C):</p>
 <div class="eq">$$\begin{gathered} \langle k\rangle_f = (1-f)\langle k\rangle, \\ \langle k^2\rangle_f = (1-f)^2\langle k^2\rangle + f(1-f)\langle k\rangle, \\ \kappa_f = (1-f)\,\kappa + f . \end{gathered}$$</div>
-<p data-beyond="Kitabın İleri Konu 8.C'si">Dev bileşen $\kappa_f = 2$ olduğunda kaybolur. $f$ için çözülünce:</p>
+<p>Dev bileşen $\kappa_f = 2$ olduğunda kaybolur; $f$ için çözülünce aşağıdaki sonuç çıkar.</p>
+</div>
 <div class="eq">$$f_c = 1 - \frac{1}{\kappa - 1}, \qquad f_c^{ER} = 1 - \frac{1}{\langle k\rangle}\ \text{(rastgele ağ)}.$$</div>
 <dl class="symbols"><dt>$f_c$</dt><dd>dev bileşeni yok eden rastgele bozulma oranı; yalnızca $\langle k\rangle$ ve $\langle k^2\rangle$'ye bağlıdır</dd></dl>
 <p>$k_{\min}$'den başlayan bir kuvvet yasası $p_k \sim k^{-\gamma}$ için (süreklilik yaklaşımı, Denklem 8.9):</p>

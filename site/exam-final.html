@@ -74,11 +74,11 @@
     <tr><td>$\kappa = \langle k^2\rangle/\langle k\rangle &gt; 2$</td><td>Molloy–Reed: giant component exists</td><td><a href="robustness.html">Robustness</a></td></tr>
     <tr><td>$f_c = 1 - 1/(\kappa - 1)$</td><td>random failures needed to break the network</td><td><a href="robustness.html">Robustness</a></td></tr>
     <tr><td>$f_c^{ER} = 1 - 1/\langle k\rangle$</td><td>same for a random network</td><td><a href="robustness.html">Robustness</a></td></tr>
-    <tr><td>$p(s) \sim s^{-\alpha}$, $\alpha = \frac32$ or $\frac{\gamma}{\gamma-1}$</td><td>cascade (avalanche) sizes</td><td><a href="#ch8">Ch 8 below</a></td></tr>
-    <tr><td>$L = D - A$, $x^\top Lx = \sum_{(i,j)}(x_i - x_j)^2$</td><td>Laplacian: smooth vectors have low energy</td><td><a href="embeddings.html">Embeddings</a></td></tr>
+    <tr data-nofinal="Sections 8.5–8.7: not in the pruned Ch 8 slides"><td>$p(s) \sim s^{-\alpha}$, $\alpha = \frac32$ or $\frac{\gamma}{\gamma-1}$</td><td>cascade (avalanche) sizes</td><td><a href="#ch8">Ch 8 below</a></td></tr>
+    <tr data-nofinal="not in the graph learning slides"><td>$L = D - A$, $x^\top Lx = \sum_{(i,j)}(x_i - x_j)^2$</td><td>Laplacian: smooth vectors have low energy</td><td><a href="embeddings.html">Embeddings</a></td></tr>
     <tr><td>$P(v\mid u) = e^{z_u\cdot z_v}/\sum_n e^{z_u\cdot z_n}$</td><td>skip-gram objective of DeepWalk / node2vec</td><td><a href="embeddings.html">Embeddings</a></td></tr>
     <tr><td>$h_v^{(l+1)} = \sigma\big(W^{(l)}\cdot\text{agg}\{h_u^{(l)}\}\big)$</td><td>GNN message passing</td><td><a href="embeddings.html">GraphML</a></td></tr>
-    <tr><td>CN, Jaccard, Adamic–Adar, $k_uk_v$; AUC</td><td>link-prediction scores and their evaluation</td><td><a href="embeddings.html">GraphML</a></td></tr>
+    <tr data-nofinal="not in the graph learning slides"><td>CN, Jaccard, Adamic–Adar, $k_uk_v$; AUC</td><td>link-prediction scores and their evaluation</td><td><a href="embeddings.html">GraphML</a></td></tr>
   </tbody>
 </table>
 
@@ -107,7 +107,7 @@
   <p><strong>Comment.</strong> Age alone no longer decides who is largest; fitness can beat a head start. Equal fitness gives back parallel lines of slope ½ (BA).</p>
 </div><div class="sketch" data-sketch="fitness"></div></div>
 
-<div class="eqcard"><div class="eqcard-text">
+<div class="eqcard" data-nofinal="Section 6.4: not in the Ch 6 slides"><div class="eqcard-text">
   <p><strong>2. The self-consistency equation and condensation</strong> (Ch 6)</p>
   <div class="eq">$$\int \rho(\eta)\,\frac{\eta}{C - \eta}\,d\eta = 1, \qquad \text{condensation iff } \int\frac{\eta\rho(\eta)}{1-\eta}d\eta < 1$$</div>
   <p><strong>What drives it.</strong> The total attractiveness must grow like $Cmt$. If no $C$ above $\eta_{\max} = 1$ achieves that, the missing share of links piles onto the fittest nodes.</p>
@@ -163,7 +163,7 @@
   <p><strong>Comment.</strong> Below $\gamma = 3$ only an attack can break the network; above it, the network behaves like a random one.</p>
 </div><div class="sketch" data-sketch="fcgamma"></div></div>
 
-<div class="eqcard"><div class="eqcard-text">
+<div class="eqcard" data-nofinal="Sections 8.5–8.7: not in the pruned Ch 8 slides"><div class="eqcard-text">
   <p><strong>9. Cascade sizes</strong> (Ch 8)</p>
   <div class="eq">$$p(s) \sim s^{-\alpha}, \qquad \alpha = \begin{cases} 3/2 & \gamma \ge 3 \\ \gamma/(\gamma - 1) & 2 &lt; \gamma &lt; 3 \end{cases}$$</div>
   <p><strong>What drives it.</strong> Each failure triggers on average one more (a critical branching process); hubs make long branches more likely.</p>
@@ -171,7 +171,7 @@
   <p><strong>Comment.</strong> No typical blackout size: huge cascades are rare but expected, as in real outage data.</p>
 </div><div class="sketch" data-sketch="cascade"></div></div>
 
-<div class="eqcard"><div class="eqcard-text">
+<div class="eqcard" data-nofinal="not in the graph learning slides"><div class="eqcard-text">
   <p><strong>10. The Katz index</strong> (graph ML)</p>
   <div class="eq">$$S = \sum_{\ell \ge 1}\beta^\ell A^\ell = (I - \beta A)^{-1} - I, \qquad \beta &lt; 1/\lambda_{\max}$$</div>
   <p><strong>What drives it.</strong> It counts all walks between two nodes, each length damped by $\beta^\ell$. The number of walks grows like $\lambda_{\max}^\ell$.</p>
@@ -257,11 +257,13 @@
   <li>In general $p_k$ is a mixture of power laws, one per fitness: $p_k \approx C\int d\eta\,\frac{\rho(\eta)}{\eta}\big(\frac mk\big)^{C/\eta+1}$.</li>
 </ul>
 <p><strong>Measuring fitness.</strong> Take logs: $\ln k_i(t) = \beta(\eta_i)\ln t + B_i$. The slope of $\ln k$ against $\ln t$ gives $\beta$, hence $\eta$ up to the factor $C$. On the Web, $\rho(\eta)$ is exponential: fitness differences are small, and growth amplifies them, $\frac{k_2-k_1}{k_1} \sim t^{(\eta_2-\eta_1)/C}$.</p>
+<div data-nofinal="Section 6.4: not in the Ch 6 slides">
 <p><strong>Bose–Einstein condensation.</strong> Map fitness to energy, $\varepsilon_i = -\frac{1}{\beta_T}\ln\eta_i$ (fitter = lower energy), and each link end to a particle. Two phases, decided only by $\rho(\eta)$:</p>
 <ul>
   <li><em>Fit-get-rich</em> (scale-free): the fittest node becomes the largest hub, closely followed by others.</li>
   <li><em>Winner-takes-all</em> (condensate): happens when $I = \int \frac{\eta\rho(\eta)}{1-\eta}d\eta &lt; 1$ (with $\eta_{\max} = 1$); the fittest nodes keep a finite share $1 - I$ of all links; hub-and-spoke, not scale-free. Example: $\rho = (1+\zeta)(1-\eta)^\zeta$ gives $I = 1/\zeta$, so condensation iff $\zeta &gt; 1$. (The book says one node keeps the share; later work proved it passes to ever fitter latecomers: <a href="evolving.html">Evolving networks</a>.)</li>
 </ul>
+</div>
 <p><strong>Other elementary processes</strong> (Section 6.5; each extends BA):</p>
 <table class="simple">
   <thead><tr><th>Process</th><th>Exponent</th><th>Effect</th></tr></thead>
@@ -327,7 +329,7 @@
     </ol>
   </div>
 </div>
-<div class="callout try">
+<div class="callout try" data-nofinal="Section 6.4: not in the Ch 6 slides">
   <p><strong>Problem.</strong> Two growing networks of $10^6$ nodes. In X the largest hub holds 0.1% of all links and the share keeps falling as X grows; in Y it holds 30% and stays there. Interpret with the Bose gas mapping.</p>
   <div class="hint" data-label="Show solution">
     <ol>
@@ -339,7 +341,7 @@
 </div>
 <h3>Common mistakes</h3>
 <ul>
-  <li>Confusing the growth exponent $\beta(\eta)$ with the Bose-gas $\beta_T$ (inverse temperature).</li>
+  <li data-nofinal="Section 6.4: not in the Ch 6 slides">Confusing the growth exponent $\beta(\eta)$ with the Bose-gas $\beta_T$ (inverse temperature).</li>
   <li>Taking the root $C &lt; \eta_{\max}$: then the fittest node would grow faster than $t$.</li>
   <li>"Fitness makes everything scale-free with $\gamma = 1 + C$": that is for uniform $\rho$ only, with a $1/\ln k$ correction.</li>
   <li>Expecting every extension to lower $\gamma$: most random ingredients raise it.</li>
@@ -461,6 +463,7 @@
 <p>Why we need it: a network works while its nodes can reach each other. Robustness theory predicts, from the degrees alone, how much damage breaks the giant component, and why hubs make networks robust to accidents but fragile to attacks.</p>
 <h3>Must know</h3>
 <p><strong>Percolation.</strong> Occupy each site of a lattice with probability $p$. At a critical $p_c$ a spanning cluster appears (square lattice: $p_c \approx 0.593$). Near $p_c$:</p>
+<div data-nofinal="not in the pruned Ch 8 slides">
 <div class="eq">$$P_\infty \sim (p - p_c)^{\beta_p}, \qquad \langle s\rangle \sim |p - p_c|^{-\gamma_p}, \qquad \xi \sim |p - p_c|^{-\nu}$$</div>
 <dl class="symbols">
   <dt>$P_\infty$</dt><dd>probability that a site belongs to the largest cluster (order parameter)</dd>
@@ -468,6 +471,7 @@
   <dt>$\xi$</dt><dd>correlation length: typical distance within a cluster</dd>
   <dt>$\beta_p, \gamma_p, \nu$</dt><dd>critical exponents: universal (independent of lattice details), unlike $p_c$</dd>
 </dl>
+</div>
 <p>Removing a fraction $f$ of nodes is percolation in reverse: at $f_c$ the giant component falls apart.</p>
 <p><strong>Molloy–Reed criterion.</strong> A node reached along a link must have, on average, at least one more link to pass the path on:</p>
 <div class="eq">$$\kappa = \frac{\langle k^2\rangle}{\langle k\rangle} &gt; 2$$</div>
@@ -497,6 +501,7 @@
   <dt>$f_c$</dt><dd>here the fraction of highest-degree nodes removed; only a few per cent to some tens of per cent</dd>
 </dl>
 <p>Removing hubs cuts $\langle k^2\rangle$ fast, so $\kappa$ reaches 2 quickly. <strong>Robust yet fragile</strong>.</p>
+<div data-nofinal="Sections 8.5–8.7: not in the pruned Ch 8 slides">
 <p><strong>Cascading failures</strong> (Sections 8.5–8.6). Ingredients: a flow on the network, a local breakdown rule, redistribution of load. Avalanche sizes follow</p>
 <div class="eq">$$p(s) \sim s^{-\alpha}, \qquad \alpha = \begin{cases}3/2 & \gamma \ge 3\\ \gamma/(\gamma-1) & 2 &lt; \gamma &lt; 3\end{cases}$$</div>
 <dl class="symbols">
@@ -505,6 +510,7 @@
 </dl>
 <p>Failure propagation model: a node fails when a fraction $\varphi$ of its neighbours has failed. High $\langle k\rangle$: cascades die out; low: global cascades; in between: power-law sizes.</p>
 <p><strong>Building robustness</strong> (Section 8.7). Maximise $f_c^{\text{tot}} = f_c^{\text{rand}} + f_c^{\text{targ}}$. Optimum: a bimodal degree distribution, a few hubs ($k_{\max} \sim N^{2/3}$) and many nodes of equal degree.</p>
+</div>
 
 <h3>Exam-style problems</h3>
 <div class="callout try">
@@ -551,7 +557,7 @@
     </ol>
   </div>
 </div>
-<div class="callout try">
+<div class="callout try" data-nofinal="Sections 8.5–8.7: not in the pruned Ch 8 slides">
   <p><strong>Problem.</strong> In the branching model of cascading failures, avalanche sizes $s$ follow $p(s) \sim s^{-\alpha}$, with $\alpha = 3/2$ when the degree exponent is $\gamma &gt; 3$ (and for random networks) and $\alpha = \gamma/(\gamma - 1)$ when $2 &lt; \gamma &lt; 3$. Compare a random network with a scale-free one with $\gamma = 2.5$. Which has relatively more very large blackouts, and why are both worrying?</p>
   <div class="hint" data-label="Show solution">
     <ol>
@@ -582,6 +588,7 @@
   <li><strong>Features</strong>: hand-made (degree, clustering, distances) or learned (embeddings, GNNs).</li>
   <li><strong>Transductive</strong> methods embed only the nodes seen in training; <strong>inductive</strong> ones (GNNs) apply to new nodes.</li>
 </ul>
+<div data-nofinal="not in the graph learning slides">
 <p><strong>Link prediction scores</strong> for an unlinked pair $u, v$:</p>
 <div class="eq">$$\begin{gathered} \text{CN} = |N(u)\cap N(v)|, \\ \text{J} = \frac{|N(u)\cap N(v)|}{|N(u)\cup N(v)|}, \\ \text{AA} = \sum_{w \in N(u)\cap N(v)}\frac{1}{\ln k_w}, \\ \text{PA} = k_uk_v \end{gathered}$$</div>
 <dl class="symbols">
@@ -595,6 +602,7 @@
 <dl class="symbols">
   <dt>AUC</dt><dd>0.5 = guessing, 1 = perfect ranking</dd>
 </dl>
+</div>
 <p><strong>Graph neural networks</strong>: each layer mixes a node's vector with its neighbours' (message passing):</p>
 <div class="eq">$$h_v^{(l+1)} = \sigma\Big(W^{(l)}\cdot\operatorname{mean}\{h_u^{(l)} : u \in \{v\}\cup N(v)\}\Big)$$</div>
 <dl class="symbols">
@@ -605,7 +613,7 @@
 <p>GCN (Kipf &amp; Welling 2017) in matrix form: $H^{(l+1)} = \sigma\big(\tilde D^{-1/2}\tilde A\tilde D^{-1/2}H^{(l)}W^{(l)}\big)$ with $\tilde A = A + I$ and $\tilde D$ its degree matrix. After $l$ layers a node sees its $l$-hop neighbourhood. Many layers: all vectors become alike (over-smoothing).</p>
 
 <h3>Exam-style problems</h3>
-<div class="callout try">
+<div class="callout try" data-nofinal="not in the graph learning slides">
   <p><strong>Problem.</strong> Links: A–B, A–C, B–C, B–D, C–D, D–E, D–F, E–F, D–G. Score the pairs A–D, B–E, E–G with CN, Jaccard, Adamic–Adar and PA. Which pair does each score rank first?</p>
   <div class="hint" data-label="Show solution">
     <ol>
@@ -617,7 +625,7 @@
     </ol>
   </div>
 </div>
-<div class="callout try">
+<div class="callout try" data-nofinal="not in the graph learning slides">
   <p><strong>Problem.</strong> Hidden links score 0.9, 0.4, 0.7; non-links score 0.5, 0.1, 0.7. Compute the AUC.</p>
   <div class="hint" data-label="Show solution">
     <ol>
@@ -639,7 +647,7 @@
     </ol>
   </div>
 </div>
-<div class="callout try">
+<div class="callout try" data-nofinal="not in the graph learning slides">
   <p><strong>Problem.</strong> With 10% of links hidden, common neighbours score AUC $\approx 0.96$ on the collaboration network but $\approx 0.56$ on the protein network. Explain using Ch 2–3 concepts.</p>
   <div class="hint" data-label="Show solution">
     <ol>
@@ -651,8 +659,8 @@
 </div>
 <h3>Common mistakes</h3>
 <ul>
-  <li>Evaluating link prediction on the links used to compute the scores: hide them first.</li>
-  <li>Reading AUC = 0.5 as "half the links found": it means no better than chance.</li>
+  <li data-nofinal="not in the graph learning slides">Evaluating link prediction on the links used to compute the scores: hide them first.</li>
+  <li data-nofinal="not in the graph learning slides">Reading AUC = 0.5 as "half the links found": it means no better than chance.</li>
   <li>Stacking many GNN layers "to see more": over-smoothing erases the information.</li>
 </ul>
 <p class="small">Pages: <a href="graphml.html">Intro to graph ML</a>, <a href="ch2-clustering.html">Clustering</a>.</p>
@@ -663,6 +671,7 @@
 <h2>Node embeddings</h2>
 <p>Why we need it: a classifier needs a fixed-length vector per node. An embedding $z_v \in \mathbb R^d$ places nodes so that nodes close in the network are close in space; any standard ML method can then use them.</p>
 <h3>Must know</h3>
+<div data-nofinal="not in the graph learning slides">
 <p><strong>Spectral embedding.</strong> Graph Laplacian and its quadratic form:</p>
 <div class="eq">$$L = D - A, \qquad x^\top L x = \sum_{(i,j)\in E}(x_i - x_j)^2, \qquad \mathcal L = I - D^{-1/2}AD^{-1/2}$$</div>
 <dl class="symbols">
@@ -675,6 +684,7 @@
   <li>Smallest eigenvalue 0, eigenvector constant; number of zero eigenvalues = number of components.</li>
   <li>Second eigenvector (<strong>Fiedler vector</strong>): lowest-energy non-trivial embedding; its sign gives a two-way cut. Further eigenvectors give more coordinates.</li>
 </ul>
+</div>
 <p><strong>Random-walk embeddings.</strong> DeepWalk (Perozzi et al. 2014): run short uniform random walks, treat them as sentences and nodes as words, train word2vec's skip-gram:</p>
 <div class="eq">$$\max \sum_{u}\sum_{v \in \mathcal N_w(u)}\log P(v\mid u), \qquad P(v\mid u) = \frac{e^{z_u\cdot z_v}}{\sum_{n}e^{z_u\cdot z_n}}$$</div>
 <dl class="symbols">
@@ -692,7 +702,7 @@
 <p>$p = q = 1$ gives DeepWalk. Embeddings are transductive: a new node needs retraining.</p>
 
 <h3>Exam-style problems</h3>
-<div class="callout try">
+<div class="callout try" data-nofinal="not in the graph learning slides">
   <p><strong>Problem.</strong> Two triangles joined by a bridge (links 1–2, 1–3, 2–3, 3–4, 4–5, 4–6, 5–6). For $x = (1,1,1,-1,-1,-1)$ compute $x^\top Lx$ and the Rayleigh quotient $x^\top Lx/x^\top x$. The true $\lambda_2 = 0.44$; what does the Fiedler vector do?</p>
   <div class="hint" data-label="Show solution">
     <ol>
@@ -712,7 +722,7 @@
     </ol>
   </div>
 </div>
-<div class="callout try">
+<div class="callout try" data-nofinal="not in the graph learning slides">
   <p><strong>Problem.</strong> Compare spectral embedding and DeepWalk: what does each need to compute, what similarity does it capture, and what can neither do for a node added tomorrow?</p>
   <div class="hint" data-label="Show solution">
     <ol>
@@ -724,7 +734,7 @@
 </div>
 <h3>Common mistakes</h3>
 <ul>
-  <li>Using the eigenvector of the <em>largest</em> Laplacian eigenvalue for the cut: it is the second <em>smallest</em>.</li>
+  <li data-nofinal="not in the graph learning slides">Using the eigenvector of the <em>largest</em> Laplacian eigenvalue for the cut: it is the second <em>smallest</em>.</li>
   <li>Mixing up $p$ and $q$: $p$ controls returning, $q$ controls moving outward.</li>
   <li>Comparing embedding coordinates across separate training runs: they are defined only up to rotation.</li>
 </ul>
@@ -920,7 +930,7 @@
   </ol>
   <div class="explain">$\beta = \ln(k_2/k_1)/\ln(t_2/t_1)$: $\ln 4/\ln 16 = 0.5$ and $\ln 2/\ln 16 = 0.25$. This is how fitness is measured from data: on a log–log plot of $k_i(t)$, fitter nodes have steeper lines.</div>
 </div>
-<div class="quiz" data-topic="Ch 6 · Evolving networks" data-answer="3">
+<div class="quiz" data-topic="Ch 6 · Evolving networks" data-answer="3" data-nofinal="Section 6.4: not in the Ch 6 slides">
   <p>In the fitness model's Bose–Einstein phase, the fittest node keeps a finite share of all links even as $N \to \infty$; in the "fit-get-rich" phase every hub's share shrinks to zero. A messaging service holds 70% of all user links and its share does not fall as the market grows. Which phase does this suggest?</p>
   <ol>
     <li data-why="In fit-get-rich, the largest hub's share vanishes as N grows.">Fit-get-rich: the fittest node is just a large hub.</li>
@@ -1112,7 +1122,7 @@
   </ol>
   <div class="explain">The same hubs that make scale-free networks robust to random failure make them fragile to attack: robust yet fragile.</div>
 </div>
-<div class="quiz" data-topic="Ch 8 · Robustness" data-answer="1">
+<div class="quiz" data-topic="Ch 8 · Robustness" data-answer="1" data-nofinal="Sections 8.5–8.7: not in the pruned Ch 8 slides">
   <p>A network has $f_c = 0.95$ against random failures, yet one failure triggers a blackout across a third of it. How can both be true?</p>
   <ol>
     <li>$f_c$ assumes independent removals; in a cascading failure each failure overloads neighbours, so failures are correlated and spread along the links.</li>
@@ -1133,7 +1143,7 @@
   <div class="explain">A has a large $\kappa$ (high $f_c$ to random failures) but depends on three nodes. B has a smaller $\kappa$ but no single point of failure.</div>
 </div>
 
-<div class="quiz" data-topic="GraphML · node embeddings" data-answer="2">
+<div class="quiz" data-topic="GraphML · node embeddings" data-answer="2" data-nofinal="not in the graph learning slides">
   <p>In link prediction you hide some links and score all unlinked pairs. The AUC is the probability that a hidden (true) link scores higher than a random non-link. A method gets AUC = 0.5 on the power grid. What does that mean?</p>
   <ol>
     <li data-why="An AUC of 0.5 is what random guessing gives.">It predicts half the missing links correctly, which is good.</li>
@@ -1143,7 +1153,7 @@
   </ol>
   <div class="explain">AUC 1 is a perfect ranking and 0.5 a random one. Always compare with simple baselines such as common neighbours.</div>
 </div>
-<div class="quiz" data-topic="GraphML · node embeddings" data-answer="4">
+<div class="quiz" data-topic="GraphML · node embeddings" data-answer="4" data-nofinal="not in the graph learning slides">
   <p>The common-neighbours score of a pair is $s_{ij} = |N(i) \cap N(j)|$, the number of neighbours they share. It predicts hidden links well in the collaboration network (AUC about 0.96) but poorly in the protein network (about 0.56). Why?</p>
   <ol>
     <li data-why="The protein network is not too small; it has thousands of links.">The protein network is too small.</li>
@@ -1153,7 +1163,7 @@
   </ol>
   <div class="explain">A link-prediction score works when the network's structure matches its assumption. For proteins, paths of length 3 work better than shared neighbours (Kovács et al. 2019).</div>
 </div>
-<div class="quiz" data-topic="GraphML · node embeddings" data-answer="1">
+<div class="quiz" data-topic="GraphML · node embeddings" data-answer="1" data-nofinal="not in the graph learning slides">
   <p>The Jaccard score $J_{ij} = |N(i) \cap N(j)| / |N(i) \cup N(j)|$ normalizes shared neighbours. Node $i$ has neighbours {a, b, c} and node $j$ has {b, c, d, e, f}. What is $J_{ij}$, and why normalize at all?</p>
   <ol>
     <li>$J = 2/6 \approx 0.33$; without normalizing, hubs would share many neighbours with everyone just because they have many.</li>
@@ -1163,7 +1173,7 @@
   </ol>
   <div class="explain">Intersection {b, c}, union {a, b, c, d, e, f}. Normalizing by the union removes the advantage that high-degree nodes would otherwise have.</div>
 </div>
-<div class="quiz" data-topic="GraphML · node embeddings" data-answer="3">
+<div class="quiz" data-topic="GraphML · node embeddings" data-answer="3" data-nofinal="not in the graph learning slides">
   <p>A spectral embedding uses eigenvectors of the Laplacian $L = D - A$. The signs of the Fiedler vector (the second eigenvector) split the network in two. For six nodes it is $(-0.5, -0.4, -0.1, 0.2, 0.4, 0.4)$. What split does it suggest, and which nodes are borderline?</p>
   <ol>
     <li data-why="The split follows the signs, so node 3 (−0.1) is on the negative side.">{1, 2} and {3, 4, 5, 6}, with no borderline nodes.</li>

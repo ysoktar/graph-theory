@@ -21,6 +21,7 @@
   <li><strong>Ağda bir benzerlik kavramı</strong>, kod çözücünün yeniden üretmesi gereken: $\mathbf z_u^{T}\mathbf z_v \approx \text{benzerlik}(u, v)$. Yöntemleri ayıran, benzerliğin seçimidir.</li>
 </ol>
 
+<div data-nofinal="çizge öğrenmesi slaytlarında yok">
 <h3>Spektral gömme: benzerlik = bağlı olmak</h3>
 <p>Bağlı düğümleri yakına koyun: bağlantılar üzerinden $\sum_{(u,v)} \lVert\mathbf z_u - \mathbf z_v\rVert^2$'yi, tüm vektörlerin tek noktaya çökmesini önleyen bir kısıtla küçültün. Çözümü, normalleştirilmiş Laplasyenin en küçük özdeğerli özvektörleri verir (<em>Laplasyen öz haritaları</em>):</p>
 <div class="eq">$$\mathcal L = I - D^{-1/2} A D^{-1/2}.$$</div>
@@ -30,7 +31,7 @@
   <dt>$I$</dt><dd>birim matris</dd>
 </dl>
 <p>İlk özvektör önemsizdir (yeniden ölçeklemeden sonra sabit). İkincisi, <em>Fiedler vektörü</em>, gerçel değerlere gevşetilmiş en iyi iki gruplu kesimdir: işareti ağı böler (<a href="communities.html">spektral ikiye bölme</a>). Sonraki özvektörler koordinat ekler.</p>
-
+</div>
 <h3>Rastgele yürüyüş gömmeleri: benzerlik = aynı yürüyüşlerde görünmek</h3>
 <p>DeepWalk (Perozzi, Al-Rfou ve Skiena 2014) ve node2vec (Grover ve Leskovec 2016) her düğümden kısa rastgele yürüyüşler başlatır ve bir yürüyüşte $u$'nun bir penceresi içinde görünen $v$'ye $u$'nun <em>bağlamı</em> der. Sonra gözlenen bağlamların olasılığını en büyütürler:</p>
 <div class="eq">$$\max_Z \sum_u \sum_{v \in N_R(u)} \log P(v \mid \mathbf z_u), \qquad P(v \mid \mathbf z_u) = \frac{e^{\mathbf z_u^{T}\mathbf z_v}}{\sum_{n} e^{\mathbf z_u^{T}\mathbf z_n}}.$$</div>

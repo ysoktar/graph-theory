@@ -59,11 +59,11 @@
     <tr><td>$\kappa = \langle k^2\rangle/\langle k\rangle &gt; 2$</td><td>Molloy–Reed: dev bileşen vardır</td><td><a href="robustness.html">Dayanıklılık</a></td></tr>
     <tr><td>$f_c = 1 - 1/(\kappa - 1)$</td><td>ağı bölmek için gereken rastgele bozulmalar</td><td><a href="robustness.html">Dayanıklılık</a></td></tr>
     <tr><td>$f_c^{ER} = 1 - 1/\langle k\rangle$</td><td>rastgele bir ağ için aynısı</td><td><a href="robustness.html">Dayanıklılık</a></td></tr>
-    <tr><td>$p(s) \sim s^{-\alpha}$, $\alpha = \frac32$ ya da $\frac{\gamma}{\gamma-1}$</td><td>kademe (çığ) büyüklükleri</td><td><a href="#ch8">aşağıda 8. Bölüm</a></td></tr>
-    <tr><td>$L = D - A$, $x^\top Lx = \sum_{(i,j)}(x_i - x_j)^2$</td><td>Laplace matrisi: düzgün vektörlerin enerjisi düşüktür</td><td><a href="embeddings.html">Gömmeler</a></td></tr>
+    <tr data-nofinal="Bölüm 8.5–8.7: kısaltılmış 8. Bölüm slaytlarında yok"><td>$p(s) \sim s^{-\alpha}$, $\alpha = \frac32$ ya da $\frac{\gamma}{\gamma-1}$</td><td>kademe (çığ) büyüklükleri</td><td><a href="#ch8">aşağıda 8. Bölüm</a></td></tr>
+    <tr data-nofinal="çizge öğrenmesi slaytlarında yok"><td>$L = D - A$, $x^\top Lx = \sum_{(i,j)}(x_i - x_j)^2$</td><td>Laplace matrisi: düzgün vektörlerin enerjisi düşüktür</td><td><a href="embeddings.html">Gömmeler</a></td></tr>
     <tr><td>$P(v\mid u) = e^{z_u\cdot z_v}/\sum_n e^{z_u\cdot z_n}$</td><td>DeepWalk / node2vec'in skip-gram amacı</td><td><a href="embeddings.html">Gömmeler</a></td></tr>
     <tr><td>$h_v^{(l+1)} = \sigma\big(W^{(l)}\cdot\text{agg}\{h_u^{(l)}\}\big)$</td><td>GNN mesaj iletimi</td><td><a href="embeddings.html">Çizge ML</a></td></tr>
-    <tr><td>CN, Jaccard, Adamic–Adar, $k_uk_v$; AUC</td><td>bağlantı tahmini puanları ve değerlendirilmeleri</td><td><a href="embeddings.html">Çizge ML</a></td></tr>
+    <tr data-nofinal="çizge öğrenmesi slaytlarında yok"><td>CN, Jaccard, Adamic–Adar, $k_uk_v$; AUC</td><td>bağlantı tahmini puanları ve değerlendirilmeleri</td><td><a href="embeddings.html">Çizge ML</a></td></tr>
   </tbody>
 </table>
 
@@ -92,7 +92,7 @@
   <p><strong>Yorum.</strong> En büyüğe artık yalnızca yaş karar vermez; uygunluk erken başlamayı yenebilir. Eşit uygunluk eğimi ½ olan paralel çizgileri (BA) geri verir.</p>
 </div><div class="sketch" data-sketch="fitness"></div></div>
 
-<div class="eqcard"><div class="eqcard-text">
+<div class="eqcard" data-nofinal="Bölüm 6.4: 6. Bölüm slaytlarında yok"><div class="eqcard-text">
   <p><strong>2. Öz tutarlılık denklemi ve yoğuşma</strong> (6. Bölüm)</p>
   <div class="eq">$$\int \rho(\eta)\,\frac{\eta}{C - \eta}\,d\eta = 1, \qquad \text{yoğuşma} \iff \int\frac{\eta\rho(\eta)}{1-\eta}d\eta < 1$$</div>
   <p><strong>Onu ne yönlendirir.</strong> Toplam çekicilik $Cmt$ gibi büyümelidir. $\eta_{\max} = 1$'in üstündeki hiçbir $C$ bunu sağlayamazsa eksik bağlantı payı en uygun düğümlerde birikir.</p>
@@ -148,7 +148,7 @@
   <p><strong>Yorum.</strong> $\gamma = 3$'ün altında ağı yalnızca bir saldırı kırabilir; üstünde ağ rastgele bir ağ gibi davranır.</p>
 </div><div class="sketch" data-sketch="fcgamma"></div></div>
 
-<div class="eqcard"><div class="eqcard-text">
+<div class="eqcard" data-nofinal="Bölüm 8.5–8.7: kısaltılmış 8. Bölüm slaytlarında yok"><div class="eqcard-text">
   <p><strong>9. Çığ boyutları</strong> (8. Bölüm)</p>
   <div class="eq">$$p(s) \sim s^{-\alpha}, \qquad \alpha = \begin{cases} 3/2 & \gamma \ge 3 \\ \gamma/(\gamma - 1) & 2 &lt; \gamma &lt; 3 \end{cases}$$</div>
   <p><strong>Onu ne yönlendirir.</strong> Her bozulma ortalamada bir bozulma daha tetikler (kritik bir dallanma süreci); merkez düğümler uzun dalları daha olası kılar.</p>
@@ -156,7 +156,7 @@
   <p><strong>Yorum.</strong> Tipik bir kesinti boyutu yoktur: dev çığlar nadir ama beklenendir, gerçek kesinti verilerindeki gibi.</p>
 </div><div class="sketch" data-sketch="cascade"></div></div>
 
-<div class="eqcard"><div class="eqcard-text">
+<div class="eqcard" data-nofinal="çizge öğrenmesi slaytlarında yok"><div class="eqcard-text">
   <p><strong>10. Katz indeksi</strong> (çizge ML)</p>
   <div class="eq">$$S = \sum_{\ell \ge 1}\beta^\ell A^\ell = (I - \beta A)^{-1} - I, \qquad \beta &lt; 1/\lambda_{\max}$$</div>
   <p><strong>Onu ne yönlendirir.</strong> İki düğüm arasındaki tüm yürüyüşleri sayar, her uzunluğu $\beta^\ell$ ile sönümleyerek. Yürüyüş sayısı $\lambda_{\max}^\ell$ gibi büyür.</p>
@@ -242,11 +242,13 @@
   <li>Genel olarak $p_k$, her uygunluk için bir tane olmak üzere kuvvet yasalarının bir karışımıdır: $p_k \approx C\int d\eta\,\frac{\rho(\eta)}{\eta}\big(\frac mk\big)^{C/\eta+1}$.</li>
 </ul>
 <p><strong>Uygunluğu ölçmek.</strong> Logaritma alın: $\ln k_i(t) = \beta(\eta_i)\ln t + B_i$. $\ln k$'nın $\ln t$'ye karşı eğimi $\beta$'yı, dolayısıyla $C$ çarpanına kadar $\eta$'yı verir. Web'de $\rho(\eta)$ üsteldir: uygunluk farkları küçüktür ve büyüme onları büyütür, $\frac{k_2-k_1}{k_1} \sim t^{(\eta_2-\eta_1)/C}$.</p>
+<div data-nofinal="Bölüm 6.4: 6. Bölüm slaytlarında yok">
 <p><strong>Bose–Einstein yoğuşması.</strong> Uygunluğu enerjiye eşleyin, $\varepsilon_i = -\frac{1}{\beta_T}\ln\eta_i$ (daha uygun = daha düşük enerji), her bağlantı ucunu da bir parçacığa. Yalnızca $\rho(\eta)$'nın belirlediği iki evre vardır:</p>
 <ul>
   <li><em>Uygun olan zenginleşir</em> (ölçekten bağımsız): en uygun düğüm en büyük merkez düğüm olur, diğerleri onu yakından izler.</li>
   <li><em>Kazanan her şeyi alır</em> (yoğuşma): $I = \int \frac{\eta\rho(\eta)}{1-\eta}d\eta &lt; 1$ olduğunda ($\eta_{\max} = 1$ ile) gerçekleşir; en uygun düğümler tüm bağlantıların sonlu bir payını, $1 - I$, korur; merkez ve kollar yapısı, ölçekten bağımsız değil. Örnek: $\rho = (1+\zeta)(1-\eta)^\zeta$ için $I = 1/\zeta$, yani yoğuşma ancak ve ancak $\zeta &gt; 1$ iken olur. (Kitap payı tek bir düğümün koruduğunu söyler; sonraki çalışmalar payın giderek daha uygun geç gelenlere geçtiğini kanıtladı: <a href="evolving.html">Evrilen ağlar</a>.)</li>
 </ul>
+</div>
 <p><strong>Diğer temel süreçler</strong> (Bölüm 6.5; her biri BA'yı genişletir):</p>
 <table class="simple">
   <thead><tr><th>Süreç</th><th>Üstel</th><th>Etki</th></tr></thead>
@@ -312,7 +314,7 @@
     </ol>
   </div>
 </div>
-<div class="callout try">
+<div class="callout try" data-nofinal="Bölüm 6.4: 6. Bölüm slaytlarında yok">
   <p><strong>Problem.</strong> $10^6$ düğümlü iki büyüyen ağ. X'te en büyük merkez düğüm tüm bağlantıların %0.1'ini tutuyor ve X büyüdükçe bu pay düşmeye devam ediyor; Y'de %30'unu tutuyor ve orada kalıyor. Bose gazı eşlemesiyle yorumlayın.</p>
   <div class="hint" data-label="Çözümü göster">
     <ol>
@@ -324,7 +326,7 @@
 </div>
 <h3>Sık yapılan hatalar</h3>
 <ul>
-  <li>Büyüme üsteli $\beta(\eta)$'yı Bose gazının $\beta_T$'si (ters sıcaklık) ile karıştırmak.</li>
+  <li data-nofinal="Bölüm 6.4: 6. Bölüm slaytlarında yok">Büyüme üsteli $\beta(\eta)$'yı Bose gazının $\beta_T$'si (ters sıcaklık) ile karıştırmak.</li>
   <li>$C &lt; \eta_{\max}$ olan kökü almak: o zaman en uygun düğüm $t$'den hızlı büyürdü.</li>
   <li>“Uygunluk her şeyi $\gamma = 1 + C$ ile ölçekten bağımsız yapar”: bu yalnızca düzgün $\rho$ içindir ve $1/\ln k$ düzeltmesi vardır.</li>
   <li>Her uzantının $\gamma$'yı düşürmesini beklemek: rastgele bileşenlerin çoğu onu yükseltir.</li>
@@ -446,6 +448,7 @@
 <p>Neden gerekli: bir ağ, düğümleri birbirine ulaşabildiği sürece çalışır. Dayanıklılık kuramı, yalnızca derecelerden, dev bileşeni hangi hasarın böleceğini ve merkez düğümlerin ağları neden kazalara karşı dayanıklı ama saldırılara karşı kırılgan yaptığını öngörür.</p>
 <h3>Bilinmesi gerekenler</h3>
 <p><strong>Perkolasyon.</strong> Bir kafesin her noktasını $p$ olasılıkla doldurun. Kritik bir $p_c$'de bir uçtan uca küme ortaya çıkar (kare kafes: $p_c \approx 0.593$). $p_c$ yakınında:</p>
+<div data-nofinal="kısaltılmış 8. Bölüm slaytlarında yok">
 <div class="eq">$$P_\infty \sim (p - p_c)^{\beta_p}, \qquad \langle s\rangle \sim |p - p_c|^{-\gamma_p}, \qquad \xi \sim |p - p_c|^{-\nu}$$</div>
 <dl class="symbols">
   <dt>$P_\infty$</dt><dd>bir noktanın en büyük kümeye ait olma olasılığı (düzen parametresi)</dd>
@@ -453,6 +456,7 @@
   <dt>$\xi$</dt><dd>korelasyon uzunluğu: bir küme içindeki tipik uzaklık</dd>
   <dt>$\beta_p, \gamma_p, \nu$</dt><dd>kritik üsteller: $p_c$'den farklı olarak evrenseldir (kafesin ayrıntılarından bağımsız)</dd>
 </dl>
+</div>
 <p>Düğümlerin $f$ oranını silmek tersine perkolasyondur: $f_c$'de dev bileşen dağılır.</p>
 <p><strong>Molloy–Reed ölçütü.</strong> Bir bağlantı boyunca ulaşılan bir düğümün, yolu sürdürmek için ortalamada en az bir bağlantısı daha olmalıdır:</p>
 <div class="eq">$$\kappa = \frac{\langle k^2\rangle}{\langle k\rangle} &gt; 2$$</div>
@@ -482,6 +486,7 @@
   <dt>$f_c$</dt><dd>burada silinen en yüksek dereceli düğümlerin oranı; yalnızca yüzde birkaç ile yüzde birkaç on arası</dd>
 </dl>
 <p>Merkez düğümleri silmek $\langle k^2\rangle$'yi hızla düşürür; bu yüzden $\kappa$ çabucak 2'ye ulaşır. <strong>Dayanıklı ama kırılgan</strong>.</p>
+<div data-nofinal="Bölüm 8.5–8.7: kısaltılmış 8. Bölüm slaytlarında yok">
 <p><strong>Kademeli çöküşler</strong> (Bölüm 8.5–8.6). Bileşenler: ağ üzerinde bir akış, yerel bir çökme kuralı, yükün yeniden dağıtılması. Çığ büyüklükleri şuna uyar:</p>
 <div class="eq">$$p(s) \sim s^{-\alpha}, \qquad \alpha = \begin{cases}3/2 & \gamma \ge 3\\ \gamma/(\gamma-1) & 2 &lt; \gamma &lt; 3\end{cases}$$</div>
 <dl class="symbols">
@@ -490,6 +495,7 @@
 </dl>
 <p>Arıza yayılım modeli: bir düğüm, komşularının $\varphi$ oranı bozulduğunda bozulur. Yüksek $\langle k\rangle$: kademeler söner; düşük: küresel kademeler; arada: kuvvet yasası büyüklükleri.</p>
 <p><strong>Dayanıklılık kurmak</strong> (Bölüm 8.7). $f_c^{\text{top}} = f_c^{\text{rast}} + f_c^{\text{hedef}}$'i en büyük yapın. En iyisi: iki tepeli bir derece dağılımı; birkaç merkez düğüm ($k_{\max} \sim N^{2/3}$) ve eşit dereceli birçok düğüm.</p>
+</div>
 
 <h3>Sınav tarzı problemler</h3>
 <div class="callout try">
@@ -536,7 +542,7 @@
     </ol>
   </div>
 </div>
-<div class="callout try">
+<div class="callout try" data-nofinal="Bölüm 8.5–8.7: kısaltılmış 8. Bölüm slaytlarında yok">
   <p><strong>Problem.</strong> Kademeli çöküşlerin dallanma modelinde çığ büyüklükleri $s$, $p(s) \sim s^{-\alpha}$'ya uyar; derece üsteli $\gamma &gt; 3$ iken (ve rastgele ağlar için) $\alpha = 3/2$, $2 &lt; \gamma &lt; 3$ iken $\alpha = \gamma/(\gamma - 1)$'dir. Rastgele bir ağı $\gamma = 2.5$ olan ölçekten bağımsız bir ağla karşılaştırın. Hangisinde görece daha çok çok büyük kesinti olur ve ikisi de neden endişe vericidir?</p>
   <div class="hint" data-label="Çözümü göster">
     <ol>
@@ -567,6 +573,7 @@
   <li><strong>Öznitelikler</strong>: elle yapılmış (derece, kümelenme, uzaklıklar) ya da öğrenilmiş (gömmeler, GNN'ler).</li>
   <li><strong>Dönüştürücü (transductive)</strong> yöntemler yalnızca eğitimde görülen düğümleri gömer; <strong>tümevarımsal (inductive)</strong> olanlar (GNN'ler) yeni düğümlere de uygulanır.</li>
 </ul>
+<div data-nofinal="çizge öğrenmesi slaytlarında yok">
 <p>Bağlı olmayan bir $u, v$ çifti için <strong>bağlantı tahmini puanları</strong>:</p>
 <div class="eq">$$\begin{gathered} \text{CN} = |N(u)\cap N(v)|, \\ \text{J} = \frac{|N(u)\cap N(v)|}{|N(u)\cup N(v)|}, \\ \text{AA} = \sum_{w \in N(u)\cap N(v)}\frac{1}{\ln k_w}, \\ \text{PA} = k_uk_v \end{gathered}$$</div>
 <dl class="symbols">
@@ -580,6 +587,7 @@
 <dl class="symbols">
   <dt>AUC</dt><dd>0.5 = tahmin etmek, 1 = kusursuz sıralama</dd>
 </dl>
+</div>
 <p><strong>Çizge sinir ağları</strong>: her katman bir düğümün vektörünü komşularınınkilerle karıştırır (mesaj iletimi):</p>
 <div class="eq">$$h_v^{(l+1)} = \sigma\Big(W^{(l)}\cdot\operatorname{mean}\{h_u^{(l)} : u \in \{v\}\cup N(v)\}\Big)$$</div>
 <dl class="symbols">
@@ -590,7 +598,7 @@
 <p>Matris biçiminde GCN (Kipf ve Welling 2017): $\tilde A = A + I$ ve $\tilde D$ onun derece matrisi olmak üzere $H^{(l+1)} = \sigma\big(\tilde D^{-1/2}\tilde A\tilde D^{-1/2}H^{(l)}W^{(l)}\big)$. $l$ katmandan sonra bir düğüm $l$ adımlık komşuluğunu görür. Çok sayıda katman: tüm vektörler birbirine benzer (aşırı düzleşme).</p>
 
 <h3>Sınav tarzı problemler</h3>
-<div class="callout try">
+<div class="callout try" data-nofinal="çizge öğrenmesi slaytlarında yok">
   <p><strong>Problem.</strong> Bağlantılar: A–B, A–C, B–C, B–D, C–D, D–E, D–F, E–F, D–G. A–D, B–E, E–G çiftlerini CN, Jaccard, Adamic–Adar ve PA ile puanlayın. Her puan hangi çifti ilk sıraya koyar?</p>
   <div class="hint" data-label="Çözümü göster">
     <ol>
@@ -602,7 +610,7 @@
     </ol>
   </div>
 </div>
-<div class="callout try">
+<div class="callout try" data-nofinal="çizge öğrenmesi slaytlarında yok">
   <p><strong>Problem.</strong> Gizlenmiş bağlantıların puanları 0.9, 0.4, 0.7; bağlantısız çiftlerinki 0.5, 0.1, 0.7. AUC'yi hesaplayın.</p>
   <div class="hint" data-label="Çözümü göster">
     <ol>
@@ -624,7 +632,7 @@
     </ol>
   </div>
 </div>
-<div class="callout try">
+<div class="callout try" data-nofinal="çizge öğrenmesi slaytlarında yok">
   <p><strong>Problem.</strong> Bağlantıların %10'u gizlendiğinde ortak komşular iş birliği ağında AUC $\approx 0.96$, protein ağında ise $\approx 0.56$ alıyor. 2–3. Bölümlerin kavramlarıyla açıklayın.</p>
   <div class="hint" data-label="Çözümü göster">
     <ol>
@@ -636,8 +644,8 @@
 </div>
 <h3>Sık yapılan hatalar</h3>
 <ul>
-  <li>Bağlantı tahminini puanları hesaplamak için kullanılan bağlantılar üzerinde değerlendirmek: önce onları gizleyin.</li>
-  <li>AUC = 0.5'i “bağlantıların yarısı bulundu” diye okumak: şanstan iyi olmadığı anlamına gelir.</li>
+  <li data-nofinal="çizge öğrenmesi slaytlarında yok">Bağlantı tahminini puanları hesaplamak için kullanılan bağlantılar üzerinde değerlendirmek: önce onları gizleyin.</li>
+  <li data-nofinal="çizge öğrenmesi slaytlarında yok">AUC = 0.5'i “bağlantıların yarısı bulundu” diye okumak: şanstan iyi olmadığı anlamına gelir.</li>
   <li>“Daha çok görmek için” çok sayıda GNN katmanı üst üste koymak: aşırı düzleşme bilgiyi siler.</li>
 </ul>
 <p class="small">Sayfalar: <a href="graphml.html">Çizge ML'ye giriş</a>, <a href="ch2-clustering.html">Kümelenme</a>.</p>
@@ -648,6 +656,7 @@
 <h2>Düğüm gömmeleri</h2>
 <p>Neden gerekli: bir sınıflandırıcı düğüm başına sabit uzunlukta bir vektör ister. Bir gömme $z_v \in \mathbb R^d$, düğümleri ağda yakın olanlar uzayda da yakın olacak biçimde yerleştirir; böylece herhangi bir standart ML yöntemi onları kullanabilir.</p>
 <h3>Bilinmesi gerekenler</h3>
+<div data-nofinal="çizge öğrenmesi slaytlarında yok">
 <p><strong>Spektral gömme.</strong> Çizge Laplace matrisi ve karesel biçimi:</p>
 <div class="eq">$$L = D - A, \qquad x^\top L x = \sum_{(i,j)\in E}(x_i - x_j)^2, \qquad \mathcal L = I - D^{-1/2}AD^{-1/2}$$</div>
 <dl class="symbols">
@@ -660,6 +669,7 @@
   <li>En küçük özdeğer 0'dır, özvektörü sabittir; sıfır özdeğerlerin sayısı = bileşen sayısı.</li>
   <li>İkinci özvektör (<strong>Fiedler vektörü</strong>): en düşük enerjili önemsiz olmayan gömme; işareti ikili bir kesim verir. Diğer özvektörler daha fazla koordinat verir.</li>
 </ul>
+</div>
 <p><strong>Rastgele yürüyüş gömmeleri.</strong> DeepWalk (Perozzi ve ark. 2014): kısa düzgün rastgele yürüyüşler çalıştırın, onları cümle, düğümleri kelime olarak ele alın, word2vec'in skip-gram'ini eğitin:</p>
 <div class="eq">$$\max \sum_{u}\sum_{v \in \mathcal N_w(u)}\log P(v\mid u), \qquad P(v\mid u) = \frac{e^{z_u\cdot z_v}}{\sum_{n}e^{z_u\cdot z_n}}$$</div>
 <dl class="symbols">
@@ -677,7 +687,7 @@
 <p>$p = q = 1$ DeepWalk'u verir. Gömmeler dönüştürücüdür: yeni bir düğüm yeniden eğitim gerektirir.</p>
 
 <h3>Sınav tarzı problemler</h3>
-<div class="callout try">
+<div class="callout try" data-nofinal="çizge öğrenmesi slaytlarında yok">
   <p><strong>Problem.</strong> Bir köprüyle birleşmiş iki üçgen (1–2, 1–3, 2–3, 3–4, 4–5, 4–6, 5–6 bağlantıları). $x = (1,1,1,-1,-1,-1)$ için $x^\top Lx$'i ve Rayleigh bölümü $x^\top Lx/x^\top x$'i hesaplayın. Gerçek $\lambda_2 = 0.44$; Fiedler vektörü ne yapar?</p>
   <div class="hint" data-label="Çözümü göster">
     <ol>
@@ -697,7 +707,7 @@
     </ol>
   </div>
 </div>
-<div class="callout try">
+<div class="callout try" data-nofinal="çizge öğrenmesi slaytlarında yok">
   <p><strong>Problem.</strong> Spektral gömmeyi ve DeepWalk'u karşılaştırın: her biri neyi hesaplamayı gerektirir, hangi benzerliği yakalar ve yarın eklenecek bir düğüm için ikisi de neyi yapamaz?</p>
   <div class="hint" data-label="Çözümü göster">
     <ol>
@@ -709,7 +719,7 @@
 </div>
 <h3>Sık yapılan hatalar</h3>
 <ul>
-  <li>Kesim için Laplace matrisinin <em>en büyük</em> özdeğerinin özvektörünü kullanmak: doğrusu ikinci <em>en küçük</em> olandır.</li>
+  <li data-nofinal="çizge öğrenmesi slaytlarında yok">Kesim için Laplace matrisinin <em>en büyük</em> özdeğerinin özvektörünü kullanmak: doğrusu ikinci <em>en küçük</em> olandır.</li>
   <li>$p$ ile $q$'yu karıştırmak: $p$ geri dönmeyi, $q$ dışarı ilerlemeyi denetler.</li>
   <li>Ayrı eğitim çalıştırmalarının gömme koordinatlarını karşılaştırmak: koordinatlar yalnızca bir döndürmeye kadar tanımlıdır.</li>
 </ul>
@@ -905,7 +915,7 @@
   </ol>
   <div class="explain">$\beta = \ln(k_2/k_1)/\ln(t_2/t_1)$: $\ln 4/\ln 16 = 0.5$ ve $\ln 2/\ln 16 = 0.25$. Uygunluk veriden böyle ölçülür: $k_i(t)$'nin log–log grafiğinde daha uygun düğümlerin çizgileri daha diktir.</div>
 </div>
-<div class="quiz" data-topic="6. Bölüm · Evrilen ağlar" data-answer="3">
+<div class="quiz" data-topic="6. Bölüm · Evrilen ağlar" data-answer="3" data-nofinal="Bölüm 6.4: 6. Bölüm slaytlarında yok">
   <p>Uygunluk modelinin Bose–Einstein evresinde en uygun düğüm $N \to \infty$ iken bile tüm bağlantıların sabit bir payını korur; “uygun olan zenginleşir” evresinde ise her merkez düğümün payı sıfıra iner. Bir mesajlaşma hizmeti tüm kullanıcı bağlantılarının %70'ini tutuyor ve pazar büyüdükçe payı düşmüyor. Bu hangi evreye işaret eder?</p>
   <ol>
     <li data-why="Uygun olanın zenginleştiği evrede en büyük merkez düğümün payı N büyüdükçe sıfıra gider.">Uygun olan zenginleşir: en uygun düğüm yalnızca büyük bir merkez düğümdür.</li>
@@ -1097,7 +1107,7 @@
   </ol>
   <div class="explain">Ölçekten bağımsız ağları rastgele bozulmaya karşı dayanıklı yapan aynı merkez düğümler onları saldırıya karşı kırılgan yapar: dayanıklı ama kırılgan.</div>
 </div>
-<div class="quiz" data-topic="8. Bölüm · Dayanıklılık" data-answer="1">
+<div class="quiz" data-topic="8. Bölüm · Dayanıklılık" data-answer="1" data-nofinal="Bölüm 8.5–8.7: kısaltılmış 8. Bölüm slaytlarında yok">
   <p>Bir ağın rastgele bozulmalara karşı $f_c$'si 0.95, yine de tek bir arıza ağın üçte birinde bir kesintiyi tetikliyor. İkisi birden nasıl doğru olabilir?</p>
   <ol>
     <li>$f_c$ bağımsız silmeler varsayar; kademeli bir çöküşte her arıza komşuları aşırı yükler, bu yüzden arızalar birbirine bağlıdır ve bağlantılar boyunca yayılır.</li>
@@ -1118,7 +1128,7 @@
   <div class="explain">A'nın $\kappa$'sı büyüktür (rastgele bozulmalara karşı yüksek $f_c$) ama üç düğüme bağımlıdır. B'nin $\kappa$'sı daha küçüktür ama tek bir arıza noktası yoktur.</div>
 </div>
 
-<div class="quiz" data-topic="Çizge ML · düğüm gömmeleri" data-answer="2">
+<div class="quiz" data-topic="Çizge ML · düğüm gömmeleri" data-answer="2" data-nofinal="çizge öğrenmesi slaytlarında yok">
   <p>Bağlantı tahmininde bazı bağlantıları gizler ve bağlı olmayan tüm çiftleri puanlarsınız. AUC, gizlenmiş (gerçek) bir bağlantının rastgele bir bağlantısız çiftten yüksek puan alma olasılığıdır. Bir yöntem elektrik şebekesinde AUC = 0.5 alıyor. Bu ne anlama gelir?</p>
   <ol>
     <li data-why="0.5'lik AUC, rastgele tahminin verdiği değerdir.">Eksik bağlantıların yarısını doğru tahmin eder; bu iyidir.</li>
@@ -1128,7 +1138,7 @@
   </ol>
   <div class="explain">AUC 1 kusursuz bir sıralama, 0.5 rastgele bir sıralamadır. Her zaman ortak komşular gibi basit taban çizgileriyle karşılaştırın.</div>
 </div>
-<div class="quiz" data-topic="Çizge ML · düğüm gömmeleri" data-answer="4">
+<div class="quiz" data-topic="Çizge ML · düğüm gömmeleri" data-answer="4" data-nofinal="çizge öğrenmesi slaytlarında yok">
   <p>Bir çiftin ortak komşu puanı $s_{ij} = |N(i) \cap N(j)|$, paylaştıkları komşu sayısıdır. İş birliği ağında gizlenmiş bağlantıları iyi tahmin eder (AUC yaklaşık 0.96), protein ağında ise kötü (yaklaşık 0.56). Neden?</p>
   <ol>
     <li data-why="Protein ağı çok küçük değildir; binlerce bağlantısı vardır.">Protein ağı çok küçüktür.</li>
@@ -1138,7 +1148,7 @@
   </ol>
   <div class="explain">Bir bağlantı tahmini puanı, ağın yapısı varsayımına uyduğunda işe yarar. Proteinler için ortak komşular yerine 3 uzunluklu yollar daha iyi çalışır (Kovács ve ark. 2019).</div>
 </div>
-<div class="quiz" data-topic="Çizge ML · düğüm gömmeleri" data-answer="1">
+<div class="quiz" data-topic="Çizge ML · düğüm gömmeleri" data-answer="1" data-nofinal="çizge öğrenmesi slaytlarında yok">
   <p>Jaccard puanı $J_{ij} = |N(i) \cap N(j)| / |N(i) \cup N(j)|$, ortak komşuları normalleştirir. $i$ düğümünün komşuları {a, b, c}, $j$ düğümününkiler {b, c, d, e, f}. $J_{ij}$ nedir ve neden normalleştiririz?</p>
   <ol>
     <li>$J = 2/6 \approx 0.33$; normalleştirmeden merkez düğümler, yalnızca çok komşuları olduğu için herkesle çok komşu paylaşırdı.</li>
@@ -1148,7 +1158,7 @@
   </ol>
   <div class="explain">Kesişim {b, c}, birleşim {a, b, c, d, e, f}. Birleşime göre normalleştirmek, yüksek dereceli düğümlerin aksi hâlde sahip olacağı avantajı kaldırır.</div>
 </div>
-<div class="quiz" data-topic="Çizge ML · düğüm gömmeleri" data-answer="3">
+<div class="quiz" data-topic="Çizge ML · düğüm gömmeleri" data-answer="3" data-nofinal="çizge öğrenmesi slaytlarında yok">
   <p>Spektral gömme, Laplace matrisi $L = D - A$'nın özvektörlerini kullanır. Fiedler vektörünün (ikinci özvektör) işaretleri ağı ikiye böler. Altı düğüm için vektör $(-0.5, -0.4, -0.1, 0.2, 0.4, 0.4)$. Hangi bölmeyi önerir ve hangi düğümler sınırdadır?</p>
   <ol>
     <li data-why="Bölme işaretleri izler; bu yüzden 3 numaralı düğüm (−0.1) negatif taraftadır.">{1, 2} ve {3, 4, 5, 6}; sınırda düğüm yok.</li>

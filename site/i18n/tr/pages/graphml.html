@@ -25,6 +25,15 @@
 </table>
 <p>Her görev düğüm (ya da çift, ya da çizge) başına bir vektör ister. Klasik yol bunu elle hesaplar ve lojistik regresyon ya da rastgele orman gibi standart bir modele verir.</p>
 
+<h2>Slaytlar: geleneksel yol ve grafletler</h2>
+<p>Düğüm gömmeleri destesi geleneksel makine öğrenmesini tek bir boru hattı olarak özetler: girdi çizgesinden düğüm, bağlantı ve çizge düzeyinde öznitelikleri <em>elle</em> çıkarın (öznitelik mühendisliği), sonra bu öznitelikleri etiketlere eşleyen bir model öğrenin. Slaytların örnek düğüm özniteliği <strong>grafletlerdir</strong>: köklü, bağlı, indüklenmiş ve izomorf olmayan küçük alt çizgeler (5 düğüme kadar 73 tane).</p>
+<ul>
+  <li><strong>Graflet derece vektörü (GDV)</strong>: bir düğümde köklenen her graflet türünün kaç kez geçtiğini sayan vektör. Derece yalnızca kenarları sayar; GDV düğümün yerel çevresinin biçimini sayar.</li>
+  <li>Sorun: bu öznitelikler her görev için yeniden tasarlanmalıdır. <a href="embeddings.html">Temsil öğrenmesi</a> onları otomatik olarak öğrenir.</li>
+</ul>
+<p>Merkezilikler, bağlantı tahmini puanları, Katz ve Weisfeiler–Lehman aşağıda kapalı duruyor: paylaşılan slaytlarda yoklar.</p>
+
+<div data-nofinal="çizge öğrenmesi slaytlarında yok">
 <h2>Elle öznitelikler: düğümler</h2>
 <p>Bir düğüm ne kadar önemli? Her merkezilik sorunun farklı bir biçimini yanıtlar.</p>
 <table class="simple">
@@ -99,8 +108,28 @@
   </ol>
 </div>
 <div data-fig id="fig-wl"></div>
-
+</div>
+<div class="quiz" data-answer="2">
+  <p>Geleneksel çizge makine öğrenmesi boru hattında hangi adım görevden göreve yeniden yapılmalıdır?</p>
+  <ol>
+    <li data-why="Model eğitimi her yöntemde vardır; asıl yük özniteliklerdedir.">Yalnızca modelin eğitilmesi</li>
+    <li>Özniteliklerin elle tasarlanması (öznitelik mühendisliği)</li>
+    <li data-why="Girdi çizgesi verinin kendisidir, tasarlanmaz.">Girdi çizgesinin çizilmesi</li>
+    <li data-why="Tahmin, öğrenilmiş modelin bir çıktısıdır.">Tahminin yapılması</li>
+  </ol>
+  <div class="explain">Geleneksel yolda öznitelikler (dereceler, grafletler…) her görev için elle seçilir. Temsil öğrenmesi bu adımı otomatik hale getirir.</div>
+</div>
 <div class="quiz" data-answer="3">
+  <p>Bir düğümün graflet derece vektörü (GDV) neyi sayar?</p>
+  <ol>
+    <li data-why="Bu derecedir: GDV'nin yalnızca ilk bileşeni.">Yalnızca komşu sayısını</li>
+    <li data-why="Yollar uzaklıkla ilgilidir; GDV düğümde köklenen küçük alt çizgeleri sayar.">Düğümden geçen en kısa yolları</li>
+    <li>Düğümde köklenen her graflet türünün kaç kez geçtiğini</li>
+    <li data-why="Bu, çizge düzeyinde bir sayımdır; GDV tek bir düğüme aittir.">Bütün çizgedeki üçgen sayısını</li>
+  </ol>
+  <div class="explain">GDV, düğümün yerel çevresinin biçimini ölçer: derece yalnızca kenarları sayarken GDV kenarları, yolları, üçgenleri ve daha büyük grafletleri düğümün konumuna göre sayar.</div>
+</div>
+<div class="quiz" data-answer="3" data-nofinal="çizge öğrenmesi slaytlarında yok">
   <p>Bir bağlantı tahmincisinin AUC'si 0.5. Bu ne anlama gelir?</p>
   <ol>
     <li data-why="AUC bulunan bağlantıları saymaz; gizlenmiş bağlantıların ve bağlantı olmayan çiftlerin puanlarını karşılaştırır.">Gizlenmiş bağlantıların yarısını bulur</li>
@@ -110,7 +139,7 @@
   </ol>
   <div class="explain">Gizlenmiş bir bağlantı, bağlantı olmayan bir çiftten yalnızca zamanın yarısında yüksek puan alır.</div>
 </div>
-<div class="quiz" data-answer="4">
+<div class="quiz" data-answer="4" data-nofinal="çizge öğrenmesi slaytlarında yok">
   <p>Adamic–Adar puanında derecesi 2 olan bir ortak komşu hangi ağırlığı alır, derecesi 100 olan hangisini?</p>
   <ol>
     <li data-why="Ağırlık dereceyle azalır.">Eşit</li>
@@ -120,7 +149,7 @@
   </ol>
   <div class="explain">$1/\ln 2 = 1.44$, $1/\ln 100 = 0.22$: bir merkez düğümü paylaşmak zayıf bir kanıttır.</div>
 </div>
-<div class="quiz" data-answer="2">
+<div class="quiz" data-answer="2" data-nofinal="çizge öğrenmesi slaytlarında yok">
   <p>Ortak komşular iş birliğinde AUC 0.96, proteinlerde ise yaklaşık 0.56 alıyor. Neden?</p>
   <ol>
     <li data-why="İkisinin de bağlantı listeleri benzer kalitededir.">Protein verisi yanlıştır</li>
@@ -130,7 +159,7 @@
   </ol>
   <div class="explain">Bir kişinin ortak yazarları çoğu zaman birlikte de yazar (üçgenler); proteinler üçlü kapanmaya uymaz.</div>
 </div>
-<div class="quiz" data-answer="3">
+<div class="quiz" data-answer="3" data-nofinal="çizge öğrenmesi slaytlarında yok">
   <p>$u$ düğümünün komşuları $\{a, b, c\}$, $v$ düğümününkiler $\{b, c, d, e\}$. Jaccard puanları nedir?</p>
   <ol>
     <li data-why="Bu, ortak komşu sayısıdır.">2</li>
@@ -140,7 +169,7 @@
   </ol>
   <div class="explain">$|\{b, c\}| / |\{a, b, c, d, e\}| = 2/5$.</div>
 </div>
-<div class="quiz" data-answer="1">
+<div class="quiz" data-answer="1" data-nofinal="çizge öğrenmesi slaytlarında yok">
   <p>Ortak komşusu olmayan bir çifte hangi puan sıfırdan büyük bir değer verebilir?</p>
   <ol>
     <li>Tercihli bağlanma $k_u k_v$</li>
@@ -150,7 +179,7 @@
   </ol>
   <div class="explain">Yalnızca dereceleri kullanır: <a href="ch5-preview.html">BA kuralı</a> merkez düğümlerin bağlantı kazandığını söyler.</div>
 </div>
-<div class="quiz" data-answer="3">
+<div class="quiz" data-answer="3" data-nofinal="çizge öğrenmesi slaytlarında yok">
   <p>Basitleştirilmiş PageRank'te (zıplama yok, $d = 1$) $D$ düğümünün dış bağlantıları var ama iç bağlantısı yok. 1. yinelemeden sonra puanı nedir ve gerçek PageRank neden $d &lt; 1$ kullanır?</p>
   <ol>
     <li data-why="Puanlar bağlantılar boyunca akar; iç bağlantı olmadan D'ye hiçbir şey akmaz.">Dış bağlantıları olduğu için başlangıç puanını korur</li>
@@ -160,7 +189,7 @@
   </ol>
   <div class="explain">Bir düğümün yeni puanı bağlantılar boyunca içeri akan puandır. Zıplama olmadan iç bağlantısı olmayan düğümler 0'a düşer ve çıkmazlar ya da kapalı döngüler yürüyüşü tuzağa düşürebilir; $d = 0.85$ ikisini de düzeltir.</div>
 </div>
-<div class="quiz" data-answer="2">
+<div class="quiz" data-answer="2" data-nofinal="çizge öğrenmesi slaytlarında yok">
   <p>Bir ağın komşuluk matrisinin en büyük özdeğeri $\lambda_{\max} = 4$. Katz indeksi $\sum_{\ell} \beta^\ell (A^\ell)_{uv}$ hangi sönümleme $\beta$ için tanımlıdır?</p>
   <ol>
     <li data-why="Bu çok büyük: yürüyüş sayısı 4^ℓ gibi büyür, bu yüzden β onu yenmelidir.">$\beta &lt; 1$</li>
@@ -170,7 +199,7 @@
   </ol>
   <div class="explain">Yürüyüş sayıları $\lambda_{\max}^\ell$ gibi büyür, bu yüzden $\beta^\ell\lambda_{\max}^\ell$ küçülmelidir: $\beta &lt; 1/\lambda_{\max} = 0.25$.</div>
 </div>
-<div class="quiz" data-answer="1">
+<div class="quiz" data-answer="1" data-nofinal="çizge öğrenmesi slaytlarında yok">
   <p>Weisfeiler–Lehman testi bir 6-döngü ve iki ayrı üçgen üzerinde çalıştırılıyor. Ne bildirir?</p>
   <ol>
     <li>Hiçbir turda fark yok: iki çizgede de her düğümün derecesi 2'dir ve derecesi 2 olan iki komşusu vardır</li>
