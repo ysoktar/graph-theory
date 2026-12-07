@@ -30,7 +30,9 @@
 <div data-fig id="fig-break"></div>
 
 <h2>Removing nodes is percolation</h2>
-<p>Percolation theory asks the same question on a lattice. Occupy each site of a square lattice with probability $p$; neighbouring occupied sites form clusters. Nothing changes gradually: below a <strong>critical value</strong> $p_c$ there are only small clusters, and at $p_c$ one cluster suddenly spans the lattice. Near $p_c$ three quantities follow power laws:</p>
+<p>Percolation theory asks the same question on a lattice. Occupy each site of a square lattice with probability $p$; neighbouring occupied sites form clusters. Nothing changes gradually: below a <strong>critical value</strong> $p_c$ there are only small clusters, and at $p_c$ one cluster suddenly spans the lattice.</p>
+<div data-nofinal="not in the pruned Ch 8 slides">
+<p>Near $p_c$ three quantities follow power laws:</p>
 <div class="eq">$$\langle s\rangle \sim |p - p_c|^{-\gamma_p}, \qquad P_\infty \sim (p - p_c)^{\beta_p}, \qquad \xi \sim |p - p_c|^{-\nu}.$$</div>
 <dl class="symbols">
   <dt>$p_c$</dt><dd>critical occupation probability; $p_c \approx 0.593$ for sites on a square lattice</dd>
@@ -39,8 +41,9 @@
   <dt>$\xi$</dt><dd>correlation length, the typical distance inside a cluster</dd>
   <dt>$\gamma_p, \beta_p, \nu$</dt><dd>critical exponents; in two dimensions $43/18$, $5/36$ and $4/3$. They are universal (the same on any 2-D lattice), while $p_c$ is not</dd>
 </dl>
+</div>
 <div data-fig id="fig-lattice"></div>
-<div class="callout example">
+<div class="callout example" data-nofinal="not in the pruned Ch 8 slides">
   <p><strong>Worked example 1: what the exponents say.</strong> Take the square lattice, $p_c = 0.593$.</p>
   <ol>
     <li>Just above the threshold, at $p - p_c = 0.01$, doubling the distance to $0.02$ raises $P_\infty$ only by $2^{5/36} = 1.10$: the spanning cluster appears abruptly, then grows slowly.</li>
@@ -55,8 +58,9 @@
   <li><strong>Targeted attacks:</strong> nodes are removed in order of degree, largest first.</li>
 </ul>
 
+<div data-nofinal="Book Advanced Topic 8.B; not in the pruned Ch 8 slides">
 <h3>From lattices to networks</h3>
-<p data-beyond="Book Advanced Topic 8.B (the idea behind it)">Networks have no lattice, but the same reasoning works on a tree. Suppose every node has $z$ neighbours and each node is kept with probability $p$. Follow a path from a kept node: the next node has $z - 1$ onward neighbours, each kept with probability $p$. The cluster can grow without end only if, on average, at least one of them is kept:</p>
+<p>Networks have no lattice, but the same reasoning works on a tree. Suppose every node has $z$ neighbours and each node is kept with probability $p$. Follow a path from a kept node: the next node has $z - 1$ onward neighbours, each kept with probability $p$. The cluster can grow without end only if, on average, at least one of them is kept:</p>
 <div class="eq">$$p\,(z - 1) = 1 \quad\Rightarrow\quad p_c = \frac{1}{z - 1}.$$</div>
 <p>In a network the node at the end of a link has, on average, $\kappa - 1 = \langle k^2\rangle/\langle k\rangle - 1$ onward links (high-degree nodes are reached more often). Replacing $z - 1$ by $\kappa - 1$ gives $p_c = 1/(\kappa - 1)$, that is $f_c = 1 - 1/(\kappa - 1)$: the Molloy–Reed result of the <a href="robustness-failures.html">next page</a>.</p>
 <div class="callout example">
@@ -65,6 +69,7 @@
     <li>A tree with $z = 4$: $p_c = 1/3$. The square lattice also has 4 neighbours per site but $p_c = 0.593$: its loops make paths overlap, so more sites are needed.</li>
     <li>A random network with $\langle k\rangle = 4$: $\langle k^2\rangle = \langle k\rangle(1 + \langle k\rangle) = 20$, so $\kappa - 1 = 4$, $p_c = 1/4$ and $f_c = 3/4$, the same as $1 - 1/\langle k\rangle$.</li>
   </ol>
+</div>
 </div>
 
 
@@ -78,7 +83,7 @@
   </ol>
   <div class="explain">Below $p_c$ there is no spanning cluster. Near $p_c$ the finite clusters grow like $|p - p_c|^{-\gamma_p}$: the transition announces itself.</div>
 </div>
-<div class="quiz" data-answer="2">
+<div class="quiz" data-answer="2" data-nofinal="not in the pruned Ch 8 slides">
   <p>Site percolation on a triangular lattice has $p_c = 0.5$, not the square lattice's $0.593$. What is its exponent $\beta_p$ in $P_\infty \sim (p - p_c)^{\beta_p}$?</p>
   <ol>
     <li data-why="Exponents do not follow p_c; they depend only on the dimension.">Larger, because $p_c$ is smaller</li>

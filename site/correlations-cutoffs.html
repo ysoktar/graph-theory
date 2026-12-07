@@ -28,6 +28,7 @@
   </ul>
 </div>
 
+<div data-nofinal="Section 7.4: the pruned Ch 7 slides skip it">
 <h2>Structural cutoffs (Section 7.4)</h2>
 <p>All the book's networks are <em>simple</em>: at most one link between two nodes. That clashes with (7.1) for the largest hubs. The expected number of links between degrees $k$ and $k'$ is</p>
 <div class="eq">$$E_{kk'} = e_{kk'}\,\langle k\rangle N \quad (7.13) \qquad\xrightarrow{\text{neutral}}\qquad E_{kk'} = \frac{k\,k'}{\langle k\rangle N}. \quad (7.14)$$</div>
@@ -55,6 +56,7 @@
   </ol>
 </div>
 <div data-fig id="fig-cutoff"></div>
+</div>
 <p>Two ways out: allow multi-links (the network becomes neutral), or remove hubs above $k_s$. To decide whether a real network's correlations are structural, randomize it while keeping its degrees:</p>
 <ul>
   <li><strong>R-S</strong> (randomization keeping the network simple): if $k_{nn}^{R\text{-}S}(k)$ matches the real $k_{nn}(k)$, the correlations are all structural, explained by the degrees.</li>
@@ -85,7 +87,7 @@
   </ol>
   <div class="explain">What randomization destroys is not implied by the degrees. Metabolism's survives ($-0.25 \to -0.17$): largely structural.</div>
 </div>
-<div class="quiz" data-answer="4">
+<div class="quiz" data-answer="4" data-nofinal="Section 7.4: the pruned Ch 7 slides skip it">
   <p>A network has $N = 10{,}000$ nodes and $\langle k\rangle = 4$. Two hubs have 1,000 links each. How many links between them would random wiring expect?</p>
   <ol>
     <li data-why="That is the simple-network limit, not the expectation.">At most 1</li>
@@ -95,7 +97,7 @@
   </ol>
   <div class="explain">$kk'/(\langle k\rangle N) = 10^6/(4 \times 10^4) = 25$. A simple network allows one, so both hubs, far above $k_s = \sqrt{40{,}000} = 200$, are pushed to link to small nodes.</div>
 </div>
-<div class="quiz" data-answer="4">
+<div class="quiz" data-answer="4" data-nofinal="Section 7.4: the pruned Ch 7 slides skip it">
   <p>A network has $N = 2{,}500$ and $\langle k\rangle = 4$. What is its structural cutoff $k_s$?</p>
   <ol>
     <li data-why="That is √N; include ⟨k⟩.">50</li>
@@ -105,7 +107,7 @@
   </ol>
   <div class="explain">$k_s = \sqrt{\langle k\rangle N} = \sqrt{10{,}000} = 100$.</div>
 </div>
-<div class="quiz" data-answer="1">
+<div class="quiz" data-answer="1" data-nofinal="Section 7.4: the pruned Ch 7 slides skip it">
   <p>A simple scale-free network with $\gamma = 2.3$ is wired at random (degree-preserving randomization that keeps it simple). Its $k_{nn}(k)$ falls at large $k$. Why?</p>
   <ol>
     <li>Its largest hubs exceed the structural cutoff, and a simple network cannot give them the links to each other that chance requires</li>

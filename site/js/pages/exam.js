@@ -24,7 +24,8 @@ async function collectPages() {
       let r = await fetch(articleUrl(id));
       if (!r.ok) r = await fetch(file(id)); // no translation yet: use the English questions
       const doc = parser.parseFromString(await r.text(), "text/html");
-      return $$(".quiz:not([data-local])", doc).map((q) => ({ page: id, html: q.outerHTML }));
+      // skip questions on material outside the exam (marked not on the final, or beyond the slides)
+      return $$(".quiz:not([data-local])", doc).filter((q) => !q.closest("[data-nofinal], [data-beyond]")).map((q) => ({ page: id, html: q.outerHTML }));
     } catch { return []; }
   }));
   return pages.flat();

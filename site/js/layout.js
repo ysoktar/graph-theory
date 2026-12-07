@@ -11,8 +11,11 @@ export const BOOK = "https://networksciencebook.com/";
 
 /**
  * The whole site map. `book` = section of Barabási's Network Science, `nb` = section of the class notebook.
- * `scope` says how a page relates to the BIL489/589 course material (slides = book Ch 1–7, plus the class notebook):
- * "slides" (default for book chapters 1–7), "syllabus" (a syllabus topic with no slides yet), "beyond" (not on the syllabus).
+ * `scope` says how a page relates to the BIL489/589 course material (slides = book Ch 1–8, Ch 7–8 pruned, the graph
+ * learning decks and the class notebook): "slides" (default for book sections), "noslides" (a section the course slides
+ * skip), "syllabus" (a syllabus topic with no slides yet), "beyond" (not on the syllabus).
+ * `final` (computed below) says how a page relates to the final exam: "in", "background" (Ch 1–5: used indirectly,
+ * never asked on its own), "out" (not on the final) or "none".
  */
 export const NAV = [
   { part: "Start", items: [
@@ -90,7 +93,7 @@ export const NAV = [
       next: "Fitness is invisible. Can we measure it from how fast nodes grow?" },
     { id: "evolving-measure", title: "Measuring fitness", book: "6.3", desc: "Fitness from growth rates; the citation model.", needs: ["evolving"],
       next: "Some fitness distributions let one group of nodes grab a finite share of all links. When, and why?" },
-    { id: "evolving-bec", title: "Bose–Einstein condensation", book: "6.4", desc: "Fit-get-rich or winner-takes-all, decided by ρ(η).", needs: ["evolving"],
+    { id: "evolving-bec", title: "Bose–Einstein condensation", book: "6.4", scope: "noslides", desc: "Fit-get-rich or winner-takes-all, decided by ρ(η).", needs: ["evolving"],
       next: "Fitness is one missing process. Real networks also add internal links, lose nodes, grow denser and age." },
     { id: "evolving-processes", title: "Elementary processes", book: "6.5–6.6", desc: "Attractiveness, internal links, deletion, acceleration, aging: what each does to γ.", needs: ["evolving"],
       next: "We know where hubs come from. Next question: whom do they link to?" },
@@ -106,25 +109,25 @@ export const NAV = [
       next: "Hubs and how they connect decide what happens when nodes fail. How much damage can a network take?" },
   ] },
   { part: "Part VII · Network robustness", short: "Ch 8", items: [
-    { id: "robustness", title: "Robustness and percolation", book: "8.1–8.2", scope: "syllabus", desc: "How many nodes can a network lose? Percolation theory.", needs: ["ch3-evolution", "ch4-moments"],
+    { id: "robustness", title: "Robustness and percolation", book: "8.1–8.2", desc: "How many nodes can a network lose? Percolation theory.", needs: ["ch3-evolution", "ch4-moments"],
       next: "Percolation on a lattice has a critical point. Where is the critical point of a network that loses nodes at random?" },
-    { id: "robustness-failures", title: "Random failures", book: "8.3", scope: "syllabus", desc: "Molloy–Reed and why scale-free networks survive random failures.", needs: ["robustness"],
+    { id: "robustness-failures", title: "Random failures", book: "8.3", desc: "Molloy–Reed and why scale-free networks survive random failures.", needs: ["robustness"],
       next: "Failures rarely hit hubs. What if someone aims for them?" },
-    { id: "robustness-attacks", title: "Attacks", book: "8.4", scope: "syllabus", desc: "Removing hubs first: robust yet fragile.", needs: ["robustness-failures"],
+    { id: "robustness-attacks", title: "Attacks", book: "8.4", desc: "Removing hubs first: robust yet fragile.", needs: ["robustness-failures"],
       next: "Removed nodes are only the start: in real systems one failure can trigger the next." },
-    { id: "robustness-cascades", title: "Cascades and building robustness", book: "8.5–8.8", scope: "syllabus", desc: "Cascading failures and networks designed to resist failures and attacks.", needs: ["robustness-attacks"],
+    { id: "robustness-cascades", title: "Cascades and building robustness", book: "8.5–8.8", scope: "noslides", desc: "Cascading failures and networks designed to resist failures and attacks.", needs: ["robustness-attacks"],
       next: "So far a network is described by a few numbers. Machine learning needs a description of every single node." },
   ] },
   { part: "Part VIII · Intro to graph ML", short: "Graph ML", items: [
-        { id: "graphml", title: "Intro to graph ML", scope: "syllabus", desc: "Tasks and hand-made features: centralities, PageRank, Katz, Weisfeiler–Lehman.", needs: ["ch2-adjacency", "ch2-clustering"],
+        { id: "graphml", title: "Intro to graph ML", scope: "slides", desc: "Tasks and hand-made features: centralities, PageRank, Katz, Weisfeiler–Lehman.", needs: ["ch2-adjacency", "ch2-clustering"],
       next: "Hand-made features must be designed for each task. Can the features be learned instead?" },
   ] },
   { part: "Part IX · Node embeddings", short: "Embeddings", items: [
-    { id: "embeddings", title: "Node embeddings", scope: "syllabus", desc: "Spectral and random-walk embeddings, graph neural networks.", needs: ["graphml"],
+    { id: "embeddings", title: "Node embeddings", scope: "slides", desc: "Spectral and random-walk embeddings, graph neural networks.", needs: ["graphml"],
       next: "Shallow embeddings store one vector per node. Can a network learn a function that computes the vector instead?" },
   ] },
   { part: "Part X · Graph neural networks", short: "GNNs", items: [
-    { id: "gnn", title: "Graph neural networks", scope: "syllabus", desc: "Permutation equivariance, computation graphs, the GCN layer, training and inductive embeddings.", needs: ["embeddings"],
+    { id: "gnn", title: "Graph neural networks", scope: "slides", desc: "Permutation equivariance, computation graphs, the GCN layer, training and inductive embeddings.", needs: ["embeddings"],
       next: "Beyond the course: the spectral split of the embeddings page finds groups. How do you tell a real community from chance?" },
   ] },
   { part: "Beyond the course", short: "Ch 9–10", items: [
@@ -152,8 +155,19 @@ export const NAV = [
 
 const ALL = NAV.flatMap((p) => p.items.map((it) => ({ ...it, part: p.part, short: p.short })));
 for (const it of ALL) it.scope ??= it.book ? "slides" : "none";
+// The final exam: Ch 6–8 and the graph learning content, as far as the course slides go; Ch 1–5 only indirectly.
+const FINAL_OUT = new Set(["evolving-bec", "robustness-cascades", "communities", "epidemics"]);
+const FINAL_BACKGROUND = /^(ch[1-5]-|data$|synthesis$|exam-midterm$)/;
+const FINAL_IN = /^(evolving|correlations|robustness|graphml$|embeddings$|gnn$)/;
+for (const it of ALL) it.final = FINAL_OUT.has(it.id) ? "out" : FINAL_BACKGROUND.test(it.id) ? "background" : FINAL_IN.test(it.id) ? "in" : "none";
+export const FINALS = {
+  in: { label: "On the final", tip: "Final exam scope: Ch 6–8 and graph learning. Parts marked “Not on the final” are outside it." },
+  background: { label: "Final: background only", tip: "The final covers Ch 6–8 and graph learning. Earlier chapters can be used indirectly, but no question is asked on them alone." },
+  out: { label: "Not on the final", tip: "Outside the final exam: not in the course slides for Ch 6–8, or beyond the course." },
+};
 export const SCOPES = {
-  slides: { label: "In the slides", tip: "Covered by the course slides (book Ch 1–7) or the class notebook." },
+  slides: { label: "In the slides", tip: "Covered by the course slides (book Ch 1–8, the graph learning decks) or the class notebook." },
+  noslides: { label: "Not in the slides", tip: "In the book chapter, but the course slides skip this section." },
   syllabus: { label: "Syllabus topic · no slides yet", tip: "On the BIL489/589 syllabus, but its slides are not posted yet: this page follows the book." },
   beyond: { label: "Beyond the course", tip: "Not on the BIL489/589 syllabus: extra reading, not exam material." },
 };
@@ -215,11 +229,13 @@ function buildHeader(info) {
 function buildSidebar(current) {
   const nav = h("nav", { class: "sidebar", "aria-label": "Site" });
   for (const part of NAV) {
-    const sec = h("div", { class: "nav-part" }, h("div", { class: "nav-part-title" }, h("span", {}, part.part), part.short ? h("span", {}, part.short) : null));
+    const bg = part.items.every((it) => ALL.find((x) => x.id === it.id).final === "background");
+    const sec = h("div", { class: "nav-part" }, h("div", { class: "nav-part-title" }, h("span", {}, part.part, bg ? h("span", { class: "nav-scope", title: FINALS.background.tip }, "final: background") : null), part.short ? h("span", {}, part.short) : null));
     const ol = h("ol");
     for (const it of part.items) {
-      const sc = ALL.find((x) => x.id === it.id).scope;
-      const tag = sc === "beyond" ? h("span", { class: "nav-scope beyond", title: SCOPES.beyond.tip }, "extra")
+      const { scope: sc, final: fin } = ALL.find((x) => x.id === it.id);
+      const tag = fin === "out" ? h("span", { class: "nav-scope beyond", title: FINALS.out.tip }, "not on final")
+        : sc === "beyond" ? h("span", { class: "nav-scope beyond", title: SCOPES.beyond.tip }, "extra")
         : sc === "syllabus" ? h("span", { class: "nav-scope syllabus", title: SCOPES.syllabus.tip }, "no slides") : null;
       const a = h("a", { href: href(it.id) }, h("span", {}, it.title, tag), it.book ? h("span", { class: "nav-book" }, it.book.split(",")[0]) : null);
       if (it.id === current) a.setAttribute("aria-current", "page");
@@ -398,12 +414,63 @@ function enhanceCallouts(root) {
  * Content outside the course slides is marked in the page source as data-beyond="reason";
  * it gets a visible badge (on its heading if it is a section, at its start otherwise).
  */
+/** Hide `el` behind a toggle: readers who scroll see only final-exam material unless they ask for more. */
+function collapsible(el, text) {
+  const arrow = h("span", { class: "nf-arrow", "aria-hidden": "true" }, "▸");
+  const act = h("span", { class: "nf-act" }, t("show"));
+  const btn = h("button", { type: "button", class: "nf-toggle", "aria-expanded": "false" }, arrow, " ", text, act);
+  const set = (open) => {
+    el.classList.toggle("nf-hidden", !open);
+    btn.setAttribute("aria-expanded", String(open));
+    arrow.textContent = open ? "▾" : "▸";
+    act.textContent = open ? t("hide") : t("show");
+    if (open) window.dispatchEvent(new Event("resize"));
+  };
+  btn.addEventListener("click", () => set(el.classList.contains("nf-hidden")));
+  el.before(btn);
+  el.nfOpen = () => set(true);
+  set(false);
+}
+
+/** Open the collapsed blocks that contain the target of a link, so anchors into them still work. */
+function revealHash() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const target = id && document.getElementById(id);
+  for (let n = target; n; n = n.parentElement) if (n.nfOpen && n.classList.contains("nf-hidden")) n.nfOpen();
+  if (target) target.scrollIntoView();
+}
+
+/** A whole page outside the final: keep its title, lead and course note visible, fold the rest. */
+function foldPage(content, info) {
+  if (info?.final !== "out") return;
+  const lead = $(":scope > .lead", content) || $(":scope > h1", content);
+  if (!lead) return;
+  let start = lead.nextElementSibling;
+  while (start && start.matches(".callout.gotcha, .toc-inline")) start = start.nextElementSibling;
+  if (!start || start.matches(".next-up, .pager, .site-footer")) return;
+  const rest = [];
+  for (let n = start; n && !n.matches(".next-up, .pager, .site-footer"); n = n.nextElementSibling) rest.push(n);
+  const wrap = h("div", { class: "nf-page" });
+  start.before(wrap);
+  wrap.append(...rest);
+  collapsible(wrap, t("This page is not on the final"));
+}
+
 function markBeyond(root) {
-  for (const el of $$("[data-beyond]", root)) {
+  // on pages in the final's scope, whatever the slides leave out is not on the final either
+  const onFinal = (pageInfo(document.body.dataset.page || "index") || {}).final === "in";
+  for (const el of $$("[data-beyond], [data-nofinal]", root)) {
     el.classList.add("is-beyond");
-    const reason = el.dataset.beyond;
-    const badge = h("span", { class: "beyond-badge", title: t("Not in the course slides (book Ch 1–7) or the class notebook") + (reason ? `: ${reason}` : "") },
-      t("Beyond the slides"), reason ? h("span", { class: "why" }, " · " + reason) : null);
+    const nofinal = el.hasAttribute("data-nofinal");
+    const reason = nofinal ? el.dataset.nofinal : el.dataset.beyond;
+    const label = nofinal ? t("Not on the final") : onFinal ? t("Beyond the slides · not on the final") : t("Beyond the slides");
+    // block-level material outside the final is folded away; list items and table cells only get the badge
+    if ((nofinal || onFinal) && !el.closest(".nf-page") && el.matches("p, div, section, details, figure, ul, ol, table")) {
+      collapsible(el, label + (reason ? ` (${reason})` : ""));
+      continue;
+    }
+    const badge = h("span", { class: "beyond-badge", title: (nofinal ? t("Outside the final exam") : t("Not in the course slides or the class notebook")) + (reason ? `: ${reason}` : "") },
+      label, reason ? h("span", { class: "why" }, " · " + reason) : null);
     const target = el.matches("section, div:not(.callout), details") ? el.querySelector("h2, h3, h4, summary, .callout-label") : el.matches(".callout") ? el.querySelector(".callout-label") : null;
     if (target) target.append(badge);
     else el.prepend(badge, " ");
@@ -462,6 +529,8 @@ function buildKicker(info) {
   if (info.nb) k.append(h("a", { class: "chip", href: NOTEBOOK_URL, target: "_blank", rel: "noopener", title: t("Section of the class notebook (opens Colab)") }, t("Notebook") + " " + info.nb));
   const sc = SCOPES[info.scope];
   if (sc) k.append(h("span", { class: `chip scope ${info.scope}`, title: sc.tip }, h("span", { class: "dot" }), sc.label));
+  const fn = FINALS[info.final];
+  if (fn) k.append(h("span", { class: `chip final ${info.final}`, title: t(fn.tip) }, h("span", { class: "dot" }), t(fn.label)));
   return k;
 }
 
@@ -498,6 +567,7 @@ function init() {
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") document.body.classList.remove("nav-open"); });
 
   enhanceCallouts(content);
+  foldPage(content, info);
   markBeyond(content);
   enhanceQuizzes(content);
   renderMath(content);
@@ -513,6 +583,8 @@ function init() {
   if (cur && side) side.scrollTop = Math.max(0, cur.offsetTop - side.clientHeight / 2);
   if (info && LANG !== "tr") document.title = id === "index" ? "From Graphs to Hubs · Network Science, interactively" : `${info.title} · From Graphs to Hubs`;
   translateLive(document.body);
+  revealHash();
+  window.addEventListener("hashchange", revealHash);
 }
 
 // the Turkish article and string tables load before the page's own script runs (it imports this module)

@@ -277,5 +277,22 @@
   "Permutation equivariance, computation graphs, the GCN layer, training and inductive embeddings.": "Permütasyon eşdeğişkenliği, hesaplama çizgeleri, GCN katmanı, eğitim ve tümevarımsal gömmeler.",
   "Beyond the course: the spectral split of the embeddings page finds groups. How do you tell a real community from chance?": "Ders kapsamı dışında: gömmeler sayfasındaki spektral bölme grupları bulur. Gerçek bir topluluğu şanstan nasıl ayırırsınız?",
   "The final covers Ch 6–8 and graph learning; earlier chapters appear only indirectly.": "Final 6–8. Bölümleri ve çizge öğrenmesini kapsar; önceki bölümler yalnızca dolaylı olarak görünür.",
-  "Ch 6–8 and graph learning: embeddings and graph neural networks.": "6–8. Bölümler ve çizge öğrenmesi: gömmeler ve çizge sinir ağları."
+  "Ch 6–8 and graph learning: embeddings and graph neural networks.": "6–8. Bölümler ve çizge öğrenmesi: gömmeler ve çizge sinir ağları.",
+  "On the final": "Finalde var",
+  "Final exam scope: Ch 6–8 and graph learning. Parts marked “Not on the final” are outside it.": "Final kapsamı: 6–8. Bölümler ve çizge öğrenmesi. “Finalde yok” diye işaretli kısımlar bunun dışındadır.",
+  "Final: background only": "Final: yalnızca arka plan",
+  "The final covers Ch 6–8 and graph learning. Earlier chapters can be used indirectly, but no question is asked on them alone.": "Final 6–8. Bölümleri ve çizge öğrenmesini kapsar. Önceki bölümler dolaylı olarak kullanılabilir, ama yalnızca onlarla ilgili soru sorulmaz.",
+  "Not on the final": "Finalde yok",
+  "Outside the final exam: not in the course slides for Ch 6–8, or beyond the course.": "Final kapsamı dışında: 6–8. Bölümlerin ders slaytlarında yok ya da ders kapsamı dışında.",
+  "Covered by the course slides (book Ch 1–8, the graph learning decks) or the class notebook.": "Ders slaytlarında (kitabın 1–8. bölümleri, çizge öğrenmesi desteleri) ya da ders not defterinde işleniyor.",
+  "Not in the slides": "Slaytlarda yok",
+  "In the book chapter, but the course slides skip this section.": "Kitabın bölümünde var, ama ders slaytları bu kısmı atlar.",
+  "not on final": "finalde yok",
+  "final: background": "final: arka plan",
+  "Beyond the slides · not on the final": "Slaytların dışında · finalde yok",
+  "Outside the final exam": "Final kapsamı dışında",
+  "Not in the course slides or the class notebook": "Ders slaytlarında ve ders not defterinde yok",
+  "show": "göster",
+  "hide": "gizle",
+  "This page is not on the final": "Bu sayfa finalde yok"
 }

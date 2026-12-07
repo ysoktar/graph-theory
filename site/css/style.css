@@ -527,6 +527,12 @@ dl.symbols dd { margin: 0; color: var(--text-2); }
 :root[data-theme="dark"] { --beyond: #b08cf0; --beyond-wash: rgba(176, 140, 240, 0.16); }
 .chip.scope { cursor: help; }
 .chip.scope.slides .dot { background: var(--good); }
+.chip.final { cursor: help; }
+.chip.final.in { border-color: var(--accent); }
+.chip.final.in .dot { background: var(--accent); }
+.chip.final.background .dot { background: transparent; border: 1.5px solid var(--muted); }
+.chip.final.out { border-color: var(--beyond); background: var(--beyond-wash); }
+.chip.final.out .dot { background: var(--beyond); }
 .chip.scope.syllabus .dot { background: transparent; border: 1.5px solid var(--warning); }
 .chip.scope.beyond { border-color: var(--beyond); }
 .chip.scope.beyond .dot { background: var(--beyond); }
@@ -542,6 +548,19 @@ p > .beyond-badge:first-child, li > .beyond-badge:first-child { margin-left: 0; 
 .is-beyond:not(section):not(.callout):not(h2):not(h3) { border-left: 2px dashed var(--beyond); padding-left: 10px; }
 section.is-beyond { border-left: 2px dashed var(--beyond); padding-left: 14px; margin-left: -16px; }
 @media (max-width: 720px) { section.is-beyond { margin-left: 0; padding-left: 10px; } }
+
+/* material outside the final is folded by default */
+.nf-toggle {
+  display: flex; align-items: baseline; gap: 4px; width: 100%; margin: 0.9rem 0; padding: 6px 10px; text-align: left;
+  border: 1px dashed var(--beyond); border-radius: 8px; background: var(--beyond-wash); color: var(--text-2);
+  font: inherit; font-size: 0.85rem; cursor: pointer;
+}
+.nf-toggle:hover { border-style: solid; }
+.nf-toggle .nf-act { color: var(--accent); font-weight: 600; margin-left: auto; white-space: nowrap; }
+.nf-toggle[aria-expanded="true"] { margin-bottom: 0.4rem; }
+/* hidden but laid out at full width, so figures inside draw at the right size */
+.nf-hidden { height: 0; overflow: hidden; visibility: hidden; margin: 0 !important; padding: 0 !important; border: 0 !important; }
+.nf-toggle[aria-expanded="true"] + .is-beyond, .nf-toggle[aria-expanded="true"] + .nf-page { border-left: 2px dashed var(--beyond); padding-left: 10px; }
 
 /* ---------- exam prep ---------- */
 .bank-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0.75rem 0; }
