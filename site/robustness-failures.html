@@ -45,9 +45,12 @@
 <div class="callout fix" data-book="B10"></div>
 
 <h2>The critical fraction</h2>
-<p>Remove a fraction $f$ of the nodes at random. A surviving node of degree $k$ keeps each of its links with probability $1 - f$, so its degree becomes binomial. The moments of the new distribution are (Advanced Topic 8.C)</p>
+<p>Remove a fraction $f$ of the nodes at random. The network keeps a giant component as long as what survives still satisfies the Molloy–Reed criterion, $\kappa_f > 2$. It falls apart at the critical fraction (Eq. 8.7):</p>
+<div data-beyond="Book Advanced Topic 8.C">
+<p><strong>Derivation.</strong> A surviving node of degree $k$ keeps each of its links with probability $1 - f$, so its degree becomes binomial. The moments of the new distribution are (Advanced Topic 8.C)</p>
 <div class="eq">$$\begin{gathered} \langle k\rangle_f = (1-f)\langle k\rangle, \\ \langle k^2\rangle_f = (1-f)^2\langle k^2\rangle + f(1-f)\langle k\rangle, \\ \kappa_f = (1-f)\,\kappa + f . \end{gathered}$$</div>
-<p data-beyond="Book Advanced Topic 8.C">The giant component disappears when $\kappa_f = 2$. Solving for $f$:</p>
+<p>The giant component disappears when $\kappa_f = 2$; solving for $f$ gives the result below.</p>
+</div>
 <div class="eq">$$f_c = 1 - \frac{1}{\kappa - 1}, \qquad f_c^{ER} = 1 - \frac{1}{\langle k\rangle}\ \text{(random network)}.$$</div>
 <dl class="symbols"><dt>$f_c$</dt><dd>fraction of random failures that destroys the giant component; it depends only on $\langle k\rangle$ and $\langle k^2\rangle$</dd></dl>
 <p>For a power law $p_k \sim k^{-\gamma}$ starting at $k_{\min}$ (continuum approximation, Eq. 8.9):</p>
