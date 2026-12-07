@@ -3,15 +3,29 @@
 <div class="content">
 
 <h1>Final çalışma rehberi</h1>
-<p class="lead">Tüm ders, ağırlık ara sınavdan sonra gelenlerde: evrilen ağlar ve uygunluk (6. Bölüm), derece korelasyonları (7. Bölüm), dayanıklılık (8. Bölüm), çizge üzerinde makine öğrenmesi ve düğüm gömmeleri. Her konuda kullanacağınız formüller, çözümlü sınav tarzı problemler ve sık yapılan hatalar var; rehber yeni sınav tarzı sorulardan oluşan bir alıştırma setiyle biter.</p>
+<p class="lead">Ara sınavdan sonra gelenler: evrilen ağlar ve uygunluk (6. Bölüm), derece korelasyonları (7. Bölüm), dayanıklılık (8. Bölüm) ve çizge öğrenmesi (çizge ML, düğüm gömmeleri, çizge sinir ağları). Her konuda kullanacağınız formüller, çözümlü sınav tarzı problemler ve sık yapılan hatalar var; rehber yeni sınav tarzı sorulardan oluşan bir alıştırma setiyle biter.</p>
 
 <div class="callout key">
   <p><strong>Sınanan ezber değil, kullanmaktır.</strong> Sınav tarzı sorular formülleri verir. Yapabilmeniz gereken, doğru formülü seçmek, sayıları yerine koymak ve sonucun ağ için ne anlama geldiğini söylemektir: bir modelle karşılaştırmak, neyin değişeceğini öngörmek ya da hatalı bir iddiayı yakalamak.</p>
 </div>
 
 <div class="callout gotcha">
-  <p><strong>Kapsam bir varsayımdır.</strong> Ders izlencesi sınav kapsamı ya da tarihi vermiyor. Bu rehber finalin kümülatif olduğunu, ağırlığın 6–8. Bölümlerde, çizge ML'de ve düğüm gömmelerinde olduğunu varsayar. Öğretim üyesine danışın.</p>
+  <p><strong>Duyurulan kapsam:</strong> <em>Network Science</em>'ın 6, 7 ve 8. Bölümleri ve derste işlenen çizge öğrenmesi içeriği. Önceki bölümler dolaylı olarak görünebilir (bir final sorusu $\langle k^2\rangle$'yi ya da BA modelini kullanabilir), ama yalnızca onlarla ilgili bir soru sorulmaz.</p>
 </div>
+
+<h2 id="slides">Ders slaytları neyi kapsıyor?</h2>
+<table class="simple">
+  <thead><tr><th>Slayt destesi</th><th>Slaytlardaki bölümler</th><th>Slaytlarda olmayan</th><th>Sayfalar</th></tr></thead>
+  <tbody>
+    <tr><td>6. Bölüm Evrilen ağlar</td><td>6.1, 6.2 Bianconi–Barabási modeli, 6.3 uygunluğu ölçmek, 6.5 evrilen ağlar (başlangıç çekiciliği, iç bağlantılar, düğüm silme, hızlanan büyüme, yaşlanma)</td><td>6.4 Bose–Einstein yoğuşması</td><td><a href="evolving.html">Uygunluk</a>, <a href="evolving-measure.html">Uygunluğu ölçmek</a>, <a href="evolving-processes.html">Diğer süreçler</a></td></tr>
+    <tr><td>7. Bölüm Derece korelasyonları (kısaltılmış)</td><td>7.1, 7.2 $e_{jk}$ matrisi, 7.3 $k_{nn}(k)$ ve $r$, 7.5 gerçek ağlar (yapısal kesimle), 7.6 korelasyonlu ağlar üretmek, 7.7 etki</td><td>ayrı bir bölüm olarak 7.4, 7.8</td><td><a href="correlations.html">Korelasyonlar</a>'dan <a href="correlations-models.html">Modeller ve etki</a>'ye</td></tr>
+    <tr><td>8. Bölüm Dayanıklılık (kısaltılmış)</td><td>8.1, 8.2 süzülme, 8.3 rastgele bozulmalar ve Molloy–Reed, 8.4 saldırılar, 8.8 özet</td><td>8.5–8.7 basamaklı bozulmalar ve dayanıklılık inşa etmek (destenin soru listesinde yine de var)</td><td><a href="robustness.html">Süzülme</a>, <a href="robustness-failures.html">Bozulmalar</a>, <a href="robustness-attacks.html">Saldırılar</a></td></tr>
+    <tr><td>ML tekrarı, ÇSA girişi</td><td>kayıp, gradyan inişi, ayrımlar, aşırı uyum; çizge türleri ve düğüm, bağlantı ve çizge düzeyinde görevler</td><td>–</td><td><a href="graphml.html">Çizge ML</a>, <a href="gnn.html#ml">ÇSA'ların arkasındaki ML</a></td></tr>
+    <tr><td>Düğüm gömmeleri</td><td>kodlayıcı–kod çözücü, rastgele yürüyüş gömmeleri, DeepWalk, node2vec</td><td>–</td><td><a href="embeddings.html">Düğüm gömmeleri</a></td></tr>
+    <tr><td>ÇSA 1</td><td>43, 48–50, 52, 54, 66. slaytlardaki temel kavramlar: GCN'nin eşdeğişkenliği, matris biçimi, eğitim, model tasarımı, CNN ve ÇSA</td><td>denklem ayrıntıları</td><td><a href="gnn.html">Çizge sinir ağları</a></td></tr>
+  </tbody>
+</table>
+<p class="small">Kısaltılmış 7. ve 8. Bölüm desteleri çalışma sorularıyla açılır; her biri yukarıdaki sayfalarda yanıtlanır (Xalvi-Brunet–Sokolov algoritması ve Şekil 7.15'teki kayan süzülme eşiği <a href="correlations-models.html">Modeller ve etki</a> sayfasındadır).</p>
 
 <table class="simple">
   <thead><tr><th>Ders</th><th>Ara sınav</th><th>Ödev</th><th>Final</th><th>Makale sunumu</th></tr></thead>
@@ -23,8 +37,8 @@
 
 <h2>Nasıl çalışmalı</h2>
 <ol>
-  <li>1–5. Bölümleri <a href="#recap">özetle</a> tazeleyin; herhangi bir eksik için <a href="exam-midterm.html">ara sınav rehberini</a> kullanın.</li>
-  <li>6–8. Bölümler ve çizge ML için <strong>Bilinmesi gerekenleri</strong> okuyun: size verilecek formüller, her sembolün açıklamasıyla. Formülün kendisini değil, ne zaman uygulandığını öğrenin.</li>
+  <li>1–5. Bölümler yalnızca arka plan olarak: 6–8. Bölümlerin üzerine kurulduğu $\langle k^2\rangle$, BA modeli ve $\kappa$ için <a href="#recap">özete</a> göz atın.</li>
+  <li>6–8. Bölümler ve çizge öğrenmesi için <strong>Bilinmesi gerekenleri</strong> okuyun: size verilecek formüller, her sembolün açıklamasıyla. Formülün kendisini değil, ne zaman uygulandığını öğrenin.</li>
   <li><strong>Sınav tarzı problemleri</strong> çözümleri açmadan önce kâğıt üzerinde çözün ve her birini sayının size ne söylediğine dair tek bir cümleyle bitirin.</li>
   <li>Yeni bir sette %80 ya da üstü alana kadar <a href="#practice">alıştırma setini</a> çözün.</li>
 </ol>
@@ -702,6 +716,79 @@
 <p class="small">Sayfalar: <a href="embeddings.html">Düğüm gömmeleri</a>, <a href="ch2-adjacency.html">Komşuluk matrisi</a>.</p>
 </section>
 
+<section id="gnn">
+<h2>Çizge sinir ağları</h2>
+<p>Neden gerekli: sığ gömmeler $O(|V|\,d)$ parametre gerektirir, düğüm özniteliklerini yok sayar ve eğitim sırasında olmayan bir düğümü gömemez. Bir ÇSA bunun yerine komşuluğun bir fonksiyonunu, tüm düğümlerce paylaşılan ağırlıklarla öğrenir.</p>
+<h3>Bilinmesi gerekenler</h3>
+<p><strong>GCN katmanı</strong> (ders slaytları, Kipf ve Welling 2017): komşuların ortalamasını alın, düğümün kendi vektörünü ekleyin, doğrusal olmayan bir fonksiyon uygulayın.</p>
+<div class="eq">$$h_v^{(0)} = \mathbf x_v, \qquad h_v^{(k+1)} = \sigma\Big(W_k \sum_{u \in N(v)} \frac{h_u^{(k)}}{|N(v)|} + B_k h_v^{(k)}\Big), \qquad \mathbf z_v = h_v^{(K)}$$</div>
+<dl class="symbols">
+  <dt>$W_k$, $B_k$</dt><dd>komşular ve düğümün kendisi için eğitilebilir matrisler; her düğüm için aynı</dd>
+  <dt>$K$</dt><dd>katman sayısı = bir düğümün görebildiği adım sayısı</dd>
+  <dt>$\sigma$</dt><dd>doğrusal olmayan fonksiyon (ReLU); o olmadan katmanlar tek bir doğrusal dönüşüme çöker</dd>
+</dl>
+<p><strong>Matris biçimi:</strong> $\tilde A = D^{-1}A$ ile $H^{(k+1)} = \sigma(\tilde A H^{(k)} W_k^\top + H^{(k)} B_k^\top)$; $\tilde A H$'nin $v$ satırı $v$'nin komşularının ortalamasıdır.</p>
+<p><strong>Permütasyon simetrisi.</strong> Düğümleri yeniden numaralandırmak, $A \to PAP^\top$, $X \to PX$:</p>
+<div class="eq">$$\text{değişmez (çizge düzeyi): } f(PAP^\top, PX) = f(A, X), \qquad \text{eşdeğişken (düğüm düzeyi): } f(PAP^\top, PX) = P f(A, X)$$</div>
+<ul>
+  <li>Komşular üzerindeki toplam ve ortalama değişmezdir; bu yüzden GCN eşdeğişkendir. $[A, X]$ üzerindeki bir MLP ikisi de değildir.</li>
+  <li><strong>Tümevarımsal:</strong> paylaşılan ağırlıklar $|V|$'den bağımsız bir parametre sayısı ve yeniden eğitim olmadan yeni düğümler ya da yeni çizgeler için gömmeler verir.</li>
+  <li><strong>Eğitim:</strong> denetimli, sınıflar için çapraz entropi ya da sayılar için kare hatayla $\min \mathcal L(y_v, f(\mathbf z_v))$; denetimsiz, benzer düğümler (rastgele yürüyüşler, yakınlık) benzer gömmeler almalıdır.</li>
+  <li><strong>CNN = özel bir ÇSA</strong>, bir ızgara üzerinde: bir CNN her komşu konumu için bir ağırlık öğrenir, çünkü piksel komşuları sıralıdır; çizge komşuları değildir, bu yüzden bir ÇSA tek bir $W_k$ paylaşır.</li>
+</ul>
+
+<h3>Sınav tarzı problemler</h3>
+<div class="callout try">
+  <p><strong>Problem.</strong> A–B, A–C, A–D, B–C, C–E, C–F, E–F bağlantılı çizge. $D$ ve $C$ düğümlerinin 2 katmanlı hesaplama çizgelerini çizin. Her biri kaç yaprak (girdi özniteliği) kullanır ve her gömmeyi hangi düğümler etkileyebilir?</p>
+  <div class="hint" data-label="Çözümü göster">
+    <ol>
+      <li>$D$'nin tek komşusu $A$'dır; $A$'nın komşuları $B, C, D$'dir. Ağaç: $D \leftarrow A \leftarrow \{B, C, D\}$: 3 yaprak. Önemli düğümler: $D, A, B, C$.</li>
+      <li>$C$'nin komşuları $A, B, E, F$'dir. Onların komşuları: $A$: $B, C, D$; $B$: $A, C$; $E$: $C, F$; $F$: $C, E$. Ağaç: 9 yaprak; 6 düğümün hepsi önemlidir.</li>
+      <li>Yorum: hesaplama çizgesi yol boyunca derecelerle büyür, bu yüzden merkez düğümlerinki büyüktür; hedef iki adım sonra yaprak olarak yeniden görünür. Her düzeydeki ağırlıklar iki ağaçta da aynıdır.</li>
+    </ol>
+  </div>
+</div>
+<div class="callout try">
+  <p><strong>Problem.</strong> Öznitelikleri $x = (2, 0, 4)$ olan 1–2–3 yolu, skaler ağırlıklar $W = 1$, $B = 0.5$, $\sigma = $ ReLU. Tüm düğümler için 1. katmanı, sonra $h_1^{(2)}$'yi hesaplayın. $x_3$, 1. düğümü ilk ne zaman etkiler?</p>
+  <div class="hint" data-label="Çözümü göster">
+    <ol>
+      <li>$h_1^{(1)} = \text{ReLU}(1 \cdot 0 + 0.5 \cdot 2) = 1$; $h_2^{(1)} = \text{ReLU}(1 \cdot \frac{2 + 4}{2} + 0.5 \cdot 0) = 3$; $h_3^{(1)} = \text{ReLU}(1 \cdot 0 + 0.5 \cdot 4) = 2$.</li>
+      <li>$h_1^{(2)} = \text{ReLU}(1 \cdot h_2^{(1)} + 0.5\, h_1^{(1)}) = 3 + 0.5 = 3.5$.</li>
+      <li>$x_3$, 1. düğümden 2 adım uzaktadır: $h_1$'e ancak 2. katmanda, $h_2^{(1)}$ üzerinden girer. Bir katman = bir adım.</li>
+    </ol>
+  </div>
+</div>
+<div class="callout try">
+  <p><strong>Problem.</strong> Her fonksiyonu permütasyon değişmez, eşdeğişken ya da hiçbiri olarak sınıflandırın: (a) $f = A^2X$; (b) $f = \mathbf 1^\top AX$; (c) $f = X$'in ilk satırı.</p>
+  <div class="hint" data-label="Çözümü göster">
+    <ol>
+      <li>(a) $PAP^\top PAP^\top PX = PA^2X$: eşdeğişken ($v$ satırı 2 uzunluklu yürüyüşler üzerinden toplar).</li>
+      <li>(b) $\mathbf 1^\top PAP^\top PX = \mathbf 1^\top AX$: değişmez, tüm çizge için tek bir vektör.</li>
+      <li>(c) Hiçbiri: hangi düğümün “ilk” olduğu numaralandırmaya bağlıdır; yeniden numaralandırma çıktıyı keyfî biçimde değiştirir.</li>
+    </ol>
+  </div>
+</div>
+<div class="callout try">
+  <p><strong>Problem.</strong> Bir ağda 50 girdi öznitelikli $|V| = 10^5$ düğüm var. 128 boyutlu bir sığ gömmenin parametrelerini genişliği 128 olan 3 katmanlı bir GCN'ninkilerle karşılaştırın.</p>
+  <div class="hint" data-label="Çözümü göster">
+    <ol>
+      <li>Sığ: $128 \times 10^5 = 1.28 \times 10^7$, düğüm başına bir vektör; üstelik 50 özniteliği yok sayar.</li>
+      <li>GCN: 0. katmanda $128 \times 50$ boyutlu $W_0, B_0$; 1. ve 2. katmanlarda $128 \times 128$ matrisler. Toplam $2 \cdot 128 \cdot 50 + 4 \cdot 128^2 = 12{,}800 + 65{,}536 = 78{,}336$.</li>
+      <li>GCN yaklaşık 160 kat küçüktür ve boyutu $10^7$ düğüm için de değişmezdi: onu tümevarımsal yapan budur.</li>
+    </ol>
+  </div>
+</div>
+<h3>Sık yapılan hatalar</h3>
+<ul>
+  <li>“$K$ katman $K$ düğüme ulaşır”: $K$ <em>adım</em> içindeki her düğüme ulaşır.</li>
+  <li>node2vec ya da DeepWalk'a tümevarımsal demek: her eğitim düğümü için bir vektör saklarlar.</li>
+  <li>Değişmez (çizge başına bir çıktı, değişmeden kalır) ile eşdeğişkeni (düğüm başına bir çıktı, düğümlerle yeniden sıralanır) karıştırmak.</li>
+  <li>Bir ÇSA'nın parametre sayısının $|V|$ ile büyüdüğünü sanmak: yalnızca $K$'ye ve boyutlara bağlıdır.</li>
+  <li>$\sigma$'yı atmak: doğrusal katmanlardan oluşan bir yığın tek bir doğrusal katmandır.</li>
+</ul>
+<p class="small">Sayfalar: <a href="gnn.html">Çizge sinir ağları</a>, <a href="embeddings.html">Düğüm gömmeleri</a>.</p>
+</section>
+
 <!-- ============================== PAPERS ============================== -->
 <section id="papers">
 <h2>BIL589 · Makale sunumu</h2>
@@ -724,7 +811,7 @@
 </section>
 
 <h2 id="practice">Alıştırma seti</h2>
-<div id="bank" class="bank" data-pages="ch1-intro, data, ch2-konigsberg, ch2-degree, ch2-adjacency, ch2-sparsity, ch2-weighted-bipartite, ch2-paths, ch2-connectedness, ch2-clustering, ch3-model, ch3-degree, ch3-real-degrees, ch3-evolution, ch3-small-world, ch3-clustering, ch3-summary, ch4-power-laws, ch4-plotting, ch4-fitting, ch4-hubs, ch4-moments, ch4-universality, ch4-ultra-small, ch4-exponent, ch4-generating, synthesis, ch5-preview, ch5-ingredients, ch5-origins, evolving, evolving-measure, evolving-bec, evolving-processes, correlations, correlations-measure, correlations-cutoffs, correlations-models, robustness, robustness-failures, robustness-attacks, robustness-cascades, graphml, embeddings, communities, epidemics" data-optional="data, communities, epidemics"></div>
+<div id="bank" class="bank" data-pages="ch1-intro, data, ch2-konigsberg, ch2-degree, ch2-adjacency, ch2-sparsity, ch2-weighted-bipartite, ch2-paths, ch2-connectedness, ch2-clustering, ch3-model, ch3-degree, ch3-real-degrees, ch3-evolution, ch3-small-world, ch3-clustering, ch3-summary, ch4-power-laws, ch4-plotting, ch4-fitting, ch4-hubs, ch4-moments, ch4-universality, ch4-ultra-small, ch4-exponent, ch4-generating, synthesis, ch5-preview, ch5-ingredients, ch5-origins, evolving, evolving-measure, evolving-bec, evolving-processes, correlations, correlations-measure, correlations-cutoffs, correlations-models, robustness, robustness-failures, robustness-attacks, robustness-cascades, graphml, embeddings, gnn, communities, epidemics" data-optional="ch1-intro, data, ch2-konigsberg, ch2-degree, ch2-adjacency, ch2-sparsity, ch2-weighted-bipartite, ch2-paths, ch2-connectedness, ch2-clustering, ch3-model, ch3-degree, ch3-real-degrees, ch3-evolution, ch3-small-world, ch3-clustering, ch3-summary, ch4-power-laws, ch4-plotting, ch4-fitting, ch4-hubs, ch4-moments, ch4-universality, ch4-ultra-small, ch4-exponent, ch4-generating, synthesis, ch5-preview, ch5-ingredients, ch5-origins, evolving-bec, robustness-cascades, communities, epidemics" data-off="Tekrar · 2–5. Bölümler"></div>
 <p class="small muted">Bu sorular yenidir: hiçbiri ara sınav rehberindekileri ya da bölüm sayfalarındakileri tekrarlamaz. Her biri gereken formülleri verir ve onları kullanmanızı ister. Sayfaların kendi testlerini de karıştırmak için “Sayfalardaki tekrar sorularını da ekle” kutusunu işaretleyin.</p>
 <template id="exam-questions">
 <div class="quiz" data-topic="Tekrar · 2–5. Bölümler" data-answer="3">
@@ -1120,6 +1207,66 @@
     <li data-why="Derece tek bir sayıdır; gömmeler dereceden çok daha fazlasını yakalar.">Yalnızca düğüm dereceleridir.</li>
   </ol>
   <div class="explain">Gömmeler ağ biliminden makine öğrenmesine köprüdür: içeri yapı, dışarı vektörler.</div>
+</div>
+<div class="quiz" data-topic="Çizge sinir ağları" data-answer="3">
+  <p>1–2–3–4–5 yolu üzerinde 2 katmanlı bir GCN çalışıyor. 5. düğümün özniteliği 1. düğümün gömmesini etkileyebilir mi?</p>
+  <ol>
+    <li data-why="Mesajlar yalnızca bağlantılar boyunca, katman başına bir adım ilerler.">Evet, her öznitelik her düğüme ulaşır</li>
+    <li data-why="5. düğüm 1. düğümün komşusu değildir.">Evet, $B_k$ öz terimi üzerinden</li>
+    <li>Hayır: 5. düğüm 4 adım uzaktadır ve 2 katman yalnızca 2 adıma ulaşır</li>
+    <li data-why="2. düğüm 1, 3. düğüm 2 adım uzaktadır; ikisi de önemlidir.">Hayır, yalnızca 1. düğümün kendi özniteliği önemlidir</li>
+  </ol>
+  <div class="explain">1. düğümün hesaplama çizgesi 1, 2 ve 3. düğümleri içerir. 5. düğüm için 4 katman gerekirdi.</div>
+</div>
+<div class="quiz" data-topic="Çizge sinir ağları" data-answer="2">
+  <p>Bir GCN'nin eğitilebilir parametre sayısı neye bağlıdır?</p>
+  <ol>
+    <li data-why="Bu, düğüm başına bir vektörlü sığ gömmedir.">Düğüm sayısı $|V|$'ye</li>
+    <li>Düğüm sayısına değil, katman sayısına ve vektör boyutlarına</li>
+    <li data-why="Ağırlıklar tüm bağlantılar ve düğümlerce paylaşılır.">Bağlantı sayısı $L$'ye</li>
+    <li data-why="Dereceler her hesaplama çizgesinin boyutunu belirler, ağırlık sayısını değil.">En büyük derece $k_{\max}$'a</li>
+  </ol>
+  <div class="explain">Her katmanda her düğümün paylaştığı iki matris vardır, $W_k$ ve $B_k$: bir GCN'nin görülmemiş düğümleri gömebilmesinin nedeni budur.</div>
+</div>
+<div class="quiz" data-topic="Çizge sinir ağları" data-answer="1">
+  <p>$f(A, X) = \mathbf 1^\top X$ tüm düğümlerin öznitelik vektörlerini toplar. Düğümlerin yeniden numaralandırılması altında:</p>
+  <ol>
+    <li>Permütasyon değişmezdir: $\mathbf 1^\top PX = \mathbf 1^\top X$</li>
+    <li data-why="Eşdeğişken çıktıların düğüm başına bir satırı vardır; bu, çizge için tek bir vektördür.">Permütasyon eşdeğişkendir</li>
+    <li data-why="Bir toplam, terimlerinin sırasına bağlı değildir.">Hiçbiri</li>
+    <li data-why="A'yı tamamen yok sayar, ama bu simetrisini değiştirmez.">Tanımsızdır, çünkü $A$'yı yok sayar</li>
+  </ol>
+  <div class="explain">Çizge düzeyinde bir okuma değişmez olmalıdır; tüm düğümler üzerindeki bir toplam (ya da ortalama, ya da maksimum) öyledir.</div>
+</div>
+<div class="quiz" data-topic="Çizge sinir ağları" data-answer="4">
+  <p>$\tilde A = D^{-1}A$ olmak üzere $H^{(k+1)} = \sigma(\tilde A H^{(k)} W_k^\top + H^{(k)} B_k^\top)$ matris biçiminde, $\tilde A H^{(k)}$'nin $v$ satırı nedir?</p>
+  <ol>
+    <li data-why="Bu, H'nin kendi v satırıdır, öz terim.">$v$ düğümünün kendi vektörü</li>
+    <li data-why="Tek başına A toplamı verir; D⁻¹ dereceye böler.">$v$'nin komşularının vektörlerinin toplamı</li>
+    <li data-why="A yalnızca komşular için sıfırdan farklıdır.">Tüm düğümler üzerindeki ortalama</li>
+    <li>$v$'nin komşularının vektörlerinin ortalaması</li>
+  </ol>
+  <div class="explain">$(AH)_v = \sum_{u \in N(v)} h_u$ ve $D^{-1}$, $v$ satırını $|N(v)|$'ye böler.</div>
+</div>
+<div class="quiz" data-topic="Çizge sinir ağları" data-answer="2">
+  <p>Bir GCN, bir ilaç–ilaç etkileşim ağındaki ilaçları güvenli ya da zehirli olarak sınıflandırıyor. Hangi kayıp doğaldır?</p>
+  <ol>
+    <li data-why="Kare hata sayısal bir etikete uyar.">Kare hata</li>
+    <li>$\sigma(\mathbf z_v^\top \theta)$ üzerinde çapraz entropi</li>
+    <li data-why="Rastgele yürüyüş benzerlik kaybı, etiket olmadığında kullanılan denetimsiz seçenektir.">Bir rastgele yürüyüş birlikte görünme kaybı</li>
+    <li data-why="Modülerlik toplulukları ölçer, etiket hatalarını değil.">Modülerlik</li>
+  </ol>
+  <div class="explain">Etiket bir sınıftır (güvenli/zehirli); bu yüzden öngörülen olasılık üzerinde ikili çapraz entropi denetimli kayıptır.</div>
+</div>
+<div class="quiz" data-topic="Çizge sinir ağları" data-answer="3">
+  <p>Bir ÇSA katmanı neden komşuların vektörlerini tek bir uzun girdi vektöründe birleştirmek yerine ortalamasını alır?</p>
+  <ol>
+    <li data-why="Birleştirme de aynı hızda olurdu; sorun sıra ve uzunluktur.">Ortalamayı hesaplamak daha hızlıdır</li>
+    <li data-why="İkisi de gradyanlarla eğitilirdi.">Birleştirme eğitilemez</li>
+    <li>Komşuların doğal bir sırası yoktur ve sayıları değişir; ortalama her sıra için aynı, sabit uzunlukta sonuç verir</li>
+    <li data-why="Ortalama bazı bilgileri kaybeder; simetrisi için seçilir.">Ortalama daha çok bilgi korur</li>
+  </ol>
+  <div class="explain">Sıradan bağımsız bir birleştirme katmanı permütasyon eşdeğişken yapar ve her dereceyle başa çıkmasını sağlar.</div>
 </div>
 </template>
 

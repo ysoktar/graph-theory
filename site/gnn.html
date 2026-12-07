@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graph neural networks · From Graphs to Hubs</title>
+<meta name="description" content="Graph neural networks: why shallow embeddings and plain neural networks fail on graphs, permutation invariance and equivariance, computation graphs, the GCN layer and its matrix form, training, inductive embeddings and the link to CNNs.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/theme-init.js"></script>
+<script defer src="vendor/d3.min.js"></script>
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/auto-render.min.js"></script>
+<script type="module" src="js/pages/gnn.js"></script>
+</head>
+<body data-page="gnn">
+<main><div class="content">
+
+<h1>Graph neural networks</h1>
+<p class="lead">A shallow embedding learns one free vector per node. A graph neural network (GNN) instead learns a <em>function</em> that computes a node's vector from its neighbourhood, with the same weights for every node.</p>
+
+<div class="callout why">
+  <ul>
+    <li>Shallow embeddings need a vector per node, ignore node attributes and cannot embed a node they never saw.</li>
+    <li>A GNN layer averages the neighbours' vectors and applies a small neural network; stacking $K$ layers lets a node see $K$ hops.</li>
+    <li>The layer does not depend on how the nodes are numbered, so the network works on graphs of any size and order.</li>
+  </ul>
+</div>
+
+<h2>Why shallow embeddings are not enough</h2>
+<p>DeepWalk and node2vec (<a href="embeddings.html">Node embeddings</a>) are <em>shallow</em>: the encoder is a lookup table, $\mathbf z_v = Z[:, v]$. That has three limits:</p>
+<ul>
+  <li><strong>$O(|V|\,d)$ parameters.</strong> Every node has its own vector; nothing is shared between nodes.</li>
+  <li><strong>Transductive.</strong> A node that was not there during training has no vector. A new user on Reddit or a new paper on Google Scholar needs retraining.</li>
+  <li><strong>No node features.</strong> The vectors come from structure alone, though nodes often carry useful attributes (a protein's sequence, a user's profile).</li>
+</ul>
+
+<h3>A naive approach: feed the adjacency matrix to a neural network</h3>
+<p>Join the adjacency matrix and the feature matrix into $[A, X]$, one row per node, and feed the rows to an ordinary fully connected network (an MLP). This fails too:</p>
+<ul>
+  <li>$O(|V|)$ input values per row, so the number of weights grows with the network;</li>
+  <li>it only works for graphs of the size it was trained on;</li>
+  <li>it depends on the <strong>order of the nodes</strong>: renumber them and the input columns change, so the output changes, though the graph is the same.</li>
+</ul>
+
+<h2>Permutation invariance and equivariance</h2>
+<p>A graph has no canonical order of its nodes. Renumbering them with a permutation matrix $P$ turns $A$ into $PAP^\top$ and $X$ into $PX$. A function on graphs should not care:</p>
+<div class="eq">$$\text{invariant: } f(PAP^\top, PX) = f(A, X), \qquad \text{equivariant: } f(PAP^\top, PX) = P\,f(A, X).$$</div>
+<dl class="symbols">
+  <dt>invariant</dt><dd>for a graph-level output (one vector per graph): permute the input, the output stays the same</dd>
+  <dt>equivariant</dt><dd>for node-level outputs (one row per node): permute the input, the output rows permute the same way</dd>
+</dl>
+<div class="callout example">
+  <p><strong>Worked example 1: three functions.</strong> Use $P^\top P = I$ and $\mathbf 1^\top P = \mathbf 1^\top$ (a permutation only reorders).</p>
+  <ol>
+    <li>$f(A, X) = \mathbf 1^\top X$, the sum of all feature rows: $\mathbf 1^\top P X = \mathbf 1^\top X$. <strong>Invariant.</strong></li>
+    <li>$f(A, X) = X$: $PX = P\,f(A, X)$. <strong>Equivariant.</strong></li>
+    <li>$f(A, X) = AX$, row $v$ = sum of $v$'s neighbours' features: $PAP^\top PX = PAX = P\,f(A, X)$. <strong>Equivariant.</strong></li>
+  </ol>
+  <p>An MLP on $[A, X]$ is neither: swapping two input columns sends them through different weights. GNNs are built only from invariant and equivariant pieces.</p>
+</div>
+
+<h2>The computation graph</h2>
+<p>The key idea: a node's neighbourhood defines a <strong>computation graph</strong>. Each node collects <em>messages</em> from its neighbours, which collected messages from theirs, and so on:</p>
+<ul>
+  <li>layer 0: each node's vector is its input feature, $h_v^{(0)} = \mathbf x_v$;</li>
+  <li>layer $k$: a node's vector holds information from nodes up to $k$ hops away;</li>
+  <li>every node has its own computation graph, but all of them use the <strong>same weights</strong> at a given layer.</li>
+</ul>
+<div data-fig id="fig-compgraph"></div>
+
+<h2>The GCN layer</h2>
+<p>The basic approach (graph convolutional network, Kipf and Welling 2017): average the neighbours' messages, then apply a neural network.</p>
+<div class="eq">$$h_v^{(0)} = \mathbf x_v, \qquad h_v^{(k+1)} = \sigma\Big(W_k \sum_{u \in N(v)} \frac{h_u^{(k)}}{|N(v)|} + B_k\, h_v^{(k)}\Big),\ \ k = 0, \dots, K-1, \qquad \mathbf z_v = h_v^{(K)}.$$</div>
+<dl class="symbols">
+  <dt>$h_v^{(k)}$</dt><dd>hidden vector of node $v$ at layer $k$</dd>
+  <dt>$N(v)$</dt><dd>neighbours of $v$; the sum divided by $|N(v)|$ is their average</dd>
+  <dt>$W_k$</dt><dd>trainable weight matrix for the neighbourhood aggregation</dd>
+  <dt>$B_k$</dt><dd>trainable weight matrix for the node's own previous vector</dd>
+  <dt>$\sigma$</dt><dd>non-linearity, e.g. ReLU, $\max(0, x)$</dd>
+  <dt>$K$</dt><dd>number of layers; $\mathbf z_v$ is the final embedding</dd>
+</dl>
+<ul>
+  <li><strong>Why the average:</strong> a sum or average does not depend on the order of the neighbours, so it is permutation invariant. The whole GCN is then permutation equivariant: renumber the nodes and the embeddings are renumbered with them.</li>
+  <li><strong>What is learned:</strong> only $W_k$ and $B_k$, $2K$ matrices whatever the size of the graph.</li>
+</ul>
+<div class="callout example">
+  <p><strong>Worked example 2: one layer by hand.</strong> The graph of the figure, with one feature per node: $x_A = 1$, $x_B = 0$, $x_C = 2$, $x_D = -1$, $x_E = 3$, $x_F = 1$. Take $W_0 = 0.5$, $B_0 = 1$ and $\sigma = $ ReLU.</p>
+  <ol>
+    <li>Node $C$ has neighbours $A, B, E, F$: their average is $(1 + 0 + 3 + 1)/4 = 1.25$.</li>
+    <li>$h_C^{(1)} = \text{ReLU}(0.5 \times 1.25 + 1 \times 2) = \text{ReLU}(2.625) = 2.625$.</li>
+    <li>Node $D$ has one neighbour, $A$: $h_D^{(1)} = \text{ReLU}(0.5 \times 1 + 1 \times (-1)) = \text{ReLU}(-0.5) = 0$.</li>
+  </ol>
+  <p>The same two numbers $W_0, B_0$ served both nodes, and would serve a node added tomorrow.</p>
+</div>
+
+<h3>Matrix form</h3>
+<p>Stack the vectors as rows, $H^{(k)} = [h_1^{(k)} \dots h_{|V|}^{(k)}]^\top$. Row $v$ of $AH^{(k)}$ is the sum over $v$'s neighbours, and $D^{-1}$, with $D_{vv} = |N(v)|$, turns sums into averages:</p>
+<div class="eq">$$H^{(k+1)} = \sigma\big(\tilde A\, H^{(k)} W_k^\top + H^{(k)} B_k^\top\big), \qquad \tilde A = D^{-1}A.$$</div>
+<dl class="symbols">
+  <dt>$\tilde A H^{(k)} W_k^\top$</dt><dd>neighbourhood aggregation</dd>
+  <dt>$H^{(k)} B_k^\top$</dt><dd>self transformation</dd>
+  <dt>$\tilde A$</dt><dd>sparse, so one layer costs one sparse matrix product, time proportional to the number of links</dd>
+</dl>
+<p class="small">Not every GNN fits this form: with a more complex aggregation (attention, max) the layer is written node by node.</p>
+
+<h2>Training a GNN</h2>
+<p>$\mathbf z_v$ is a function of the graph and the weights, so any loss on the embeddings can be minimized by stochastic gradient descent:</p>
+<ul>
+  <li><strong>Supervised:</strong> nodes have labels $y_v$. Minimize $\mathcal L(y_v, f(\mathbf z_v))$: squared error if $y$ is a number, cross-entropy if it is a class. Example: is a drug in a drug–drug interaction network safe or toxic? With a weight vector $\theta$ on top of the embedding,
+  $$\mathcal L = -\sum_{v} \Big[y_v \log \sigma(\mathbf z_v^\top \theta) + (1 - y_v) \log\big(1 - \sigma(\mathbf z_v^\top \theta)\big)\Big].$$</li>
+  <li><strong>Unsupervised:</strong> no labels; the graph structure is the supervision. Ask that "similar" nodes get similar embeddings, with similarity from <a href="embeddings.html">random walks</a> (DeepWalk, node2vec), matrix factorization or node proximity.</li>
+</ul>
+<h3>Model design in four steps</h3>
+<ol>
+  <li>Define a neighbourhood aggregation function (e.g. the GCN layer).</li>
+  <li>Define a loss function on the embeddings.</li>
+  <li>Train on a set of nodes, i.e. a batch of computation graphs.</li>
+  <li>Generate embeddings for nodes as needed, even for nodes never trained on.</li>
+</ol>
+
+<h2>Inductive capability</h2>
+<p>Because $W_k, B_k$ are shared by all nodes, the number of parameters is sublinear in $|V|$ and the model <strong>generalizes to unseen nodes</strong>:</p>
+<ul>
+  <li><strong>New graphs:</strong> train on the protein interaction network of one organism, embed the proteins of another.</li>
+  <li><strong>New nodes:</strong> when a node joins (Reddit, YouTube, Google Scholar), build its computation graph and run the trained layers: an embedding "on the fly".</li>
+</ul>
+<div class="callout example">
+  <p><strong>Worked example 3: counting parameters.</strong> $|V| = 10^6$ nodes, embedding dimension $d = 64$.</p>
+  <ol>
+    <li>Shallow embedding: $|V|\,d = 64 \times 10^6$ numbers, one vector per node.</li>
+    <li>A 2-layer GCN with $64 \times 64$ matrices: $2 \text{ layers} \times 2 \text{ matrices} \times 64^2 = 16{,}384$ numbers, the same for $10^3$ or $10^9$ nodes.</li>
+  </ol>
+</div>
+
+<h2>GNNs and CNNs</h2>
+<p>A convolutional neural network on an image is a GNN on a grid where each pixel's neighbours are the 8 pixels around it:</p>
+<div class="eq">$$\text{CNN: } h_v^{(k+1)} = \sigma\Big(\sum_{u \in N(v)} W_k^{u}\, h_u^{(k)} + B_k h_v^{(k)}\Big), \qquad \text{GNN: } h_v^{(k+1)} = \sigma\Big(W_k \sum_{u \in N(v)} \frac{h_u^{(k)}}{|N(v)|} + B_k h_v^{(k)}\Big).$$</div>
+<ul>
+  <li><strong>The key difference:</strong> a CNN learns a different weight $W_k^{u}$ for each neighbour, because pixels can be ordered by their position relative to the centre, $(-1,-1), (-1,0), \dots, (1,1)$.</li>
+  <li>Graph neighbours have no such order and their number varies, so a GNN uses one shared $W_k$. A CNN is not permutation equivariant; it can be seen as a special GNN with a fixed neighbourhood size and order.</li>
+  <li><strong>Transformers</strong> fit the same picture: self-attention lets every token attend to every other, a GNN on a fully connected graph whose message weights are computed by attention.</li>
+</ul>
+
+<h2 id="ml">The machine learning behind it</h2>
+<p>From the course's ML refresher, what training a GNN relies on:</p>
+<table class="simple">
+  <thead><tr><th>Idea</th><th>In a GNN</th></tr></thead>
+  <tbody>
+    <tr><td>model, loss, optimizer</td><td>the stacked layers; cross-entropy or squared error; SGD or Adam on $W_k, B_k$</td></tr>
+    <tr><td>gradient descent, $\theta \leftarrow \theta - \eta\,\nabla_\theta \mathcal L$</td><td>backpropagation through every layer of every computation graph</td></tr>
+    <tr><td>mini-batch, epoch</td><td>a batch is a set of computation graphs; an epoch is one pass over the training nodes</td></tr>
+    <tr><td>train / validation / test split</td><td>split the labelled nodes (or links), fit on train, tune $K$ and $d$ on validation, report on test once</td></tr>
+    <tr><td>overfitting</td><td>training accuracy far above validation accuracy; fix with more data, regularization (dropout, weight decay), early stopping</td></tr>
+    <tr><td>non-linearity $\sigma$</td><td>without it, $K$ layers collapse into one linear map</td></tr>
+    <tr><td>parameters vs hyperparameters</td><td>$W_k, B_k$ are learned; the number of layers $K$, the dimension $d$ and the learning rate are chosen on validation data</td></tr>
+  </tbody>
+</table>
+
+<div class="callout key">
+  <p>A GNN computes a node's embedding from its $K$-hop neighbourhood with weights shared by all nodes. Mean aggregation makes it permutation equivariant; shared weights make it inductive and keep the parameter count independent of $|V|$.</p>
+</div>
+
+<div class="callout connect">
+  <ul>
+    <li><strong>Learns what</strong> <a href="graphml.html">hand-made features</a> computed by rule: a GNN layer is a learned, continuous version of the Weisfeiler–Lehman colour refinement, and message-passing GNNs cannot tell apart graphs that WL cannot.</li>
+    <li><strong>Fixes the limits of</strong> <a href="embeddings.html">shallow embeddings</a>; its unsupervised loss can reuse their random-walk similarity.</li>
+    <li><strong>Depth meets</strong> <a href="ch3-small-world.html">small worlds</a>: with average distances of 4 to 6, a few layers already reach most of a social network, and too many layers over-smooth (see the figure on <a href="embeddings.html">Node embeddings</a>).</li>
+  </ul>
+</div>
+
+<div class="quiz" data-answer="3">
+  <p>Why can you not simply feed the rows of $[A, X]$ to an ordinary fully connected network?</p>
+  <ol>
+    <li data-why="A neural network can take any numbers as input; the problem is what they mean.">Adjacency matrices are binary</li>
+    <li data-why="An MLP can be trained on them; it just learns the wrong thing.">The network cannot be trained by gradient descent</li>
+    <li>Its output changes when the nodes are renumbered, and its size is tied to the number of nodes</li>
+    <li data-why="Sparsity is not the obstacle; order and size are.">The adjacency matrix is too sparse</li>
+  </ol>
+  <div class="explain">Renumbering permutes the input columns, which an MLP sends through different weights; and each row has $|V|$ entries, so the model only fits graphs of one size.</div>
+</div>
+<div class="quiz" data-answer="2">
+  <p>$f(A, X) = AX$ gives each node the sum of its neighbours' features. Under a renumbering $P$ of the nodes, $f$ is:</p>
+  <ol>
+    <li data-why="Invariant would mean the output is unchanged, but here the rows move with the nodes.">Permutation invariant</li>
+    <li>Permutation equivariant: $f(PAP^\top, PX) = P\,f(A, X)$</li>
+    <li data-why="P^T P = I makes it work out exactly.">Neither</li>
+    <li data-why="It is a function of the graph only, whatever the size.">Only defined for one node order</li>
+  </ol>
+  <div class="explain">$PAP^\top PX = PAX$: the same rows, reordered like the nodes.</div>
+</div>
+<div class="quiz" data-answer="1">
+  <p>In a 3-layer GCN, which nodes can influence the embedding $\mathbf z_v$?</p>
+  <ol>
+    <li>Nodes at most 3 hops from $v$</li>
+    <li data-why="Each layer adds one hop, not one node.">Exactly 3 nodes</li>
+    <li data-why="That is one layer.">Only the neighbours of $v$</li>
+    <li data-why="Only if the whole graph lies within 3 hops of v.">Every node of the graph</li>
+  </ol>
+  <div class="explain">The computation graph of $v$ has depth 3: layer $k$ brings in nodes $k$ hops away.</div>
+</div>
+<div class="quiz" data-answer="4">
+  <p>A new user joins a social network after training. Which method gives the user an embedding without retraining?</p>
+  <ol>
+    <li data-why="node2vec stores one vector per training node; a new node has none.">node2vec</li>
+    <li data-why="DeepWalk is shallow too: one learned vector per node.">DeepWalk</li>
+    <li data-why="Laplacian eigenvectors are computed for the nodes present.">Laplacian eigenmaps</li>
+    <li>A trained GCN: build the user's computation graph and apply the shared weights</li>
+  </ol>
+  <div class="explain">Shared weights make a GNN inductive; shallow embeddings are transductive.</div>
+</div>
+<div class="quiz" data-answer="2">
+  <p>Why can a CNN use a different weight for each neighbouring pixel, while a GNN uses one weight for all neighbours?</p>
+  <ol>
+    <li data-why="Both have many neighbours; what differs is whether they can be told apart.">Images have fewer neighbours per pixel</li>
+    <li>Pixels can be ordered by their position relative to the centre; graph neighbours have no order and their number varies</li>
+    <li data-why="Both are trained by backpropagation.">CNNs are trained differently</li>
+    <li data-why="Weights are shared across positions in both.">GNNs have fewer layers</li>
+  </ol>
+  <div class="explain">Position $(-1,-1), \dots, (1,1)$ names each pixel neighbour; in a graph only an order-independent function (sum, mean) treats neighbours consistently.</div>
+</div>
+<div class="quiz" data-answer="3">
+  <p>A GCN reaches 99% accuracy on the training nodes but 70% on the validation nodes. What is happening, and what helps?</p>
+  <ol>
+    <li data-why="Underfitting would show low training accuracy too.">Underfitting; add layers</li>
+    <li data-why="The test set is touched once, at the end; it is not a fix.">Nothing; report the test accuracy</li>
+    <li>Overfitting; use dropout or weight decay, early stopping or more labelled nodes</li>
+    <li data-why="That changes the speed of training, not the gap.">The learning rate is too small</li>
+  </ol>
+  <div class="explain">A large gap between training and validation accuracy means the model memorizes the training nodes (high variance).</div>
+</div>
+</div></main>
+</body>
+</html>

@@ -15,7 +15,9 @@
 <div data-fig id="fig-break"></div>
 
 <h2>Düğüm silmek perkolasyondur</h2>
-<p>Perkolasyon kuramı aynı soruyu bir kafes üzerinde sorar. Kare bir kafesin her noktasını $p$ olasılıkla doldurun; komşu dolu noktalar kümeler oluşturur. Hiçbir şey yavaş yavaş değişmez: bir <strong>kritik değerin</strong> $p_c$ altında yalnızca küçük kümeler vardır ve $p_c$'de tek bir küme birden kafesi boydan boya geçer. $p_c$ yakınında üç nicelik kuvvet yasalarına uyar:</p>
+<p>Perkolasyon kuramı aynı soruyu bir kafes üzerinde sorar. Kare bir kafesin her noktasını $p$ olasılıkla doldurun; komşu dolu noktalar kümeler oluşturur. Hiçbir şey yavaş yavaş değişmez: bir <strong>kritik değerin</strong> $p_c$ altında yalnızca küçük kümeler vardır ve $p_c$'de tek bir küme birden kafesi boydan boya geçer.</p>
+<div data-nofinal="kısaltılmış 8. Bölüm slaytlarında yok">
+<p>$p_c$ yakınında üç nicelik kuvvet yasalarına uyar:</p>
 <div class="eq">$$\langle s\rangle \sim |p - p_c|^{-\gamma_p}, \qquad P_\infty \sim (p - p_c)^{\beta_p}, \qquad \xi \sim |p - p_c|^{-\nu}.$$</div>
 <dl class="symbols">
   <dt>$p_c$</dt><dd>kritik doluluk olasılığı; kare kafeste noktalar için $p_c \approx 0.593$</dd>
@@ -24,8 +26,9 @@
   <dt>$\xi$</dt><dd>korelasyon uzunluğu, bir küme içindeki tipik uzaklık</dd>
   <dt>$\gamma_p, \beta_p, \nu$</dt><dd>kritik üsteller; iki boyutta $43/18$, $5/36$ ve $4/3$. Evrenseldirler (iki boyutlu her kafeste aynı), $p_c$ ise değildir</dd>
 </dl>
+</div>
 <div data-fig id="fig-lattice"></div>
-<div class="callout example">
+<div class="callout example" data-nofinal="kısaltılmış 8. Bölüm slaytlarında yok">
   <p><strong>Çözümlü örnek 1: üsteller ne söyler.</strong> Kare örgüyü alın, $p_c = 0.593$.</p>
   <ol>
     <li>Eşiğin hemen üstünde, $p - p_c = 0.01$'de, uzaklığı $0.02$'ye iki katına çıkarmak $P_\infty$'u yalnızca $2^{5/36} = 1.10$ kat artırır: boydan boya küme aniden belirir, sonra yavaşça büyür.</li>
@@ -40,8 +43,9 @@
     <li><strong>Hedefli saldırılar:</strong> düğümler dereceye göre, en büyükten başlayarak silinir.</li>
 </ul>
 
+<div data-nofinal="Kitabın İleri Konusu 8.B; kısaltılmış 8. Bölüm slaytlarında yok">
 <h3>Örgülerden ağlara</h3>
-<p data-beyond="Kitabın İleri Konusu 8.B (arkasındaki fikir)">Ağların örgüsü yoktur, ama aynı akıl yürütme bir ağaçta işler. Her düğümün $z$ komşusu olduğunu ve her düğümün $p$ olasılıkla korunduğunu varsayın. Korunan bir düğümden bir yol izleyin: sonraki düğümün $z - 1$ ileri komşusu vardır ve her biri $p$ olasılıkla korunur. Küme ancak ortalamada bunlardan en az biri korunursa sonsuza dek büyüyebilir:</p>
+<p>Ağların örgüsü yoktur, ama aynı akıl yürütme bir ağaçta işler. Her düğümün $z$ komşusu olduğunu ve her düğümün $p$ olasılıkla korunduğunu varsayın. Korunan bir düğümden bir yol izleyin: sonraki düğümün $z - 1$ ileri komşusu vardır ve her biri $p$ olasılıkla korunur. Küme ancak ortalamada bunlardan en az biri korunursa sonsuza dek büyüyebilir:</p>
 <div class="eq">$$p\,(z - 1) = 1 \quad\Rightarrow\quad p_c = \frac{1}{z - 1}.$$</div>
 <p>Bir ağda bir bağlantının ucundaki düğümün ortalamada $\kappa - 1 = \langle k^2\rangle/\langle k\rangle - 1$ ileri bağlantısı vardır (yüksek dereceli düğümlere daha sık ulaşılır). $z - 1$ yerine $\kappa - 1$ koymak $p_c = 1/(\kappa - 1)$, yani $f_c = 1 - 1/(\kappa - 1)$ verir: <a href="robustness-failures.html">sonraki sayfanın</a> Molloy–Reed sonucu.</p>
 <div class="callout example">
@@ -50,6 +54,7 @@
     <li>$z = 4$ olan bir ağaç: $p_c = 1/3$. Kare örgüde de bölge başına 4 komşu vardır ama $p_c = 0.593$'tür: döngüleri yolların örtüşmesine yol açar, bu yüzden daha fazla bölge gerekir.</li>
     <li>$\langle k\rangle = 4$ olan rastgele bir ağ: $\langle k^2\rangle = \langle k\rangle(1 + \langle k\rangle) = 20$, yani $\kappa - 1 = 4$, $p_c = 1/4$ ve $f_c = 3/4$; bu, $1 - 1/\langle k\rangle$ ile aynıdır.</li>
   </ol>
+</div>
 </div>
 
 
@@ -63,7 +68,7 @@
   </ol>
   <div class="explain">$p_c$'nin altında boydan boya küme yoktur. $p_c$ yakınında sonlu kümeler $|p - p_c|^{-\gamma_p}$ gibi büyür: geçiş kendini önceden haber verir.</div>
 </div>
-<div class="quiz" data-answer="2">
+<div class="quiz" data-answer="2" data-nofinal="kısaltılmış 8. Bölüm slaytlarında yok">
   <p>Üçgen örgüde bölge süzülmesi için $p_c = 0.5$, kare örgüdeki $0.593$ değil. $P_\infty \sim (p - p_c)^{\beta_p}$ içindeki $\beta_p$ üsteli nedir?</p>
   <ol>
     <li data-why="Üsteller p_c'yi izlemez; yalnızca boyuta bağlıdır.">$p_c$ daha küçük olduğu için daha büyük</li>

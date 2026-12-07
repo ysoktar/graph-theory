@@ -24,7 +24,8 @@ async function collectPages() {
       let r = await fetch(articleUrl(id));
       if (!r.ok) r = await fetch(file(id)); // no translation yet: use the English questions
       const doc = parser.parseFromString(await r.text(), "text/html");
-      return $$(".quiz:not([data-local])", doc).map((q) => ({ page: id, html: q.outerHTML }));
+      // skip questions on material outside the exam (marked not on the final, or beyond the slides)
+      return $$(".quiz:not([data-local])", doc).filter((q) => !q.closest("[data-nofinal], [data-beyond]")).map((q) => ({ page: id, html: q.outerHTML }));
     } catch { return []; }
   }));
   return pages.flat();
@@ -36,7 +37,9 @@ const shuffle = (a) => {
 };
 
 const topics = [...new Set(own.map((q) => q.topic))];
-const on = new Set(topics);
+// topics listed in data-off (e.g. a recap outside the exam's scope) start unticked
+const off = new Set((bank.dataset.off || "").split("|").map((s) => s.trim()).filter(Boolean));
+const on = new Set(topics.filter((tp) => !off.has(tp)));
 let size = 10, review = null, withReview = false, answered = 0, correct = 0;
 
 const score = h("span", { class: "bank-score", "aria-live": "polite" });
@@ -72,7 +75,7 @@ list.addEventListener("quizanswer", (e) => {
 const topicBox = h("div", { class: "bank-topics" });
 for (const tp of topics) {
   const input = h("input", { type: "checkbox" });
-  input.checked = true;
+  input.checked = on.has(tp);
   input.addEventListener("change", () => { if (input.checked) on.add(tp); else on.delete(tp); deal(); });
   topicBox.append(h("label", {}, input, `${tp} (${own.filter((q) => q.topic === tp).length})`));
 }
