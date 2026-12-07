@@ -1,0 +1,21 @@
+{
+  "Every node defines its own computation graph": "Her düğüm kendi hesaplama çizgesini tanımlar",
+  "Pick a target node and a number of layers. Left: the nodes whose features can reach the target. Right: the computation graph, unrolled; each box averages the messages from below and applies the layer's shared weights.": "Bir hedef düğüm ve bir katman sayısı seçin. Solda: öznitelikleri hedefe ulaşabilen düğümler. Sağda: açılmış hesaplama çizgesi; her kutu alttan gelen mesajların ortalamasını alır ve katmanın paylaşılan ağırlıklarını uygular.",
+  "Input graph": "Girdi çizgesi",
+  "Computation graph": "Hesaplama çizgesi",
+  "nodes that can reach the target": "hedefe ulaşabilen düğümler",
+  "messages in the computation graph": "hesaplama çizgesindeki mesajlar",
+  "target node": "hedef düğüm",
+  "layers K": "katmanlar K",
+  "target": "hedef",
+  "{0} hop": "{0} adım",
+  "{0} hops": "{0} adım",
+  "layer {0}: the embedding z": "katman {0}: gömme z",
+  "layer {0}: input features x": "katman {0}: girdi öznitelikleri x",
+  "{0} of {1}": "{0} / {1}",
+  "neighbours and the target": "komşular ve hedef",
+  "all nodes within {0} hops": "{0} adım içindeki tüm düğümler",
+  "grows with the degrees along the way": "yol boyunca derecelerle büyür",
+  "The target's embedding after {0} layer depends only on the coloured nodes. Nodes reappear in the tree (the target itself comes back after two steps), and the tree widens with every hub it passes: a high-degree target has a larger computation graph. The weights in every box of one level are the same.": "Hedefin {0} katmandan sonraki gömmesi yalnızca renkli düğümlere bağlıdır. Düğümler ağaçta yeniden görünür (hedefin kendisi iki adım sonra geri gelir) ve ağaç geçtiği her merkez düğümde genişler: yüksek dereceli bir hedefin hesaplama çizgesi daha büyüktür. Bir düzeydeki her kutudaki ağırlıklar aynıdır.",
+  "The target's embedding after {0} layers depends only on the coloured nodes. Nodes reappear in the tree (the target itself comes back after two steps), and the tree widens with every hub it passes: a high-degree target has a larger computation graph. The weights in every box of one level are the same.": "Hedefin {0} katmandan sonraki gömmesi yalnızca renkli düğümlere bağlıdır. Düğümler ağaçta yeniden görünür (hedefin kendisi iki adım sonra geri gelir) ve ağaç geçtiği her merkez düğümde genişler: yüksek dereceli bir hedefin hesaplama çizgesi daha büyüktür. Bir düzeydeki her kutudaki ağırlıklar aynıdır."
+}

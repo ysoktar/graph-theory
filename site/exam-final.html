@@ -18,15 +18,29 @@
 <main><div class="content">
 
 <h1>Final study guide</h1>
-<p class="lead">The whole course, weighted to what came after the midterm: evolving networks and fitness (Ch 6), degree correlations (Ch 7), robustness (Ch 8), graph machine learning and node embeddings. Each topic has the formulas you will use, exam-style problems with worked solutions and common mistakes, and the guide ends with a practice set of new exam-style questions.</p>
+<p class="lead">What came after the midterm: evolving networks and fitness (Ch 6), degree correlations (Ch 7), robustness (Ch 8) and graph learning (graph ML, node embeddings, graph neural networks). Each topic has the formulas you will use, exam-style problems with worked solutions and common mistakes, and the guide ends with a practice set of new exam-style questions.</p>
 
 <div class="callout key">
   <p><strong>What is tested is use, not memory.</strong> Exam-style questions give you the formulas. What you must be able to do is pick the right formula, put the numbers in, and say what the result means for the network: compare it with a model, predict what changes, or spot a flawed claim.</p>
 </div>
 
 <div class="callout gotcha">
-  <p><strong>Scope is an assumption.</strong> The syllabus gives no exam scopes or dates. This guide assumes the final is cumulative, with most weight on Ch 6–8, GraphML and node embeddings. Confirm with the instructor.</p>
+  <p><strong>Scope, as announced:</strong> Chapters 6, 7 and 8 of <em>Network Science</em> and the graph learning content covered in class. Earlier chapters may appear indirectly (a final question can use $\langle k^2\rangle$ or the BA model), but no question is asked on them alone.</p>
 </div>
+
+<h2 id="slides">What the course slides cover</h2>
+<table class="simple">
+  <thead><tr><th>Deck</th><th>Sections in the slides</th><th>Not in the slides</th><th>Pages</th></tr></thead>
+  <tbody>
+    <tr><td>Ch 6 Evolving networks</td><td>6.1, 6.2 Bianconi–Barabási model, 6.3 measuring fitness, 6.5 evolving networks (initial attractiveness, internal links, node deletion, accelerated growth, aging)</td><td>6.4 Bose–Einstein condensation</td><td><a href="evolving.html">Fitness</a>, <a href="evolving-measure.html">Measuring fitness</a>, <a href="evolving-processes.html">Other processes</a></td></tr>
+    <tr><td>Ch 7 Degree correlations (pruned)</td><td>7.1, 7.2 the matrix $e_{jk}$, 7.3 $k_{nn}(k)$ and $r$, 7.5 real networks (with the structural cutoff), 7.6 generating correlated networks, 7.7 impact</td><td>7.4 as a section of its own, 7.8</td><td><a href="correlations.html">Correlations</a> to <a href="correlations-models.html">Models and impact</a></td></tr>
+    <tr><td>Ch 8 Robustness (pruned)</td><td>8.1, 8.2 percolation, 8.3 random failures and Molloy–Reed, 8.4 attacks, 8.8 summary</td><td>8.5–8.7 cascades and building robustness (still in the deck's question list)</td><td><a href="robustness.html">Percolation</a>, <a href="robustness-failures.html">Failures</a>, <a href="robustness-attacks.html">Attacks</a></td></tr>
+    <tr><td>ML refresher, GNN intro</td><td>loss, gradient descent, splits, overfitting; graph types and node, link and graph-level tasks</td><td>–</td><td><a href="graphml.html">Graph ML</a>, <a href="gnn.html#ml">ML behind GNNs</a></td></tr>
+    <tr><td>Node embeddings</td><td>encoder–decoder, random-walk embeddings, DeepWalk, node2vec</td><td>–</td><td><a href="embeddings.html">Node embeddings</a></td></tr>
+    <tr><td>GNN 1</td><td>key concepts on slides 43, 48–50, 52, 54, 66: equivariance of the GCN, matrix form, training, model design, CNN vs GNN</td><td>equation details</td><td><a href="gnn.html">Graph neural networks</a></td></tr>
+  </tbody>
+</table>
+<p class="small">The pruned Ch 7 and Ch 8 decks open with study questions; every one is answered on the pages above (the Xalvi-Brunet–Sokolov algorithm and the shifted percolation threshold of Fig. 7.15 are on <a href="correlations-models.html">Models and impact</a>).</p>
 
 <table class="simple">
   <thead><tr><th>Course</th><th>Midterm</th><th>Homework</th><th>Final</th><th>Paper presentation</th></tr></thead>
@@ -38,8 +52,8 @@
 
 <h2>How to study</h2>
 <ol>
-  <li>Refresh Ch 1–5 with the <a href="#recap">recap</a>; use the <a href="exam-midterm.html">midterm guide</a> for any gap.</li>
-  <li>For Ch 6–8 and GraphML, read <strong>Must know</strong>: the formulas you will be given, with every symbol explained. Learn when each applies, not the formula itself.</li>
+  <li>Ch 1–5 only as background: skim the <a href="#recap">recap</a> for $\langle k^2\rangle$, the BA model and $\kappa$, which Ch 6–8 build on.</li>
+  <li>For Ch 6–8 and graph learning, read <strong>Must know</strong>: the formulas you will be given, with every symbol explained. Learn when each applies, not the formula itself.</li>
   <li>Solve the <strong>exam-style problems</strong> on paper before opening the solutions, and finish each with one sentence on what the number tells you.</li>
   <li>Take the <a href="#practice">practice set</a> until you score 80% or more on a fresh set.</li>
 </ol>
@@ -717,6 +731,79 @@
 <p class="small">Pages: <a href="embeddings.html">Node embeddings</a>, <a href="ch2-adjacency.html">Adjacency matrix</a>.</p>
 </section>
 
+<section id="gnn">
+<h2>Graph neural networks</h2>
+<p>Why we need it: shallow embeddings need $O(|V|\,d)$ parameters, ignore node attributes and cannot embed a node that was not there during training. A GNN learns a function of the neighbourhood instead, with weights shared by all nodes.</p>
+<h3>Must know</h3>
+<p><strong>The GCN layer</strong> (course slides, Kipf and Welling 2017): average the neighbours, add the node's own vector, apply a non-linearity.</p>
+<div class="eq">$$h_v^{(0)} = \mathbf x_v, \qquad h_v^{(k+1)} = \sigma\Big(W_k \sum_{u \in N(v)} \frac{h_u^{(k)}}{|N(v)|} + B_k h_v^{(k)}\Big), \qquad \mathbf z_v = h_v^{(K)}$$</div>
+<dl class="symbols">
+  <dt>$W_k$, $B_k$</dt><dd>trainable matrices for the neighbours and for the node itself, the same for every node</dd>
+  <dt>$K$</dt><dd>number of layers = number of hops a node can see</dd>
+  <dt>$\sigma$</dt><dd>non-linearity (ReLU); without it the layers collapse into one linear map</dd>
+</dl>
+<p><strong>Matrix form:</strong> $H^{(k+1)} = \sigma(\tilde A H^{(k)} W_k^\top + H^{(k)} B_k^\top)$ with $\tilde A = D^{-1}A$; row $v$ of $\tilde A H$ is the average of $v$'s neighbours.</p>
+<p><strong>Permutation symmetry.</strong> Renumbering the nodes, $A \to PAP^\top$, $X \to PX$:</p>
+<div class="eq">$$\text{invariant (graph-level): } f(PAP^\top, PX) = f(A, X), \qquad \text{equivariant (node-level): } f(PAP^\top, PX) = P f(A, X)$$</div>
+<ul>
+  <li>Sum and mean over neighbours are invariant, so the GCN is equivariant. An MLP on $[A, X]$ is neither.</li>
+  <li><strong>Inductive:</strong> shared weights give a parameter count independent of $|V|$ and embeddings for new nodes or new graphs without retraining.</li>
+  <li><strong>Training:</strong> supervised, $\min \mathcal L(y_v, f(\mathbf z_v))$ with cross-entropy for classes or squared error for numbers; unsupervised, similar nodes (random walks, proximity) should get similar embeddings.</li>
+  <li><strong>CNN = special GNN</strong> on a grid: a CNN learns one weight per neighbour position because pixel neighbours are ordered; graph neighbours are not, so a GNN shares one $W_k$.</li>
+</ul>
+
+<h3>Exam-style problems</h3>
+<div class="callout try">
+  <p><strong>Problem.</strong> Graph with links A–B, A–C, A–D, B–C, C–E, C–F, E–F. Draw the 2-layer computation graph of node D and of node C. How many leaves (input features) does each use, and which nodes can affect each embedding?</p>
+  <div class="hint" data-label="Show solution">
+    <ol>
+      <li>D has one neighbour, A; A's neighbours are B, C, D. Tree: D ← A ← {B, C, D}: 3 leaves. Nodes that matter: D, A, B, C.</li>
+      <li>C's neighbours are A, B, E, F. Their neighbours: A: B, C, D; B: A, C; E: C, F; F: C, E. Tree: 9 leaves; all 6 nodes matter.</li>
+      <li>Comment: the computation graph grows with the degrees along the way, so hubs have large ones; the target reappears as a leaf after two steps. The weights at each level are the same in both trees.</li>
+    </ol>
+  </div>
+</div>
+<div class="callout try">
+  <p><strong>Problem.</strong> Path 1–2–3 with features $x = (2, 0, 4)$, scalar weights $W = 1$, $B = 0.5$, $\sigma = $ ReLU. Compute layer 1 for all nodes, then $h_1^{(2)}$. When does $x_3$ first affect node 1?</p>
+  <div class="hint" data-label="Show solution">
+    <ol>
+      <li>$h_1^{(1)} = \text{ReLU}(1 \cdot 0 + 0.5 \cdot 2) = 1$; $h_2^{(1)} = \text{ReLU}(1 \cdot \frac{2 + 4}{2} + 0.5 \cdot 0) = 3$; $h_3^{(1)} = \text{ReLU}(1 \cdot 0 + 0.5 \cdot 4) = 2$.</li>
+      <li>$h_1^{(2)} = \text{ReLU}(1 \cdot h_2^{(1)} + 0.5\, h_1^{(1)}) = 3 + 0.5 = 3.5$.</li>
+      <li>$x_3$ is 2 hops from node 1: it enters $h_1$ only at layer 2, through $h_2^{(1)}$. One layer = one hop.</li>
+    </ol>
+  </div>
+</div>
+<div class="callout try">
+  <p><strong>Problem.</strong> Classify each function as permutation invariant, equivariant or neither: (a) $f = A^2X$; (b) $f = \mathbf 1^\top AX$; (c) $f = $ the first row of $X$.</p>
+  <div class="hint" data-label="Show solution">
+    <ol>
+      <li>(a) $PAP^\top PAP^\top PX = PA^2X$: equivariant (row $v$ sums over walks of length 2).</li>
+      <li>(b) $\mathbf 1^\top PAP^\top PX = \mathbf 1^\top AX$: invariant, a single vector for the whole graph.</li>
+      <li>(c) Neither: which node is "first" depends on the numbering, so renumbering changes the output arbitrarily.</li>
+    </ol>
+  </div>
+</div>
+<div class="callout try">
+  <p><strong>Problem.</strong> A network has $|V| = 10^5$ nodes with 50 input features. Compare the parameters of a 128-dimensional shallow embedding with a 3-layer GCN of width 128.</p>
+  <div class="hint" data-label="Show solution">
+    <ol>
+      <li>Shallow: $128 \times 10^5 = 1.28 \times 10^7$, one vector per node, and it ignores the 50 features.</li>
+      <li>GCN: layer 0 has $W_0, B_0$ of size $128 \times 50$; layers 1 and 2 have $128 \times 128$ matrices. Total $2 \cdot 128 \cdot 50 + 4 \cdot 128^2 = 12{,}800 + 65{,}536 = 78{,}336$.</li>
+      <li>The GCN is about 160 times smaller and its size would not change for $10^7$ nodes: that is what makes it inductive.</li>
+    </ol>
+  </div>
+</div>
+<h3>Common mistakes</h3>
+<ul>
+  <li>"$K$ layers reach $K$ nodes": they reach every node within $K$ <em>hops</em>.</li>
+  <li>Calling node2vec or DeepWalk inductive: they store one vector per training node.</li>
+  <li>Mixing up invariant (one output per graph, unchanged) and equivariant (one output per node, reordered with the nodes).</li>
+  <li>Thinking a GNN's parameter count grows with $|V|$: it depends only on $K$ and the dimensions.</li>
+  <li>Dropping $\sigma$: a stack of linear layers is one linear layer.</li>
+</ul>
+<p class="small">Pages: <a href="gnn.html">Graph neural networks</a>, <a href="embeddings.html">Node embeddings</a>.</p>
+</section>
+
 <!-- ============================== PAPERS ============================== -->
 <section id="papers">
 <h2>BIL589 · Paper presentation</h2>
@@ -739,7 +826,7 @@
 </section>
 
 <h2 id="practice">Practice set</h2>
-<div id="bank" class="bank" data-pages="ch1-intro, data, ch2-konigsberg, ch2-degree, ch2-adjacency, ch2-sparsity, ch2-weighted-bipartite, ch2-paths, ch2-connectedness, ch2-clustering, ch3-model, ch3-degree, ch3-real-degrees, ch3-evolution, ch3-small-world, ch3-clustering, ch3-summary, ch4-power-laws, ch4-plotting, ch4-fitting, ch4-hubs, ch4-moments, ch4-universality, ch4-ultra-small, ch4-exponent, ch4-generating, synthesis, ch5-preview, ch5-ingredients, ch5-origins, evolving, evolving-measure, evolving-bec, evolving-processes, correlations, correlations-measure, correlations-cutoffs, correlations-models, robustness, robustness-failures, robustness-attacks, robustness-cascades, graphml, embeddings, communities, epidemics" data-optional="data, communities, epidemics"></div>
+<div id="bank" class="bank" data-pages="ch1-intro, data, ch2-konigsberg, ch2-degree, ch2-adjacency, ch2-sparsity, ch2-weighted-bipartite, ch2-paths, ch2-connectedness, ch2-clustering, ch3-model, ch3-degree, ch3-real-degrees, ch3-evolution, ch3-small-world, ch3-clustering, ch3-summary, ch4-power-laws, ch4-plotting, ch4-fitting, ch4-hubs, ch4-moments, ch4-universality, ch4-ultra-small, ch4-exponent, ch4-generating, synthesis, ch5-preview, ch5-ingredients, ch5-origins, evolving, evolving-measure, evolving-bec, evolving-processes, correlations, correlations-measure, correlations-cutoffs, correlations-models, robustness, robustness-failures, robustness-attacks, robustness-cascades, graphml, embeddings, gnn, communities, epidemics" data-optional="ch1-intro, data, ch2-konigsberg, ch2-degree, ch2-adjacency, ch2-sparsity, ch2-weighted-bipartite, ch2-paths, ch2-connectedness, ch2-clustering, ch3-model, ch3-degree, ch3-real-degrees, ch3-evolution, ch3-small-world, ch3-clustering, ch3-summary, ch4-power-laws, ch4-plotting, ch4-fitting, ch4-hubs, ch4-moments, ch4-universality, ch4-ultra-small, ch4-exponent, ch4-generating, synthesis, ch5-preview, ch5-ingredients, ch5-origins, communities, epidemics" data-off="Recap · Ch 2–5"></div>
 <p class="small muted">These questions are new: none repeats the midterm guide's or the chapter pages'. Each gives the formulas it needs and asks you to use them. Tick "Add review questions from the pages" to mix in the pages' own quizzes.</p>
 <template id="exam-questions">
 <div class="quiz" data-topic="Recap · Ch 2–5" data-answer="3">
@@ -1135,6 +1222,66 @@
     <li data-why="Degree is one number; embeddings capture much more than degree.">They are just the node degrees.</li>
   </ol>
   <div class="explain">Embeddings are the bridge from network science to machine learning: structure in, vectors out.</div>
+</div>
+<div class="quiz" data-topic="Graph neural networks" data-answer="3">
+  <p>A 2-layer GCN runs on the path 1–2–3–4–5. Can the feature of node 5 affect the embedding of node 1?</p>
+  <ol>
+    <li data-why="Messages travel only along links, one hop per layer.">Yes, every feature reaches every node</li>
+    <li data-why="Node 5 is not a neighbour of node 1.">Yes, through the self term $B_k$</li>
+    <li>No: node 5 is 4 hops away and 2 layers reach only 2 hops</li>
+    <li data-why="Node 2 is 1 hop and node 3 is 2 hops away; both matter.">No, only node 1's own feature matters</li>
+  </ol>
+  <div class="explain">The computation graph of node 1 holds nodes 1, 2 and 3. Node 5 would need 4 layers.</div>
+</div>
+<div class="quiz" data-topic="Graph neural networks" data-answer="2">
+  <p>What does the number of trainable parameters of a GCN depend on?</p>
+  <ol>
+    <li data-why="That is a shallow embedding, with one vector per node.">The number of nodes $|V|$</li>
+    <li>The number of layers and the vector dimensions, not the number of nodes</li>
+    <li data-why="The weights are shared by all links and nodes.">The number of links $L$</li>
+    <li data-why="The degrees decide the size of each computation graph, not the number of weights.">The largest degree $k_{\max}$</li>
+  </ol>
+  <div class="explain">Each layer has two matrices, $W_k$ and $B_k$, shared by every node: that is why a GCN can embed unseen nodes.</div>
+</div>
+<div class="quiz" data-topic="Graph neural networks" data-answer="1">
+  <p>$f(A, X) = \mathbf 1^\top X$ adds up the feature vectors of all nodes. Under a renumbering of the nodes it is:</p>
+  <ol>
+    <li>Permutation invariant: $\mathbf 1^\top PX = \mathbf 1^\top X$</li>
+    <li data-why="Equivariant outputs have one row per node; this is one vector for the graph.">Permutation equivariant</li>
+    <li data-why="A sum does not depend on the order of its terms.">Neither</li>
+    <li data-why="It ignores A entirely, but that does not change its symmetry.">Undefined, because it ignores $A$</li>
+  </ol>
+  <div class="explain">A graph-level readout must be invariant; a sum (or mean, or max) over all nodes is.</div>
+</div>
+<div class="quiz" data-topic="Graph neural networks" data-answer="4">
+  <p>In the matrix form $H^{(k+1)} = \sigma(\tilde A H^{(k)} W_k^\top + H^{(k)} B_k^\top)$ with $\tilde A = D^{-1}A$, what is row $v$ of $\tilde A H^{(k)}$?</p>
+  <ol>
+    <li data-why="That is row v of H itself, the self term.">Node $v$'s own vector</li>
+    <li data-why="A alone gives the sum; D⁻¹ divides by the degree.">The sum of $v$'s neighbours' vectors</li>
+    <li data-why="A has non-zero entries only for neighbours.">The average over all nodes</li>
+    <li>The average of $v$'s neighbours' vectors</li>
+  </ol>
+  <div class="explain">$(AH)_v = \sum_{u \in N(v)} h_u$, and $D^{-1}$ divides row $v$ by $|N(v)|$.</div>
+</div>
+<div class="quiz" data-topic="Graph neural networks" data-answer="2">
+  <p>A GCN classifies drugs in a drug–drug interaction network as safe or toxic. Which loss is natural?</p>
+  <ol>
+    <li data-why="Squared error suits a numeric label.">Squared error</li>
+    <li>Cross-entropy on $\sigma(\mathbf z_v^\top \theta)$</li>
+    <li data-why="A random-walk similarity loss is the unsupervised option, used when there are no labels.">A random-walk co-occurrence loss</li>
+    <li data-why="Modularity measures communities, not label errors.">Modularity</li>
+  </ol>
+  <div class="explain">The label is a class (safe/toxic), so binary cross-entropy on the predicted probability is the supervised loss.</div>
+</div>
+<div class="quiz" data-topic="Graph neural networks" data-answer="3">
+  <p>Why does a GNN layer average the neighbours' vectors instead of concatenating them into one long input vector?</p>
+  <ol>
+    <li data-why="Concatenation would be just as fast; the issue is order and length.">Averaging is faster to compute</li>
+    <li data-why="Both would be trained with gradients.">Concatenation cannot be trained</li>
+    <li>Neighbours have no natural order and their number varies; an average gives the same fixed-length result for any order</li>
+    <li data-why="Averaging loses some information; it is chosen for its symmetry.">Averaging keeps more information</li>
+  </ol>
+  <div class="explain">An order-independent aggregation makes the layer permutation equivariant and lets it handle any degree.</div>
 </div>
 </template>
 

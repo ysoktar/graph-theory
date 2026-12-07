@@ -95,7 +95,7 @@
   <li><strong>Over-smoothing:</strong> many layers average everything into the same vector (the figure below).</li>
   <li><strong>Expressiveness:</strong> a message-passing GNN cannot distinguish two graphs that the WL test cannot; the GIN architecture matches WL exactly (Xu et al. 2019).</li>
 </ul>
-<p>The figure drops $W$ and $\sigma$ to show the averaging alone.</p>
+<p>This is the simplest variant, with the node averaged together with its neighbours. The course's GCN layer keeps a separate weight for the node itself; it, its matrix form, training and inductive use are on <a href="gnn.html">Graph neural networks</a>. The figure drops $W$ and $\sigma$ to show the averaging alone.</p>
 <div data-fig id="fig-gnn"></div>
 
 <h2>Summary</h2>

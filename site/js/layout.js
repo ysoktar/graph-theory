@@ -121,7 +121,11 @@ export const NAV = [
   ] },
   { part: "Part IX · Node embeddings", short: "Embeddings", items: [
     { id: "embeddings", title: "Node embeddings", scope: "syllabus", desc: "Spectral and random-walk embeddings, graph neural networks.", needs: ["graphml"],
-      next: "Beyond the course: the spectral split you just saw finds groups. How do you tell a real community from chance?" },
+      next: "Shallow embeddings store one vector per node. Can a network learn a function that computes the vector instead?" },
+  ] },
+  { part: "Part X · Graph neural networks", short: "GNNs", items: [
+    { id: "gnn", title: "Graph neural networks", scope: "syllabus", desc: "Permutation equivariance, computation graphs, the GCN layer, training and inductive embeddings.", needs: ["embeddings"],
+      next: "Beyond the course: the spectral split of the embeddings page finds groups. How do you tell a real community from chance?" },
   ] },
   { part: "Beyond the course", short: "Ch 9–10", items: [
     { id: "communities", title: "Communities", book: "Ch 9", scope: "beyond", desc: "The karate club split, modularity and label propagation.", needs: ["ch4-generating", "embeddings"],
@@ -133,8 +137,8 @@ export const NAV = [
     { id: "synthesis", title: "Synthesis & self-test", nb: "IV", desc: "Random vs. scale-free vs. real, key messages and a quiz.", needs: ["ch3-summary", "ch4-exponent"],
       next: "Ready for the exams: worked problems and practice sets, chapter by chapter." },
     { id: "exam-midterm", title: "Midterm study guide", scope: "none", desc: "What to know for Ch 1–5, worked problems and a practice set.",
-      next: "The final covers the whole course, weighted to Ch 6–8, graph ML and embeddings." },
-    { id: "exam-final", title: "Final study guide", scope: "none", desc: "The whole course, weighted to Ch 6–8, GraphML and embeddings.",
+      next: "The final covers Ch 6–8 and graph learning; earlier chapters appear only indirectly." },
+    { id: "exam-final", title: "Final study guide", scope: "none", desc: "Ch 6–8 and graph learning: embeddings and graph neural networks.",
       next: "Try everything on networks of your own." },
   ] },
   { part: "Tools", items: [

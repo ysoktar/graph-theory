@@ -1,0 +1,218 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Çizge sinir ağları · Çizgelerden Merkez Düğümlere</title>
+<meta name="description" content="Çizge sinir ağları: sığ gömmeler ve sıradan sinir ağları çizgelerde neden başarısız olur, permütasyon değişmezliği ve eşdeğişkenliği, hesaplama çizgeleri, GCN katmanı ve matris biçimi, eğitim, tümevarımsal gömmeler ve CNN'lerle bağlantı."></head><body>
+<div class="content">
+
+<h1>Çizge sinir ağları</h1>
+<p class="lead">Sığ bir gömme her düğüm için serbest bir vektör öğrenir. Bir çizge sinir ağı (ÇSA, İng. GNN) ise bir düğümün vektörünü komşuluğundan hesaplayan bir <em>fonksiyon</em> öğrenir ve her düğüm için aynı ağırlıkları kullanır.</p>
+
+<div class="callout why">
+  <ul>
+    <li>Sığ gömmeler her düğüm için bir vektör gerektirir, düğüm özniteliklerini yok sayar ve hiç görmedikleri bir düğümü gömemez.</li>
+    <li>Bir ÇSA katmanı komşuların vektörlerinin ortalamasını alır ve küçük bir sinir ağı uygular; $K$ katman üst üste konunca bir düğüm $K$ adım öteyi görür.</li>
+    <li>Katman, düğümlerin nasıl numaralandığına bağlı değildir; bu yüzden ağ her boyutta ve sıralamadaki çizgede çalışır.</li>
+  </ul>
+</div>
+
+<h2>Sığ gömmeler neden yetmez?</h2>
+<p>DeepWalk ve node2vec (<a href="embeddings.html">Düğüm gömmeleri</a>) <em>sığdır</em>: kodlayıcı bir arama tablosudur, $\mathbf z_v = Z[:, v]$. Bunun üç sınırı vardır:</p>
+<ul>
+  <li><strong>$O(|V|\,d)$ parametre.</strong> Her düğümün kendi vektörü vardır; düğümler arasında hiçbir şey paylaşılmaz.</li>
+  <li><strong>Geçişsel (transductive).</strong> Eğitim sırasında olmayan bir düğümün vektörü yoktur. Reddit'e katılan yeni bir kullanıcı ya da Google Scholar'daki yeni bir makale yeniden eğitim gerektirir.</li>
+  <li><strong>Düğüm öznitelikleri yok.</strong> Vektörler yalnızca yapıdan gelir; oysa düğümler çoğu zaman yararlı öznitelikler taşır (bir proteinin dizisi, bir kullanıcının profili).</li>
+</ul>
+
+<h3>Saf bir yaklaşım: komşuluk matrisini bir sinir ağına vermek</h3>
+<p>Komşuluk matrisi ile öznitelik matrisini her düğüm için bir satır olacak biçimde $[A, X]$ olarak birleştirin ve satırları sıradan, tam bağlantılı bir ağa (MLP) verin. Bu da başarısız olur:</p>
+<ul>
+  <li>satır başına $O(|V|)$ girdi değeri vardır; yani ağırlık sayısı ağla birlikte büyür;</li>
+  <li>yalnızca eğitildiği boyuttaki çizgeler için çalışır;</li>
+  <li><strong>düğümlerin sırasına</strong> bağlıdır: onları yeniden numaralandırırsanız girdi sütunları, dolayısıyla çıktı değişir; oysa çizge aynıdır.</li>
+</ul>
+
+<h2>Permütasyon değişmezliği ve eşdeğişkenliği</h2>
+<p>Bir çizgenin düğümlerinin kanonik bir sırası yoktur. Onları bir permütasyon matrisi $P$ ile yeniden numaralandırmak $A$'yı $PAP^\top$'ye, $X$'i $PX$'e dönüştürür. Çizgeler üzerindeki bir fonksiyon bunu umursamamalıdır:</p>
+<div class="eq">$$\text{değişmez: } f(PAP^\top, PX) = f(A, X), \qquad \text{eşdeğişken: } f(PAP^\top, PX) = P\,f(A, X).$$</div>
+<dl class="symbols">
+  <dt>değişmez</dt><dd>çizge düzeyinde bir çıktı için (çizge başına bir vektör): girdiyi permüte edin, çıktı aynı kalır</dd>
+  <dt>eşdeğişken</dt><dd>düğüm düzeyinde çıktılar için (düğüm başına bir satır): girdiyi permüte edin, çıktı satırları da aynı biçimde permüte olur</dd>
+</dl>
+<div class="callout example">
+  <p><strong>Çözümlü örnek 1: üç fonksiyon.</strong> $P^\top P = I$ ve $\mathbf 1^\top P = \mathbf 1^\top$ kullanın (bir permütasyon yalnızca yeniden sıralar).</p>
+  <ol>
+    <li>$f(A, X) = \mathbf 1^\top X$, tüm öznitelik satırlarının toplamı: $\mathbf 1^\top P X = \mathbf 1^\top X$. <strong>Değişmez.</strong></li>
+    <li>$f(A, X) = X$: $PX = P\,f(A, X)$. <strong>Eşdeğişken.</strong></li>
+    <li>$f(A, X) = AX$, $v$ satırı = $v$'nin komşularının özniteliklerinin toplamı: $PAP^\top PX = PAX = P\,f(A, X)$. <strong>Eşdeğişken.</strong></li>
+  </ol>
+  <p>$[A, X]$ üzerindeki bir MLP ikisi de değildir: iki girdi sütununu yer değiştirmek onları farklı ağırlıklardan geçirir. ÇSA'lar yalnızca değişmez ve eşdeğişken parçalardan kurulur.</p>
+</div>
+
+<h2>Hesaplama çizgesi</h2>
+<p>Temel fikir: bir düğümün komşuluğu bir <strong>hesaplama çizgesi</strong> tanımlar. Her düğüm komşularından <em>mesajlar</em> toplar; onlar da kendi komşularından toplamıştır ve böyle devam eder:</p>
+<ul>
+  <li>katman 0: her düğümün vektörü girdi özniteliğidir, $h_v^{(0)} = \mathbf x_v$;</li>
+  <li>katman $k$: bir düğümün vektörü $k$ adıma kadar uzaktaki düğümlerden bilgi taşır;</li>
+  <li>her düğümün kendi hesaplama çizgesi vardır, ama hepsi belirli bir katmanda <strong>aynı ağırlıkları</strong> kullanır.</li>
+</ul>
+<div data-fig id="fig-compgraph"></div>
+
+<h2>GCN katmanı</h2>
+<p>Temel yaklaşım (çizge evrişimli ağ, GCN, Kipf ve Welling 2017): komşuların mesajlarının ortalamasını alın, sonra bir sinir ağı uygulayın.</p>
+<div class="eq">$$h_v^{(0)} = \mathbf x_v, \qquad h_v^{(k+1)} = \sigma\Big(W_k \sum_{u \in N(v)} \frac{h_u^{(k)}}{|N(v)|} + B_k\, h_v^{(k)}\Big),\ \ k = 0, \dots, K-1, \qquad \mathbf z_v = h_v^{(K)}.$$</div>
+<dl class="symbols">
+  <dt>$h_v^{(k)}$</dt><dd>$v$ düğümünün $k$. katmandaki gizli vektörü</dd>
+  <dt>$N(v)$</dt><dd>$v$'nin komşuları; $|N(v)|$'ye bölünen toplam onların ortalamasıdır</dd>
+  <dt>$W_k$</dt><dd>komşuluk birleştirmesi için eğitilebilir ağırlık matrisi</dd>
+  <dt>$B_k$</dt><dd>düğümün kendi önceki vektörü için eğitilebilir ağırlık matrisi</dd>
+  <dt>$\sigma$</dt><dd>doğrusal olmayan fonksiyon, örn. ReLU, $\max(0, x)$</dd>
+  <dt>$K$</dt><dd>katman sayısı; $\mathbf z_v$ son gömmedir</dd>
+</dl>
+<ul>
+  <li><strong>Neden ortalama:</strong> bir toplam ya da ortalama komşuların sırasına bağlı değildir; yani permütasyon değişmezdir. Bu durumda GCN'nin tamamı permütasyon eşdeğişkendir: düğümleri yeniden numaralandırın, gömmeler de onlarla birlikte yeniden numaralanır.</li>
+  <li><strong>Ne öğrenilir:</strong> yalnızca $W_k$ ve $B_k$; çizgenin boyutu ne olursa olsun $2K$ matris.</li>
+</ul>
+<div class="callout example">
+  <p><strong>Çözümlü örnek 2: elle bir katman.</strong> Şekildeki çizge, düğüm başına bir öznitelikle: $x_A = 1$, $x_B = 0$, $x_C = 2$, $x_D = -1$, $x_E = 3$, $x_F = 1$. $W_0 = 0.5$, $B_0 = 1$ ve $\sigma = $ ReLU alın.</p>
+  <ol>
+    <li>$C$ düğümünün komşuları $A, B, E, F$'dir: ortalamaları $(1 + 0 + 3 + 1)/4 = 1.25$.</li>
+    <li>$h_C^{(1)} = \text{ReLU}(0.5 \times 1.25 + 1 \times 2) = \text{ReLU}(2.625) = 2.625$.</li>
+    <li>$D$ düğümünün tek komşusu $A$'dır: $h_D^{(1)} = \text{ReLU}(0.5 \times 1 + 1 \times (-1)) = \text{ReLU}(-0.5) = 0$.</li>
+  </ol>
+  <p>Aynı iki sayı $W_0, B_0$ iki düğüme de hizmet etti ve yarın eklenecek bir düğüme de hizmet ederdi.</p>
+</div>
+
+<h3>Matris biçimi</h3>
+<p>Vektörleri satır olarak üst üste koyun, $H^{(k)} = [h_1^{(k)} \dots h_{|V|}^{(k)}]^\top$. $AH^{(k)}$'nin $v$ satırı $v$'nin komşuları üzerindeki toplamdır; $D_{vv} = |N(v)|$ olan $D^{-1}$ ise toplamları ortalamaya çevirir:</p>
+<div class="eq">$$H^{(k+1)} = \sigma\big(\tilde A\, H^{(k)} W_k^\top + H^{(k)} B_k^\top\big), \qquad \tilde A = D^{-1}A.$$</div>
+<dl class="symbols">
+  <dt>$\tilde A H^{(k)} W_k^\top$</dt><dd>komşuluk birleştirmesi</dd>
+  <dt>$H^{(k)} B_k^\top$</dt><dd>öz dönüşüm</dd>
+  <dt>$\tilde A$</dt><dd>seyrektir; bu yüzden bir katman tek bir seyrek matris çarpımına, bağlantı sayısıyla orantılı bir süreye mal olur</dd>
+</dl>
+<p class="small">Her ÇSA bu biçime uymaz: daha karmaşık bir birleştirmeyle (dikkat, maksimum) katman düğüm düğüm yazılır.</p>
+
+<h2>Bir ÇSA'yı eğitmek</h2>
+<p>$\mathbf z_v$, çizgenin ve ağırlıkların bir fonksiyonudur; bu yüzden gömmeler üzerindeki herhangi bir kayıp stokastik gradyan inişiyle en aza indirilebilir:</p>
+<ul>
+  <li><strong>Denetimli:</strong> düğümlerin $y_v$ etiketleri vardır. $\mathcal L(y_v, f(\mathbf z_v))$'yi en aza indirin: $y$ bir sayıysa kare hata, bir sınıfsa çapraz entropi. Örnek: bir ilaç–ilaç etkileşim ağındaki bir ilaç güvenli mi, zehirli mi? Gömmenin üzerinde bir $\theta$ ağırlık vektörüyle
+  $$\mathcal L = -\sum_{v} \Big[y_v \log \sigma(\mathbf z_v^\top \theta) + (1 - y_v) \log\big(1 - \sigma(\mathbf z_v^\top \theta)\big)\Big].$$</li>
+  <li><strong>Denetimsiz:</strong> etiket yoktur; denetimi çizgenin yapısı sağlar. “Benzer” düğümlerin benzer gömmeler almasını isteyin; benzerlik <a href="embeddings.html">rastgele yürüyüşlerden</a> (DeepWalk, node2vec), matris çarpanlarına ayırmadan ya da düğüm yakınlığından gelir.</li>
+</ul>
+<h3>Dört adımda model tasarımı</h3>
+<ol>
+  <li>Bir komşuluk birleştirme fonksiyonu tanımlayın (örn. GCN katmanı).</li>
+  <li>Gömmeler üzerinde bir kayıp fonksiyonu tanımlayın.</li>
+  <li>Bir düğüm kümesi, yani bir hesaplama çizgeleri yığını üzerinde eğitin.</li>
+  <li>Gerektikçe düğümler için gömme üretin; hiç eğitilmedikleri düğümler için bile.</li>
+</ol>
+
+<h2>Tümevarımsal yetenek</h2>
+<p>$W_k, B_k$ tüm düğümlerce paylaşıldığı için parametre sayısı $|V|$'de doğrusal altıdır ve model <strong>görülmemiş düğümlere genellenir</strong>:</p>
+<ul>
+  <li><strong>Yeni çizgeler:</strong> bir organizmanın protein etkileşim ağında eğitin, başka bir organizmanın proteinlerini gömün.</li>
+  <li><strong>Yeni düğümler:</strong> bir düğüm katıldığında (Reddit, YouTube, Google Scholar) hesaplama çizgesini kurun ve eğitilmiş katmanları çalıştırın: “anında” bir gömme.</li>
+</ul>
+<div class="callout example">
+  <p><strong>Çözümlü örnek 3: parametreleri saymak.</strong> $|V| = 10^6$ düğüm, gömme boyutu $d = 64$.</p>
+  <ol>
+    <li>Sığ gömme: $|V|\,d = 64 \times 10^6$ sayı, düğüm başına bir vektör.</li>
+    <li>$64 \times 64$ matrisli 2 katmanlı bir GCN: $2 \text{ katman} \times 2 \text{ matris} \times 64^2 = 16{,}384$ sayı; $10^3$ ya da $10^9$ düğüm için aynı.</li>
+  </ol>
+</div>
+
+<h2>ÇSA'lar ve CNN'ler</h2>
+<p>Bir görüntü üzerindeki evrişimli sinir ağı (CNN), her pikselin komşularının çevresindeki 8 piksel olduğu bir ızgara üzerindeki bir ÇSA'dır:</p>
+<div class="eq">$$\text{CNN: } h_v^{(k+1)} = \sigma\Big(\sum_{u \in N(v)} W_k^{u}\, h_u^{(k)} + B_k h_v^{(k)}\Big), \qquad \text{ÇSA: } h_v^{(k+1)} = \sigma\Big(W_k \sum_{u \in N(v)} \frac{h_u^{(k)}}{|N(v)|} + B_k h_v^{(k)}\Big).$$</div>
+<ul>
+  <li><strong>Temel fark:</strong> bir CNN her komşu için farklı bir $W_k^{u}$ ağırlığı öğrenir, çünkü pikseller merkeze göre konumlarıyla sıralanabilir: $(-1,-1), (-1,0), \dots, (1,1)$.</li>
+  <li>Çizge komşularının böyle bir sırası yoktur ve sayıları değişir; bu yüzden bir ÇSA tek bir paylaşılan $W_k$ kullanır. Bir CNN permütasyon eşdeğişken değildir; sabit komşuluk boyutu ve sırası olan özel bir ÇSA olarak görülebilir.</li>
+  <li><strong>Transformer'lar</strong> da aynı resme uyar: öz-dikkat her belirtecin diğer her belirtece dikkat etmesini sağlar; bu, mesaj ağırlıkları dikkatle hesaplanan, tam bağlantılı bir çizge üzerindeki bir ÇSA'dır.</li>
+</ul>
+
+<h2 id="ml">Arkasındaki makine öğrenmesi</h2>
+<p>Dersin makine öğrenmesi tekrarından, bir ÇSA'yı eğitmenin dayandıkları:</p>
+<table class="simple">
+  <thead><tr><th>Fikir</th><th>Bir ÇSA'da</th></tr></thead>
+  <tbody>
+    <tr><td>model, kayıp, eniyileyici</td><td>üst üste konmuş katmanlar; çapraz entropi ya da kare hata; $W_k, B_k$ üzerinde SGD ya da Adam</td></tr>
+    <tr><td>gradyan inişi, $\theta \leftarrow \theta - \eta\,\nabla_\theta \mathcal L$</td><td>her hesaplama çizgesinin her katmanı boyunca geri yayılım</td></tr>
+    <tr><td>mini yığın, dönem (epoch)</td><td>bir yığın bir hesaplama çizgeleri kümesidir; bir dönem eğitim düğümleri üzerinden bir geçiştir</td></tr>
+    <tr><td>eğitim / doğrulama / test ayrımı</td><td>etiketli düğümleri (ya da bağlantıları) ayırın; eğitimde uydurun, $K$ ve $d$'yi doğrulamada ayarlayın, testte bir kez raporlayın</td></tr>
+    <tr><td>aşırı uyum</td><td>eğitim doğruluğu doğrulama doğruluğunun çok üstünde; daha çok veri, düzenlileştirme (dropout, ağırlık sönümü), erken durdurma ile düzeltin</td></tr>
+    <tr><td>doğrusal olmayan $\sigma$</td><td>o olmadan $K$ katman tek bir doğrusal dönüşüme çöker</td></tr>
+    <tr><td>parametreler ve hiperparametreler</td><td>$W_k, B_k$ öğrenilir; katman sayısı $K$, boyut $d$ ve öğrenme hızı doğrulama verisinde seçilir</td></tr>
+  </tbody>
+</table>
+
+<div class="callout key">
+  <p>Bir ÇSA, bir düğümün gömmesini $K$ adımlık komşuluğundan, tüm düğümlerce paylaşılan ağırlıklarla hesaplar. Ortalama birleştirmesi onu permütasyon eşdeğişken yapar; paylaşılan ağırlıklar onu tümevarımsal yapar ve parametre sayısını $|V|$'den bağımsız tutar.</p>
+</div>
+
+<div class="callout connect">
+  <ul>
+    <li><a href="graphml.html">Elle yapılan özniteliklerin</a> kuralla hesapladığını <strong>öğrenir</strong>: bir ÇSA katmanı Weisfeiler–Lehman renk iyileştirmesinin öğrenilen, sürekli bir sürümüdür ve mesaj geçiren ÇSA'lar WL'nin ayıramadığı çizgeleri ayıramaz.</li>
+    <li><a href="embeddings.html">Sığ gömmelerin</a> <strong>sınırlarını giderir</strong>; denetimsiz kaybı onların rastgele yürüyüş benzerliğini yeniden kullanabilir.</li>
+    <li><strong>Derinlik</strong> <a href="ch3-small-world.html">küçük dünyalarla</a> buluşur: 4 ile 6 arasındaki ortalama uzaklıklarla birkaç katman bir sosyal ağın çoğuna zaten ulaşır ve fazla katman aşırı düzleştirir (<a href="embeddings.html">Düğüm gömmeleri</a> sayfasındaki şekle bakın).</li>
+  </ul>
+</div>
+
+<div class="quiz" data-answer="3">
+  <p>$[A, X]$'in satırlarını neden doğrudan sıradan, tam bağlantılı bir ağa veremezsiniz?</p>
+  <ol>
+    <li data-why="Bir sinir ağı girdi olarak her sayıyı alabilir; sorun bunların ne anlama geldiğidir.">Komşuluk matrisleri ikilidir</li>
+    <li data-why="Bir MLP bunlar üzerinde eğitilebilir; yalnızca yanlış şeyi öğrenir.">Ağ gradyan inişiyle eğitilemez</li>
+    <li>Düğümler yeniden numaralandığında çıktısı değişir ve boyutu düğüm sayısına bağlıdır</li>
+    <li data-why="Engel seyreklik değil; sıra ve boyuttur.">Komşuluk matrisi fazla seyrektir</li>
+  </ol>
+  <div class="explain">Yeniden numaralandırma girdi sütunlarını permüte eder ve bir MLP onları farklı ağırlıklardan geçirir; ayrıca her satırda $|V|$ değer vardır, yani model yalnızca tek bir boyuttaki çizgelere uyar.</div>
+</div>
+<div class="quiz" data-answer="2">
+  <p>$f(A, X) = AX$ her düğüme komşularının özniteliklerinin toplamını verir. Düğümlerin bir $P$ yeniden numaralandırması altında $f$:</p>
+  <ol>
+    <li data-why="Değişmez, çıktının değişmemesi demektir; burada ise satırlar düğümlerle birlikte yer değiştirir.">Permütasyon değişmezdir</li>
+    <li>Permütasyon eşdeğişkendir: $f(PAP^\top, PX) = P\,f(A, X)$</li>
+    <li data-why="P^T P = I sayesinde tam olarak tutar.">İkisi de değildir</li>
+    <li data-why="Boyutu ne olursa olsun yalnızca çizgenin bir fonksiyonudur.">Yalnızca tek bir düğüm sırası için tanımlıdır</li>
+  </ol>
+  <div class="explain">$PAP^\top PX = PAX$: aynı satırlar, düğümler gibi yeniden sıralanmış.</div>
+</div>
+<div class="quiz" data-answer="1">
+  <p>3 katmanlı bir GCN'de hangi düğümler $\mathbf z_v$ gömmesini etkileyebilir?</p>
+  <ol>
+    <li>$v$'den en çok 3 adım uzaktaki düğümler</li>
+    <li data-why="Her katman bir düğüm değil, bir adım ekler.">Tam olarak 3 düğüm</li>
+    <li data-why="Bu, tek bir katmandır.">Yalnızca $v$'nin komşuları</li>
+    <li data-why="Yalnızca çizgenin tamamı v'den 3 adım içindeyse.">Çizgenin her düğümü</li>
+  </ol>
+  <div class="explain">$v$'nin hesaplama çizgesinin derinliği 3'tür: $k$. katman $k$ adım uzaktaki düğümleri getirir.</div>
+</div>
+<div class="quiz" data-answer="4">
+  <p>Eğitimden sonra bir sosyal ağa yeni bir kullanıcı katılıyor. Hangi yöntem kullanıcıya yeniden eğitim olmadan bir gömme verir?</p>
+  <ol>
+    <li data-why="node2vec her eğitim düğümü için bir vektör saklar; yeni bir düğümün vektörü yoktur.">node2vec</li>
+    <li data-why="DeepWalk de sığdır: düğüm başına öğrenilmiş bir vektör.">DeepWalk</li>
+    <li data-why="Laplasyen özvektörleri mevcut düğümler için hesaplanır.">Laplasyen öz haritaları</li>
+    <li>Eğitilmiş bir GCN: kullanıcının hesaplama çizgesini kurun ve paylaşılan ağırlıkları uygulayın</li>
+  </ol>
+  <div class="explain">Paylaşılan ağırlıklar bir ÇSA'yı tümevarımsal yapar; sığ gömmeler geçişseldir.</div>
+</div>
+<div class="quiz" data-answer="2">
+  <p>Bir CNN neden her komşu piksel için farklı bir ağırlık kullanabilirken bir ÇSA tüm komşular için tek bir ağırlık kullanır?</p>
+  <ol>
+    <li data-why="İkisinin de çok komşusu vardır; fark, komşuların birbirinden ayırt edilip edilemediğidir.">Görüntülerde piksel başına daha az komşu vardır</li>
+    <li>Pikseller merkeze göre konumlarıyla sıralanabilir; çizge komşularının sırası yoktur ve sayıları değişir</li>
+    <li data-why="İkisi de geri yayılımla eğitilir.">CNN'ler farklı biçimde eğitilir</li>
+    <li data-why="İkisinde de ağırlıklar konumlar arasında paylaşılır.">ÇSA'ların daha az katmanı vardır</li>
+  </ol>
+  <div class="explain">$(-1,-1), \dots, (1,1)$ konumu her piksel komşusunu adlandırır; bir çizgede komşulara tutarlı davranan yalnızca sıradan bağımsız bir fonksiyondur (toplam, ortalama).</div>
+</div>
+<div class="quiz" data-answer="3">
+  <p>Bir GCN eğitim düğümlerinde %99, doğrulama düğümlerinde %70 doğruluğa ulaşıyor. Ne oluyor ve ne işe yarar?</p>
+  <ol>
+    <li data-why="Eksik uyum eğitim doğruluğunu da düşük gösterirdi.">Eksik uyum; katman ekleyin</li>
+    <li data-why="Test kümesine en sonda bir kez dokunulur; bir çözüm değildir.">Hiçbir şey; test doğruluğunu raporlayın</li>
+    <li>Aşırı uyum; dropout ya da ağırlık sönümü, erken durdurma ya da daha çok etiketli düğüm kullanın</li>
+    <li data-why="Bu, eğitimin hızını değiştirir, aradaki farkı değil.">Öğrenme hızı çok küçüktür</li>
+  </ol>
+  <div class="explain">Eğitim ve doğrulama doğruluğu arasındaki büyük fark, modelin eğitim düğümlerini ezberlediği anlamına gelir (yüksek varyans).</div>
+</div>
+</div></body></html>
