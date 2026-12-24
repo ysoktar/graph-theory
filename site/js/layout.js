@@ -12,10 +12,9 @@ export const BOOK = "https://networksciencebook.com/";
 /**
  * The whole site map. `book` = section of Barabási's Network Science, `nb` = section of the class notebook.
  * `scope` says how a page relates to the BIL489/589 course material (slides = book Ch 1–8, Ch 7–8 pruned, the graph
- * learning decks and the class notebook): "slides" (default for book sections), "noslides" (a section the course slides
- * skip), "syllabus" (a syllabus topic with no slides yet), "beyond" (not on the syllabus).
- * `final` (computed below) says how a page relates to the final exam: "in", "background" (Ch 1–5: used indirectly,
- * never asked on its own), "out" (not on the final) or "none".
+ * learning decks and the class notebook): "slides" (default for book sections), "noslides" (a book section the course
+ * slides skip) or "beyond" (not on the syllabus). Inside a page, `data-beyond="reason"` marks material the slides skip.
+ * When the course material changes, update these two markers; everything else (chips, side menu, "Slides only") follows.
  */
 export const NAV = [
   { part: "Start", items: [
@@ -140,7 +139,7 @@ export const NAV = [
     { id: "synthesis", title: "Synthesis & self-test", nb: "IV", desc: "Random vs. scale-free vs. real, key messages and a quiz.", needs: ["ch3-summary", "ch4-exponent"],
       next: "Ready for the exams: worked problems and practice sets, chapter by chapter." },
     { id: "exam-midterm", title: "Midterm study guide", scope: "none", desc: "What to know for Ch 1–5, worked problems and a practice set.",
-      next: "The final covers Ch 6–8 and graph learning; earlier chapters appear only indirectly." },
+      next: "The second half of the course in one guide: Ch 6–8 and graph learning." },
     { id: "exam-final", title: "Final study guide", scope: "none", desc: "Ch 6–8 and graph learning: embeddings and graph neural networks.",
       next: "Try everything on networks of your own." },
   ] },
@@ -155,22 +154,20 @@ export const NAV = [
 
 const ALL = NAV.flatMap((p) => p.items.map((it) => ({ ...it, part: p.part, short: p.short })));
 for (const it of ALL) it.scope ??= it.book ? "slides" : "none";
-// The final exam: Ch 6–8 and the graph learning content, as far as the course slides go; Ch 1–5 only indirectly.
-const FINAL_OUT = new Set(["evolving-bec", "robustness-cascades", "communities", "epidemics"]);
-const FINAL_BACKGROUND = /^(ch[1-5]-|data$|synthesis$|exam-midterm$)/;
-const FINAL_IN = /^(evolving|correlations|robustness|graphml$|embeddings$|gnn$)/;
-for (const it of ALL) it.final = FINAL_OUT.has(it.id) ? "out" : FINAL_BACKGROUND.test(it.id) ? "background" : FINAL_IN.test(it.id) ? "in" : "none";
-export const FINALS = {
-  in: { label: "On the final", tip: "Final exam scope: Ch 6–8 and graph learning. Parts marked “Not on the final” are outside it." },
-  background: { label: "Final: background only", tip: "The final covers Ch 6–8 and graph learning. Earlier chapters can be used indirectly, but no question is asked on them alone." },
-  out: { label: "Not on the final", tip: "Outside the final exam: not in the course slides for Ch 6–8, or beyond the course." },
-};
 export const SCOPES = {
   slides: { label: "In the slides", tip: "Covered by the course slides (book Ch 1–8, the graph learning decks) or the class notebook." },
   noslides: { label: "Not in the slides", tip: "In the book chapter, but the course slides skip this section." },
-  syllabus: { label: "Syllabus topic · no slides yet", tip: "On the BIL489/589 syllabus, but its slides are not posted yet: this page follows the book." },
-  beyond: { label: "Beyond the course", tip: "Not on the BIL489/589 syllabus: extra reading, not exam material." },
+  beyond: { label: "Beyond the course", tip: "Not on the BIL489/589 syllabus: extra reading." },
 };
+
+// Reader preference "Slides only": fold everything the course slides skip, for revising before an exam. Off by default,
+// so a first reading shows every page in full, with the extra material marked.
+const SLIDES_ONLY_KEY = "gth-slides-only";
+export const slidesOnly = (() => { try { return localStorage.getItem(SLIDES_ONLY_KEY) === "1"; } catch { return false; } })();
+function setSlidesOnly(on) {
+  try { if (on) localStorage.setItem(SLIDES_ONLY_KEY, "1"); else localStorage.removeItem(SLIDES_ONLY_KEY); } catch { /* storage blocked: nothing to remember */ }
+  location.reload();
+}
 export const pageInfo = (id) => ALL.find((p) => p.id === id);
 const href = (id) => (id === "index" ? "index.html" : `${id}.html`);
 
@@ -221,22 +218,25 @@ function buildHeader(info) {
   nb.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="1.5" width="11" height="13" rx="1.5"/><path d="M5 5h6M5 8h6M5 11h3"/></svg><span class="label">Notebook</span>';
   const gh = h("a", { class: "icon-btn", href: REPO, target: "_blank", rel: "noopener", title: "Source code on GitHub", "aria-label": "Source code on GitHub" });
   gh.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .2a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7 0-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.5 7.5 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.7-3.6 3.9.3.3.5.8.5 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 .2z"/></svg>';
+  const slidesBtn = h("button", { class: "icon-btn slides-btn", type: "button", "aria-pressed": String(slidesOnly),
+    title: slidesOnly ? t("Showing only the material in the course slides. Click to show everything.") : t("Fold everything the course slides skip, for revising before an exam.") });
+  slidesBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="2.5" width="13" height="9" rx="1.2"/><path d="M8 11.5v2.5M5.5 14h5"/></svg>';
+  slidesBtn.append(h("span", { class: "label" }, t("Slides only")));
+  slidesBtn.addEventListener("click", () => setSlidesOnly(!slidesOnly));
   const langBtn = h("button", { class: "icon-btn lang-btn", type: "button", lang: LANG === "tr" ? "en" : "tr", title: LANG === "tr" ? "Switch to English" : "Türkçe sürüme geç", "data-no-tr": "" }, LANG === "tr" ? "EN" : "TR");
   langBtn.addEventListener("click", () => setLang(LANG === "tr" ? "en" : "tr"));
-  return h("header", { class: "site-header" }, menu, brand, h("div", { class: "header-spacer" }), h("div", { class: "header-actions" }, langBtn, nb, gh, themeBtn));
+  return h("header", { class: "site-header" }, menu, brand, h("div", { class: "header-spacer" }), h("div", { class: "header-actions" }, slidesBtn, langBtn, nb, gh, themeBtn));
 }
 
 function buildSidebar(current) {
   const nav = h("nav", { class: "sidebar", "aria-label": "Site" });
   for (const part of NAV) {
-    const bg = part.items.every((it) => ALL.find((x) => x.id === it.id).final === "background");
-    const sec = h("div", { class: "nav-part" }, h("div", { class: "nav-part-title" }, h("span", {}, part.part, bg ? h("span", { class: "nav-scope", title: FINALS.background.tip }, "final: background") : null), part.short ? h("span", {}, part.short) : null));
+    const sec = h("div", { class: "nav-part" }, h("div", { class: "nav-part-title" }, h("span", {}, part.part), part.short ? h("span", {}, part.short) : null));
     const ol = h("ol");
     for (const it of part.items) {
-      const { scope: sc, final: fin } = ALL.find((x) => x.id === it.id);
-      const tag = fin === "out" ? h("span", { class: "nav-scope beyond", title: FINALS.out.tip }, "not on final")
-        : sc === "beyond" ? h("span", { class: "nav-scope beyond", title: SCOPES.beyond.tip }, "extra")
-        : sc === "syllabus" ? h("span", { class: "nav-scope syllabus", title: SCOPES.syllabus.tip }, "no slides") : null;
+      const sc = ALL.find((x) => x.id === it.id).scope;
+      const tag = sc === "beyond" ? h("span", { class: "nav-scope beyond", title: SCOPES.beyond.tip }, "extra")
+        : sc === "noslides" ? h("span", { class: "nav-scope noslides", title: SCOPES.noslides.tip }, "no slides") : null;
       const a = h("a", { href: href(it.id) }, h("span", {}, it.title, tag), it.book ? h("span", { class: "nav-book" }, it.book.split(",")[0]) : null);
       if (it.id === current) a.setAttribute("aria-current", "page");
       ol.append(h("li", {}, a));
@@ -414,7 +414,7 @@ function enhanceCallouts(root) {
  * Content outside the course slides is marked in the page source as data-beyond="reason";
  * it gets a visible badge (on its heading if it is a section, at its start otherwise).
  */
-/** Hide `el` behind a toggle: readers who scroll see only final-exam material unless they ask for more. */
+/** "Slides only" mode: hide `el` behind a toggle, so a reader who scrolls sees only slide material. */
 function collapsible(el, text) {
   const arrow = h("span", { class: "nf-arrow", "aria-hidden": "true" }, "▸");
   const act = h("span", { class: "nf-act" }, t("show"));
@@ -440,32 +440,29 @@ function revealHash() {
   if (target) target.scrollIntoView();
 }
 
-/** A whole page outside the final: keep its title, lead and course note visible, fold the rest. */
+/** "Slides only" mode, on a page the slides skip: keep its title, lead and course note visible, fold the rest. */
 function foldPage(content, info) {
-  if (info?.final !== "out") return;
+  if (!slidesOnly || !info || !["noslides", "beyond"].includes(info.scope)) return;
   const lead = $(":scope > .lead", content) || $(":scope > h1", content);
   if (!lead) return;
   let start = lead.nextElementSibling;
-  while (start && start.matches(".callout.gotcha, .toc-inline")) start = start.nextElementSibling;
+  while (start && start.matches(".callout.gotcha, .callout.note, .toc-inline")) start = start.nextElementSibling;
   if (!start || start.matches(".next-up, .pager, .site-footer")) return;
   const rest = [];
   for (let n = start; n && !n.matches(".next-up, .pager, .site-footer"); n = n.nextElementSibling) rest.push(n);
   const wrap = h("div", { class: "nf-page" });
   start.before(wrap);
   wrap.append(...rest);
-  collapsible(wrap, t("This page is not on the final"));
+  collapsible(wrap, info.scope === "beyond" ? t("This page is beyond the course") : t("This page is not in the course slides"));
 }
 
 function markBeyond(root) {
-  // on pages in the final's scope, whatever the slides leave out is not on the final either
-  const onFinal = (pageInfo(document.body.dataset.page || "index") || {}).final === "in";
-  for (const el of $$("[data-beyond], [data-nofinal]", root)) {
+  for (const el of $$("[data-beyond]", root)) {
     el.classList.add("is-beyond");
-    const nofinal = el.hasAttribute("data-nofinal");
-    const reason = nofinal ? el.dataset.nofinal : el.dataset.beyond;
-    const label = nofinal ? t("Not on the final") : onFinal ? t("Beyond the slides · not on the final") : t("Beyond the slides");
-    // only slide material is open by default: block-level material beyond it is folded; list items and table cells get a badge
-    if (!el.closest(".nf-page") && el.matches("p, div, section, details, figure, ul, ol, table")) {
+    const reason = el.dataset.beyond;
+    const label = t("Beyond the slides");
+    // "Slides only": block-level material beyond the slides is folded; list items and table cells keep their badge
+    if (slidesOnly && !el.closest(".nf-page") && el.matches("p, div, section, details, figure, ul, ol, table")) {
       // an equation folds together with the symbol list that explains it
       let box = el;
       if (el.matches(".eq") && el.nextElementSibling?.matches("dl.symbols")) {
@@ -481,10 +478,12 @@ function markBeyond(root) {
       collapsible(box, label + (reason ? ` (${reason})` : ""));
       continue;
     }
-    const badge = h("span", { class: "beyond-badge", title: (nofinal ? t("Outside the final exam") : t("Not in the course slides or the class notebook")) + (reason ? `: ${reason}` : "") },
+    const badge = h("span", { class: "beyond-badge", title: t("Not in the course slides or the class notebook") + (reason ? `: ${reason}` : "") },
       label, reason ? h("span", { class: "why" }, " · " + reason) : null);
-    const target = el.matches("section, div:not(.callout), details") ? el.querySelector("h2, h3, h4, summary, .callout-label") : el.matches(".callout") ? el.querySelector(".callout-label") : null;
-    if (target) target.append(badge);
+    // a quiz is rebuilt by enhanceQuizzes, which keeps its question paragraph: put the badge there
+    const target = el.matches(".quiz") ? el.querySelector(":scope > p") : el.matches("section, div:not(.callout), details") ? el.querySelector("h2, h3, h4, summary, .callout-label") : el.matches(".callout") ? el.querySelector(".callout-label") : null;
+    if (target && el.matches(".quiz")) target.prepend(badge, " ");
+    else if (target) target.append(badge);
     else el.prepend(badge, " ");
   }
 }
@@ -541,8 +540,6 @@ function buildKicker(info) {
   if (info.nb) k.append(h("a", { class: "chip", href: NOTEBOOK_URL, target: "_blank", rel: "noopener", title: t("Section of the class notebook (opens Colab)") }, t("Notebook") + " " + info.nb));
   const sc = SCOPES[info.scope];
   if (sc) k.append(h("span", { class: `chip scope ${info.scope}`, title: sc.tip }, h("span", { class: "dot" }), sc.label));
-  const fn = FINALS[info.final];
-  if (fn) k.append(h("span", { class: `chip final ${info.final}`, title: t(fn.tip) }, h("span", { class: "dot" }), t(fn.label)));
   return k;
 }
 

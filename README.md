@@ -3,9 +3,12 @@
 An interactive companion to A.-L. Barabási's [*Network Science*](https://networksciencebook.com/), built around the class notebook
 `notebook/Ch2_4_Applied_Tutorial.ipynb` ("From Graphs to Hubs") and the BIL489/589 Graph Theory syllabus.
 
-- **Parts I–IV** follow the notebook section by section (Chapters 2–4: graph theory, random networks, scale-free networks).
-- **Part V** covers the rest of the course: the Barabási–Albert model, fitness, degree correlations, robustness,
-  graph machine learning and node embeddings, communities and spreading.
+- **Parts I–III** follow the notebook section by section (Chapters 2–4: graph theory, random networks, scale-free networks).
+- **Parts IV–X** cover the rest of the course: the Barabási–Albert model, evolving networks, degree correlations,
+  robustness, graph machine learning, node embeddings and graph neural networks. Two extra pages (communities,
+  spreading) go beyond the syllabus.
+- **Review**: a synthesis and self-test page, one study guide for the first half (Ch 1–5) and one for the second half
+  (Ch 6–8 and graph learning), each with worked problems and a practice set drawn from the page quizzes.
 - **Tools**: a network lab (generate, load or paste a network and measure it), a formula sheet, and a page that re-checks
   every claim of the notebook.
 
@@ -35,6 +38,18 @@ npm run errata    # regenerates notebook/ERRATA.md
 
 Data preprocessing (`tools/preprocess.py`, Python with NetworkX and powerlaw) and the bootstrap goodness-of-fit
 table (`tools/gof.mjs`) only need to be re-run if the data change.
+
+## Keeping it current for a new semester
+
+The site marks what the course slides cover, so it needs a check whenever the slides change:
+
+- **Page scope**: each page in `NAV` (`site/js/layout.js`) has a `scope`: `slides`, `noslides` (a book section the
+  slides skip) or `beyond` (not on the syllabus). It drives the chip above the title and the tag in the side menu.
+- **Inside a page**: wrap material the slides skip in an element with `data-beyond="reason"`. It gets a purple badge,
+  and the reader's **Slides only** switch (header) folds it. Keep the Turkish page (`site/i18n/tr/pages/`) in step:
+  the tests require the same number of `data-beyond` markers, quiz answers and ids in both languages.
+- **Study guides**: `exam-midterm.html` and `exam-final.html` describe the exams as set in Fall 2026. Update the scope
+  note at the top of each, and the `data-pages` list that feeds the practice set, if the split of chapters changes.
 
 ## Layout
 
