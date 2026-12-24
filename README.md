@@ -39,7 +39,7 @@ npm run errata    # regenerates notebook/ERRATA.md
 Data preprocessing (`tools/preprocess.py`, Python with NetworkX and powerlaw) and the bootstrap goodness-of-fit
 table (`tools/gof.mjs`) only need to be re-run if the data change.
 
-## Keeping it current for a new semester
+## Keeping it in step with the course
 
 The site marks what the course slides cover, so it needs a check whenever the slides change:
 
@@ -48,7 +48,7 @@ The site marks what the course slides cover, so it needs a check whenever the sl
 - **Inside a page**: wrap material the slides skip in an element with `data-beyond="reason"`. It gets a purple badge,
   and the reader's **Slides only** switch (header) folds it. Keep the Turkish page (`site/i18n/tr/pages/`) in step:
   the tests require the same number of `data-beyond` markers, quiz answers and ids in both languages.
-- **Study guides**: `exam-midterm.html` and `exam-final.html` describe the exams as set in Fall 2026. Update the scope
+- **Study guides**: `exam-midterm.html` and `exam-final.html` describe the exam scope. Update the scope
   note at the top of each, and the `data-pages` list that feeds the practice set, if the split of chapters changes.
 
 ## Layout
