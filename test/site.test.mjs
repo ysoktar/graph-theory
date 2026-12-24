@@ -138,3 +138,8 @@ test("no TeX command was mangled by an escape sequence (\\r, \\n, \\t, \\f, \\b)
     if (f.endsWith(".html")) assert.ok(!s.includes('\\"'), `${f}: a backslash-escaped quote shows as \\" on the page`);
   }
 });
+
+test("the search index of section headings is up to date (npm run search-index)", async () => {
+  const { build, OUT } = await import("../scripts/search-index.mjs");
+  assert.equal(readFileSync(OUT, "utf8"), build(), "site/js/search-index.js is stale: run npm run search-index");
+});

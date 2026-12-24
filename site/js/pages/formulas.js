@@ -1,10 +1,11 @@
 import "../layout.js";
 import { $, $$, h } from "../lib/ui.js";
 import { GLOSSARY } from "../glossary.js";
+import { termId } from "../search.js";
 
 // the glossary is the site-wide one, so this list and the dotted-underline definitions never disagree
 $(".gloss").append(...[...GLOSSARY].sort((a, b) => a.term.localeCompare(b.term, "en", { sensitivity: "base" }))
-  .flatMap((t) => [h("dt", { id: "term-" + t.term.toLowerCase().replace(/[^a-z0-9]+/g, "-") }, t.term), h("dd", {}, t.def)]));
+  .flatMap((t) => [h("dt", { id: termId(t.term) }, t.term), h("dd", {}, t.def)]));
 
 // live filter over the formula cards and glossary entries
 const input = $("#filter");
@@ -22,3 +23,6 @@ input.addEventListener("input", () => {
 const count = document.getElementById("count"), total = $$(".formula").length;
 const summary = `${total} formulas, ${$$(".gloss dt").length} terms`;
 count.textContent = summary;
+
+// a link from the site search points at one term: the glossary is built only now, so scroll to it now
+if (location.hash.startsWith("#term-")) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
