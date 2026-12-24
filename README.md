@@ -34,6 +34,7 @@ npm run dev       # serves site/ at http://localhost:8000
 npm test          # unit tests (graph algorithms, statistics, site structure)
 npm run build     # writes the deployable site to dist/
 npm run errata    # regenerates notebook/ERRATA.md
+npm run search-index  # regenerates the heading index of the site search (a test fails while it is stale)
 ```
 
 Data preprocessing (`tools/preprocess.py`, Python with NetworkX and powerlaw) and the bootstrap goodness-of-fit
@@ -48,6 +49,8 @@ The site marks what the course slides cover, so it needs a check whenever the sl
 - **Inside a page**: wrap material the slides skip in an element with `data-beyond="reason"`. It gets a purple badge,
   and the reader's **Slides only** switch (header) folds it. Keep the Turkish page (`site/i18n/tr/pages/`) in step:
   the tests require the same number of `data-beyond` markers, quiz answers and ids in both languages.
+- **Headings**: the site search links to section headings by position, from `site/js/search-index.js`. After adding,
+  removing or renaming headings, run `npm run search-index`.
 - **Study guides**: `exam-midterm.html` and `exam-final.html` describe the exam scope. Update the scope
   note at the top of each, and the `data-pages` list that feeds the practice set, if the split of chapters changes.
 

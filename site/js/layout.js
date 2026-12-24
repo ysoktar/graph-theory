@@ -4,6 +4,8 @@ import { h, $, $$, renderMath, emitThemeChange, CALLOUT_ICONS } from "./lib/ui.j
 import { ERRATA, BOOK as BOOK_ERRATA, SOFTWARE } from "./errata.js";
 import { annotateTerms, installTermPopover, GLOSSARY, SYMBOLS } from "./glossary.js";
 import { LANG, setLang, loadTurkish, translateLive, t } from "./i18n.js";
+import { installSearch } from "./search.js";
+import { trackPage, pageDone, doneMark, resumeCard } from "./progress.js";
 
 export const REPO = "https://github.com/ysoktar/graph-theory";
 export const NOTEBOOK_URL = "https://colab.research.google.com/github/ysoktar/graph-theory/blob/main/notebook/Ch2_4_Applied_Tutorial.ipynb";
@@ -118,11 +120,11 @@ export const NAV = [
       next: "So far a network is described by a few numbers. Machine learning needs a description of every single node." },
   ] },
   { part: "Part VIII · Intro to graph ML", short: "Graph ML", items: [
-        { id: "graphml", title: "Intro to graph ML", scope: "slides", desc: "Tasks and hand-made features: centralities, PageRank, Katz, Weisfeiler–Lehman.", needs: ["ch2-adjacency", "ch2-clustering"],
+        { id: "graphml", title: "Intro to graph ML", scope: "slides", desc: "Tasks and the traditional pipeline: graphlets and hand-made features (centralities, PageRank, Katz, Weisfeiler–Lehman).", needs: ["ch2-adjacency", "ch2-clustering"],
       next: "Hand-made features must be designed for each task. Can the features be learned instead?" },
   ] },
   { part: "Part IX · Node embeddings", short: "Embeddings", items: [
-    { id: "embeddings", title: "Node embeddings", scope: "slides", desc: "Spectral and random-walk embeddings, graph neural networks.", needs: ["graphml"],
+    { id: "embeddings", title: "Node embeddings", scope: "slides", desc: "The encoder–decoder view, DeepWalk and node2vec: features learned from random walks.", needs: ["graphml"],
       next: "Shallow embeddings store one vector per node. Can a network learn a function that computes the vector instead?" },
   ] },
   { part: "Part X · Graph neural networks", short: "GNNs", items: [
@@ -192,6 +194,7 @@ function setTheme(t) {
   emitThemeChange();
 }
 
+let openSearch = null;
 function buildHeader(info) {
   const themeBtn = h("button", { class: "icon-btn", type: "button", "aria-label": "Colour theme" });
   const paintTheme = () => {
@@ -218,6 +221,10 @@ function buildHeader(info) {
   nb.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="1.5" width="11" height="13" rx="1.5"/><path d="M5 5h6M5 8h6M5 11h3"/></svg><span class="label">Notebook</span>';
   const gh = h("a", { class: "icon-btn", href: REPO, target: "_blank", rel: "noopener", title: "Source code on GitHub", "aria-label": "Source code on GitHub" });
   gh.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .2a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7 0-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.5 7.5 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.7-3.6 3.9.3.3.5.8.5 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 .2z"/></svg>';
+  const searchBtn = h("button", { class: "icon-btn search-btn", type: "button", title: t("Search pages, sections and terms") + " (/)", "aria-label": t("Search") });
+  searchBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="4.8"/><path d="M10.6 10.6 14 14"/></svg>';
+  searchBtn.append(h("span", { class: "label" }, t("Search")), h("kbd", { class: "label" }, "/"));
+  searchBtn.addEventListener("click", () => openSearch?.());
   const slidesBtn = h("button", { class: "icon-btn slides-btn", type: "button", "aria-pressed": String(slidesOnly),
     title: slidesOnly ? t("Showing only the material in the course slides. Click to show everything.") : t("Fold everything the course slides skip, for revising before an exam.") });
   slidesBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="2.5" width="13" height="9" rx="1.2"/><path d="M8 11.5v2.5M5.5 14h5"/></svg>';
@@ -225,7 +232,7 @@ function buildHeader(info) {
   slidesBtn.addEventListener("click", () => setSlidesOnly(!slidesOnly));
   const langBtn = h("button", { class: "icon-btn lang-btn", type: "button", lang: LANG === "tr" ? "en" : "tr", title: LANG === "tr" ? "Switch to English" : "Türkçe sürüme geç", "data-no-tr": "" }, LANG === "tr" ? "EN" : "TR");
   langBtn.addEventListener("click", () => setLang(LANG === "tr" ? "en" : "tr"));
-  return h("header", { class: "site-header" }, menu, brand, h("div", { class: "header-spacer" }), h("div", { class: "header-actions" }, slidesBtn, langBtn, nb, gh, themeBtn));
+  return h("header", { class: "site-header" }, menu, brand, h("div", { class: "header-spacer" }), h("div", { class: "header-actions" }, searchBtn, slidesBtn, langBtn, nb, gh, themeBtn));
 }
 
 function buildSidebar(current) {
@@ -237,7 +244,7 @@ function buildSidebar(current) {
       const sc = ALL.find((x) => x.id === it.id).scope;
       const tag = sc === "beyond" ? h("span", { class: "nav-scope beyond", title: SCOPES.beyond.tip }, "extra")
         : sc === "noslides" ? h("span", { class: "nav-scope noslides", title: SCOPES.noslides.tip }, "no slides") : null;
-      const a = h("a", { href: href(it.id) }, h("span", {}, it.title, tag), it.book ? h("span", { class: "nav-book" }, it.book.split(",")[0]) : null);
+      const a = h("a", { href: href(it.id) }, h("span", {}, it.title, tag, pageDone(it.id) ? doneMark() : null), it.book ? h("span", { class: "nav-book" }, it.book.split(",")[0]) : null);
       if (it.id === current) a.setAttribute("aria-current", "page");
       ol.append(h("li", {}, a));
     }
@@ -435,7 +442,9 @@ function collapsible(el, text) {
 /** Open the collapsed blocks that contain the target of a link, so anchors into them still work. */
 function revealHash() {
   const id = decodeURIComponent(location.hash.slice(1));
-  const target = id && document.getElementById(id);
+  // "#heading-3": the article's fourth h2/h3, as numbered by scripts/search-index.mjs (links from the site search)
+  const hi = /^heading-(\d+)$/.exec(id);
+  const target = hi ? document.querySelector(`.content [data-hi="${hi[1]}"]`) : id && document.getElementById(id);
   for (let n = target; n; n = n.parentElement) if (n.nfOpen && n.classList.contains("nf-hidden")) n.nfOpen();
   if (target) target.scrollIntoView();
 }
@@ -550,6 +559,7 @@ function init() {
   main.classList.add("main");
   main.id = "content";
   const content = $(".content", main) || (() => { const c = h("div", { class: "content" }); c.append(...main.childNodes); main.append(c); return c; })();
+  $$("h2, h3", content).forEach((x, i) => { x.dataset.hi = i; });
   const h1 = $("h1", content);
   const kicker = buildKicker(info);
     if (h1 && kicker) h1.before(kicker);
@@ -573,7 +583,15 @@ function init() {
   }
   const scrim = h("div", { class: "scrim", onclick: () => document.body.classList.remove("nav-open") });
   document.body.prepend(h("a", { class: "skip-link", href: "#content" }, "Skip to content"), buildHeader(info), scrim);
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") document.body.classList.remove("nav-open"); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") document.body.classList.remove("nav-open");
+    // ← and → turn the page, unless a control (a slider, a text field) wants the arrow keys
+    if ((e.key !== "ArrowLeft" && e.key !== "ArrowRight") || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented) return;
+    if (e.target.closest?.("input, textarea, select, [contenteditable], [role=slider], dialog")) return;
+    const a = $(e.key === "ArrowLeft" ? ".pager a.prev" : ".pager a.next");
+    if (a) location.href = a.href;
+  });
+  openSearch = installSearch(ALL, href);
 
   enhanceCallouts(content);
   foldPage(content, info);
@@ -588,6 +606,8 @@ function init() {
   window.addEventListener("resize", () => { clearTimeout(fitTimer); fitTimer = setTimeout(() => fitEquations(content), 150); });
   annotateGlossary(content, id);
   installTermPopover();
+  trackPage(id, content);
+  if (id === "index") { const card = resumeCard(pageInfo, href); if (card) $(".hero .btn-row", content)?.after(card); }
   const cur = $(".sidebar [aria-current]"), side = $(".sidebar");
   if (cur && side) side.scrollTop = Math.max(0, cur.offsetTop - side.clientHeight / 2);
   if (info && LANG !== "tr") document.title = id === "index" ? "From Graphs to Hubs · Network Science, interactively" : `${info.title} · From Graphs to Hubs`;
