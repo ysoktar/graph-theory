@@ -13,7 +13,7 @@ const file = (id) => (id === "index" ? "index.html" : `${id}.html`);
 /** The guide's own questions, in page order. */
 const own = (() => {
   const tpl = $("#exam-questions");
-  return tpl ? $$(".quiz:not([data-nofinal])", tpl.content).map((q) => ({ topic: q.dataset.topic || "", html: q.outerHTML })) : [];
+  return tpl ? $$(".quiz:not([data-beyond])", tpl.content).map((q) => ({ topic: q.dataset.topic || "", html: q.outerHTML })) : [];
 })();
 
 /** Review questions: every stand-alone quiz (not marked data-local) of the pages in scope. */
@@ -24,8 +24,8 @@ async function collectPages() {
       let r = await fetch(articleUrl(id));
       if (!r.ok) r = await fetch(file(id)); // no translation yet: use the English questions
       const doc = parser.parseFromString(await r.text(), "text/html");
-      // skip questions on material outside the exam (marked not on the final, or beyond the slides)
-      return $$(".quiz:not([data-local])", doc).filter((q) => !q.closest("[data-nofinal], [data-beyond]")).map((q) => ({ page: id, html: q.outerHTML }));
+      // skip questions on material beyond the slides
+      return $$(".quiz:not([data-local])", doc).filter((q) => !q.closest("[data-beyond]")).map((q) => ({ page: id, html: q.outerHTML }));
     } catch { return []; }
   }));
   return pages.flat();

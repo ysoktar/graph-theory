@@ -31,7 +31,7 @@
 
 <h2>Removing nodes is percolation</h2>
 <p>Percolation theory asks the same question on a lattice. Occupy each site of a square lattice with probability $p$; neighbouring occupied sites form clusters. Nothing changes gradually: below a <strong>critical value</strong> $p_c$ there are only small clusters, and at $p_c$ one cluster suddenly spans the lattice.</p>
-<div data-nofinal="not in the pruned Ch 8 slides">
+<div data-beyond="not in the pruned Ch 8 slides">
 <p>Near $p_c$ three quantities follow power laws:</p>
 <div class="eq">$$\langle s\rangle \sim |p - p_c|^{-\gamma_p}, \qquad P_\infty \sim (p - p_c)^{\beta_p}, \qquad \xi \sim |p - p_c|^{-\nu}.$$</div>
 <dl class="symbols">
@@ -43,7 +43,7 @@
 </dl>
 </div>
 <div data-fig id="fig-lattice"></div>
-<div class="callout example" data-nofinal="not in the pruned Ch 8 slides">
+<div class="callout example" data-beyond="not in the pruned Ch 8 slides">
   <p><strong>Worked example 1: what the exponents say.</strong> Take the square lattice, $p_c = 0.593$.</p>
   <ol>
     <li>Just above the threshold, at $p - p_c = 0.01$, doubling the distance to $0.02$ raises $P_\infty$ only by $2^{5/36} = 1.10$: the spanning cluster appears abruptly, then grows slowly.</li>
@@ -58,7 +58,7 @@
   <li><strong>Targeted attacks:</strong> nodes are removed in order of degree, largest first.</li>
 </ul>
 
-<div data-nofinal="Book Advanced Topic 8.B; not in the pruned Ch 8 slides">
+<div data-beyond="Book Advanced Topic 8.B; not in the pruned Ch 8 slides">
 <h3>From lattices to networks</h3>
 <p>Networks have no lattice, but the same reasoning works on a tree. Suppose every node has $z$ neighbours and each node is kept with probability $p$. Follow a path from a kept node: the next node has $z - 1$ onward neighbours, each kept with probability $p$. The cluster can grow without end only if, on average, at least one of them is kept:</p>
 <div class="eq">$$p\,(z - 1) = 1 \quad\Rightarrow\quad p_c = \frac{1}{z - 1}.$$</div>
@@ -83,7 +83,7 @@
   </ol>
   <div class="explain">Below $p_c$ there is no spanning cluster. As $p$ approaches $p_c$ the average size of the finite clusters grows, and it diverges at $p_c$: the transition announces itself.</div>
 </div>
-<div class="quiz" data-answer="2" data-nofinal="not in the pruned Ch 8 slides">
+<div class="quiz" data-answer="2" data-beyond="not in the pruned Ch 8 slides">
   <p>Site percolation on a triangular lattice has $p_c = 0.5$, not the square lattice's $0.593$. What is its exponent $\beta_p$ in $P_\infty \sim (p - p_c)^{\beta_p}$?</p>
   <ol>
     <li data-why="Exponents do not follow p_c; they depend only on the dimension.">Larger, because $p_c$ is smaller</li>
