@@ -40,8 +40,8 @@ fig: {
     cols: "cols-2",
   });
   const pa = f.panel(tl("Input graph")), pb = f.panel(tl("Computation graph"));
-  const g1 = el("svg", { viewBox: "0 0 300 240", role: "img", style: "width:100%;height:auto;max-height:300px" });
-  const g2 = el("svg", { viewBox: "0 0 360 240", role: "img", style: "width:100%;height:auto;max-height:300px" });
+  const g1 = el("svg", { viewBox: "0 0 300 240", role: "img", "aria-label": tl("Input graph"), style: "width:100%;height:auto;max-height:300px" });
+  const g2 = el("svg", { viewBox: "0 0 360 240", role: "img", "aria-label": tl("Computation graph"), style: "width:100%;height:auto;max-height:300px" });
   pa.append(g1); pb.append(g2);
   const t = stats(f.body, [
     { key: "field", label: tl("nodes that can reach the target") },

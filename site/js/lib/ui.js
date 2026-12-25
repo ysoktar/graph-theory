@@ -194,7 +194,8 @@ export function panel(parent, title, cls = "") {
 let tipEl = null;
 export function tooltip() {
   if (!tipEl) {
-    tipEl = h("div", { class: "tooltip", role: "tooltip" });
+    // mouse-only detail: the data table under each chart carries the same numbers for screen readers
+    tipEl = h("div", { class: "tooltip", "aria-hidden": "true" });
     document.body.append(tipEl);
   }
   return {
@@ -257,19 +258,24 @@ export function debounce(fn, ms = 150) {
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 export const nextFrame = () => new Promise((r) => requestAnimationFrame(() => r()));
 
-/** Run fn when the element first scrolls into view (keeps heavy figures from blocking page load). */
+/** Run fn when the element first scrolls into view (keeps heavy figures from blocking page load), or before printing,
+ * so a printed page has every figure, not only those the reader scrolled past. */
+const unseen = new Set();
+const drawAll = () => { for (const go of [...unseen]) go(); };
+window.addEventListener("beforeprint", drawAll);
 export function whenVisible(el, fn) {
   if (!("IntersectionObserver" in window)) { fn(); return; }
-  const io = new IntersectionObserver((entries) => {
-    if (entries.some((e) => e.isIntersecting)) { io.disconnect(); fn(); }
-  }, { rootMargin: "200px" });
+  const go = () => { if (!unseen.delete(go)) return; io.disconnect(); fn(); };
+  const io = new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) go(); }, { rootMargin: "200px" });
+  unseen.add(go);
   io.observe(el);
 }
 
 /** Simple data table from rows of cells; columns: [{label, align, format}] */
 export function dataTable(columns, rows, { highlight } = {}) {
   const thead = h("thead", {}, h("tr", {}, columns.map((c) => {
-    const th = h("th", { class: c.align === "left" ? "left" : "" });
+    // a column without a heading (a row-label column) gets an empty cell, not an empty header
+    const th = h(c.label || c.tex ? "th" : "td", { class: c.align === "left" ? "left" : "" });
     if (c.tex) tex(th, c.tex); else th.textContent = c.label;
     if (c.title) th.title = c.title;
     return th;
@@ -280,7 +286,7 @@ export function dataTable(columns, rows, { highlight } = {}) {
     if (v instanceof Node) td.append(v); else td.textContent = c.format ? c.format(v, r) : v ?? "–";
     return td;
   }))));
-  return h("div", { class: "table-scroll" }, h("table", { class: "data" }, thead, tbody));
+  return h("div", { class: "table-scroll", tabindex: "0", role: "group", "aria-label": "Scrollable table" }, h("table", { class: "data" }, thead, tbody));
 }
 
 export const ICONS = {

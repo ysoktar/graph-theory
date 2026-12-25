@@ -22,7 +22,7 @@ export function headings(html) {
 }
 
 export function build() {
-  const ids = readdirSync(site).filter((f) => f.endsWith(".html")).map((f) => f.slice(0, -5)).sort();
+  const ids = readdirSync(site).filter((f) => f.endsWith(".html") && f !== "404.html").map((f) => f.slice(0, -5)).sort();
   const out = { en: {}, tr: {} };
   for (const id of ids) {
     // the English page holds its article inside .content; the Turkish file is the article alone

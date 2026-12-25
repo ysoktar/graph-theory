@@ -75,6 +75,6 @@ const verdictEl = ([cls, text]) => h("span", { class: "verdict " + cls, html: (c
     return h("tr", {}, h("td", { class: "left" }, d.description), ...keys.map((k) => { const p = PROPS.find((q) => q.key === k); return cell(p.real(d) / p.sim(d)); }),
       h("td", { style: { textAlign: "center" } }, `${fmt.pct(outReal, 2)} / ${fmt.pct(outSim, 2)}`));
   }));
-  g.body.append(h("div", { class: "table-scroll" }, h("table", { class: "data" }, thead, tbody)));
+  g.body.append(h("div", { class: "table-scroll", tabindex: "0", role: "group", "aria-label": "Scrollable table" }, h("table", { class: "data" }, thead, tbody)));
   g.setCaption("The random model underestimates k_max (it has no hubs) and ⟨C⟩ (it has no triangles) for every network, by up to four orders of magnitude, and ⟨k²⟩ for every network but the power grid. Distances are the one property it gets roughly right for most networks; the power grid and the networks with the biggest hubs are the exceptions. Colour intensity grows with the logarithm of the ratio and saturates at 1,000×; the number in each cell is the ratio itself.");
 })();

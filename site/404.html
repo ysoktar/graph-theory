@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- GitHub Pages serves this page at whatever missing address was asked for: anchor relative links at the site root -->
+<script>{ const m = location.pathname.match(/^(.*?\/graph-theory\/)/); const base = document.createElement("base"); base.setAttribute("href", m ? m[1] : "/"); document.head.append(base); }</script>
+<title>Page not found · From Graphs to Hubs</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/theme-init.js"></script>
+<style>
+  .nf { max-width: 560px; margin: 14vh auto 0; padding: 0 24px; }
+  .nf h1 { margin-top: 0.4rem; }
+  .nf [lang] { display: none; } .nf.en [lang="en"], .nf.tr [lang="tr"] { display: block; }
+</style>
+</head>
+<body>
+<main class="nf en">
+  <a class="brand" href="index.html"><img src="img/favicon.svg" width="36" height="36" alt=""></a>
+  <div lang="en">
+    <h1>Page not found</h1>
+    <p>This address does not lead to a page of <em>From Graphs to Hubs</em>. It may have been mistyped, or the page may have moved.</p>
+    <p class="btn-row"><a class="btn primary" href="index.html">Go to the overview</a><a class="btn" href="formulas.html">Formula sheet &amp; glossary</a></p>
+    <p class="small muted">On any page, press <kbd>/</kbd> to search pages, sections and terms.</p>
+  </div>
+  <div lang="tr">
+    <h1>Sayfa bulunamadı</h1>
+    <p>Bu adres <em>Çizgelerden Merkez Düğümlere</em> sitesinde bir sayfaya gitmiyor. Yanlış yazılmış ya da sayfa taşınmış olabilir.</p>
+    <p class="btn-row"><a class="btn primary" href="index.html?lang=tr">Genel bakışa git</a><a class="btn" href="formulas.html?lang=tr">Formül sayfası ve sözlük</a></p>
+    <p class="small muted">Herhangi bir sayfada <kbd>/</kbd> tuşuna basarak sayfa, bölüm ve terim arayabilirsiniz.</p>
+  </div>
+</main>
+<script>{ let tr = false; try { tr = localStorage.getItem("lang") === "tr" || (!localStorage.getItem("lang") && navigator.language.startsWith("tr")); } catch {} if (tr) { const m = document.querySelector(".nf"); m.classList.replace("en", "tr"); document.documentElement.lang = "tr"; document.title = "Sayfa bulunamadı · Çizgelerden Merkez Düğümlere"; } }</script>
+</body>
+</html>

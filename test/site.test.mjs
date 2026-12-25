@@ -143,3 +143,13 @@ test("the search index of section headings is up to date (npm run search-index)"
   const { build, OUT } = await import("../scripts/search-index.mjs");
   assert.equal(readFileSync(OUT, "utf8"), build(), "site/js/search-index.js is stale: run npm run search-index");
 });
+
+test("every page has link-preview tags that match its title and description", () => {
+  for (const id of ids) {
+    const s = readFileSync(pageFile(id), "utf8");
+    const title = s.match(/<title>(.*?)<\/title>/)?.[1], desc = s.match(/<meta name="description" content="(.*?)">/)?.[1];
+    assert.equal(s.match(/<meta property="og:title" content="(.*?)">/)?.[1], title, `${id}: og:title`);
+    assert.equal(s.match(/<meta property="og:description" content="(.*?)">/)?.[1], desc, `${id}: og:description`);
+    assert.ok(s.includes('<meta property="og:image" content="https://ysoktar.github.io/graph-theory/img/og.png">'), `${id}: og:image`);
+  }
+});

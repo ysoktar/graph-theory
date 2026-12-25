@@ -304,5 +304,7 @@
   "{0} page complete": "{0} sayfa tamamlandı",
   "{0} pages complete": "{0} sayfa tamamlandı",
   "Tasks and the traditional pipeline: graphlets and hand-made features (centralities, PageRank, Katz, Weisfeiler–Lehman).": "Görevler ve geleneksel iş akışı: graphlet'ler ve elle yapılmış öznitelikler (merkezilikler, PageRank, Katz, Weisfeiler–Lehman).",
-  "The encoder–decoder view, DeepWalk and node2vec: features learned from random walks.": "Kodlayıcı–çözücü bakışı, DeepWalk ve node2vec: rastgele yürüyüşlerden öğrenilen öznitelikler."
+  "The encoder–decoder view, DeepWalk and node2vec: features learned from random walks.": "Kodlayıcı–çözücü bakışı, DeepWalk ve node2vec: rastgele yürüyüşlerden öğrenilen öznitelikler.",
+  "Scrollable table": "Kaydırılabilir tablo",
+  "Answer:": "Yanıt:"
 }
