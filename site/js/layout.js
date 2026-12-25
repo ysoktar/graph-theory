@@ -196,11 +196,13 @@ function setTheme(t) {
 
 let openSearch = null;
 function buildHeader(info) {
-  const themeBtn = h("button", { class: "icon-btn", type: "button", "aria-label": "Colour theme" });
+  const themeBtn = h("button", { class: "icon-btn", type: "button" });
   const paintTheme = () => {
-    const t = getTheme();
-    themeBtn.innerHTML = THEME_ICONS[t] + `<span class="label">${t === "auto" ? "Auto" : t === "light" ? "Light" : "Dark"}</span>`;
-    themeBtn.title = `Theme: ${t} (click to change)`;
+    const th = getTheme();
+    const name = th === "auto" ? "Auto" : th === "light" ? "Light" : "Dark";
+    themeBtn.innerHTML = THEME_ICONS[th] + `<span class="label">${name}</span>`;
+    themeBtn.setAttribute("aria-label", `${t("Colour theme")}: ${t(name)}`);
+    themeBtn.title = `Theme: ${th} (click to change)`;
   };
   themeBtn.addEventListener("click", () => {
     const order = ["auto", "light", "dark"];
@@ -493,6 +495,8 @@ function markBeyond(root) {
     const target = el.matches(".quiz") ? el.querySelector(":scope > p") : el.matches("section, div:not(.callout), details") ? el.querySelector("h2, h3, h4, summary, .callout-label") : el.matches(".callout") ? el.querySelector(".callout-label") : null;
     if (target && el.matches(".quiz")) target.prepend(badge, " ");
     else if (target) target.append(badge);
+    // a list may only hold list items: the badge goes into the first one
+    else if (el.matches("ul, ol")) el.querySelector(":scope > li")?.prepend(badge, " ");
     else el.prepend(badge, " ");
   }
 }
@@ -531,7 +535,9 @@ export function enhanceQuizzes(root = document) {
       opts.append(b);
     });
     const label = h("div", { class: "quiz-label" }, "Check yourself");
-    q.replaceChildren(label, question ? h("div", { class: "quiz-q", html: question.innerHTML }) : "", opts, fb);
+    // paper cannot be clicked: a printed quiz shows its answer underneath
+    const key = h("div", { class: "quiz-key" }, `${t("Answer:")} ${"ABCDEFG"[answer - 1] || "?"}`);
+    q.replaceChildren(label, question ? h("div", { class: "quiz-q", html: question.innerHTML }) : "", opts, fb, key);
   }
 }
 
@@ -598,6 +604,17 @@ function init() {
   markBeyond(content);
   enhanceQuizzes(content);
   renderMath(content);
+  // a link made only of a formula has no text a screen reader can name
+  for (const a of $$("a", content)) {
+    if (a.hasAttribute("aria-label") || !a.querySelector(".katex")) continue;
+    const w = document.createTreeWalker(a, NodeFilter.SHOW_TEXT);
+    let plain = "";
+    while (w.nextNode()) if (!w.currentNode.parentElement.closest(".katex")) plain += w.currentNode.nodeValue;
+    if (plain.trim()) continue;
+    // the characters the formula shows (its MathML without the TeX source), so the name matches what is seen
+    const shown = $$(".katex-mathml semantics > :first-child", a).map((x) => x.textContent).join(" ").trim();
+    if (shown) a.setAttribute("aria-label", shown);
+  }
   fitEquations(content);
   // widths change once the KaTeX fonts arrive, so measure again then
   document.fonts?.ready.then(() => fitEquations(content));

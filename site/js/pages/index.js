@@ -133,7 +133,7 @@ refresh(seed);
   ];
   const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
   const svg = [
-    `<svg class="cmap" viewBox="0 0 ${W} 600" role="img" aria-labelledby="cmap-t"><title id="cmap-t">Concept map: degree leads to the degree distribution, Poisson, heavy tails, power laws, hubs, robustness and epidemics; paths lead to small and ultra-small worlds; clustering leads to the Watts–Strogatz model; null models are compared with all of them.</title>`,
+    `<svg class="cmap" viewBox="0 0 ${W} 600" role="group" aria-labelledby="cmap-t"><title id="cmap-t">Concept map: degree leads to the degree distribution, Poisson, heavy tails, power laws, hubs, robustness and epidemics; paths lead to small and ultra-small worlds; clustering leads to the Watts–Strogatz model; null models are compared with all of them.</title>`,
     `<style>.cmap{display:block;width:100%;max-width:520px;margin:0 auto 0.6rem;font-family:inherit}.cmap a rect{fill:var(--surface);stroke-width:1.6}.cmap a:hover rect,.cmap a:focus rect{fill:var(--surface-2)}.cmap .t{font-size:13.5px;font-weight:600;fill:var(--text)}.cmap .s{font-size:11.5px;fill:var(--muted)}.cmap .e{fill:none;stroke:var(--muted);stroke-width:1.4}.cmap .e.dash{stroke-dasharray:5 4}.cmap .el{font-size:11px;fill:var(--text-2)}.cmap .grp{fill:none;stroke:var(--theory);stroke-dasharray:3 3;stroke-width:1}</style>`,
     `<defs><marker id="cmap-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>`,
     `<text class="s" x="${A}" y="26">Degrees</text><text class="s" x="${B}" y="26">Distances and clustering</text>`,

@@ -44,6 +44,13 @@ export class Plot {
     this.svgEl.setAttribute("role", "img");
     this.svgEl.setAttribute("class", "chart");
     if (this.opts.ariaLabel) this.svgEl.setAttribute("aria-label", this.opts.ariaLabel);
+    // without a label of its own, a chart is named after its figure and axes (its data table holds the numbers)
+    else queueMicrotask(() => {
+      const fig = this.root.closest(".fig")?.querySelector(".fig-title")?.textContent.trim();
+      const { x, y } = this.opts;
+      const axes = x.label && y.label ? `${y.label} against ${x.label}` : "";
+      this.svgEl.setAttribute("aria-label", [fig, axes].filter(Boolean).join(": ") || "Chart");
+    });
     this.root.append(this.svgEl);
     if (this.opts.table) {
       this.tableEl = h("details", { class: "plot-table" }, h("summary", {}, "Data table"));

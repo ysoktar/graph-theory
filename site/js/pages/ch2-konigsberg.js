@@ -55,7 +55,7 @@ const solveBtn = button(btns, { label: "Show a solution", icon: "play", onClick:
 button(btns, { label: "Original seven bridges", onClick: () => { BRIDGES.forEach((b) => { b.present = !b.extra; }); resetWalk(); render(); } });
 
 // ---------------------------------------------------------------- map
-const map = s("svg", { viewBox: "0 0 640 400", role: "img", "aria-label": "Schematic map of Königsberg: the river Pregel, its two banks, the Kneiphof island and the eastern land, joined by seven bridges", class: "kb-map" });
+const map = s("svg", { viewBox: "0 0 640 400", role: "group", "aria-label": "Schematic map of Königsberg: the river Pregel, its two banks, the Kneiphof island and the eastern land, joined by seven bridges", class: "kb-map" });
 mapPanel.append(map);
 mapPanel.append(h("div", { class: "kb-legend" },
   h("span", {}, h("i", { class: "kb-dot you" }), "you are here"),
